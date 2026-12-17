@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Spike runs: copies of the user's Rekordbox library, never commit
+spike-work/

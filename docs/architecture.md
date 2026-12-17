@@ -1,0 +1,80 @@
+# Core architecture
+
+> **Status:** approved in session 3 (see [decisions.md](decisions.md), D6, D7 and D12).
+
+## Overview: sources with "capabilities"
+
+```
+┌──────────────────────────── Modules ─────────────────────────────┐
+│  Duplicates │ Playlists │ Tags │ Paths │ ...                     │
+└──────────────┬───────────────────────────────────────────────────┘
+               │ use only the domain model + ChangeSet
+┌──────────────▼───────────────────────────────────────────────────┐
+│ Core                                                             │
+│  • Domain model: Track, Playlist, Folder, Cue, MyTag, ...        │
+│  • ChangeSet: proposed changes → preview → apply                 │
+│  • Safety: automatic backup, Rekordbox-running check, log        │
+│  • Background tasks (progress / cancel)                          │
+│  • i18n: English (default), Brazilian Portuguese                 │
+└──────────────┬───────────────────────────────────────────────────┘
+               │ LibrarySource interface
+   ┌───────────┼──────────────┬──────────────────┐
+   ▼           ▼              ▼                  ▼
+ MasterDb    XmlSource     DeviceExport       (future)
+ (read/write)(read/generate)(export.pdb, read)
+```
+
+The modules in the diagram are only examples. Modules have not been discussed yet.
+
+## Principles
+
+1. **Own domain model.** Modules never talk to SQL or XML directly. They get `Track`, `Playlist` and other domain objects. A duplicates module works the same way on the database or on an XML file.
+
+2. **Each source declares what it supports.** Example capabilities: `read`, `write`, `my_tags`, `history`, `cues`, `beatgrid`. Each module declares what it needs. On the home screen, a module that the loaded source can't support is disabled and shows why (for example, "requires database write access").
+
+3. **No module writes directly.** A module produces a **ChangeSet** (a list of changes). The core shows a preview ("remove 34 tracks from playlist X…") and only then applies it:
+   - `master.db` source: requires Rekordbox to be closed, backs up the database, then writes;
+   - XML source: generates a new XML file to import.
+
+   This gives one place to handle risk, and "undo" through backups.
+
+4. **Local app cache.** The app's own unencrypted SQLite database stores what belongs to the modules: audio fingerprints, saved rules, operation history. None of it goes into the Rekordbox library.
+
+5. **Path mapping.** The core keeps a root-path mapping (for example, `C:\Music` ↔ `/Volumes/Music`) that all modules use.
+
+## `master.db` writes
+
+Writing is a requirement (D8), so the write path gets extra protection:
+
+- Check that Rekordbox is not running before any write, on both Windows and macOS.
+- Back up `master.db` before every apply, keep the last N backups, and offer to restore one.
+- Write each ChangeSet in a single transaction, so it either applies fully or not at all.
+- Record each applied ChangeSet in the operation log.
+- Check the Rekordbox and database version on load, and warn when it is a version we haven't tested.
+
+## Stack
+
+**Python + PySide6 (Qt).** Approved (D7).
+
+- It runs natively on Windows and macOS.
+- pyrekordbox is by far the most mature way to work with `master.db`. Rewriting it in another language would be the largest cost of the project.
+
+Alternatives considered (all of them lose pyrekordbox): Tauri or Electron with a web UI; C# with Avalonia.
+
+## Connection flow
+
+On first launch, the app looks for an installed Rekordbox and offers three options:
+
+1. Use the detected library;
+2. Open an XML file;
+3. Open a copy of `master.db` or a USB export.
+
+## Internationalization (i18n)
+
+> **Approved** in session 3 (D10, D12).
+
+- Use Qt's translation system: every UI string goes through `tr()`; translations live in `.ts` files, compiled to `.qm`.
+- Languages: `en` (default and source language) and `pt_BR`.
+- A language picker in the settings. The first launch follows the OS language if it is supported, otherwise English.
+- Module names, capability messages and ChangeSet descriptions must be translatable as well, so modules never build user-facing text by joining strings together.
+- Rekordbox data (track titles, playlist names) is never translated.

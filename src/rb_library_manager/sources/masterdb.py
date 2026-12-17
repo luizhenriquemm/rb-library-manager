@@ -10,9 +10,11 @@ from __future__ import annotations
 import shutil
 import tempfile
 from collections import defaultdict
+from dataclasses import replace
 from datetime import date, datetime
 from pathlib import Path
 
+from ..core.backups import sha256
 from ..core.capabilities import Capability
 from ..core.domain import Cue, Library, MyTag, Playlist, PlaylistKind, SourceInfo, Track
 from .base import CancelledFn, LoadCancelledError, ProgressFn
@@ -74,6 +76,11 @@ class MasterDbSource:
     def describe(self) -> str:
         return str(self.db_path)
 
+    def apply(self, changesets, progress) -> None:
+        from .masterdb_writer import apply_changes
+
+        apply_changes(self.db_path, changesets, progress)
+
     def load(self, progress: ProgressFn, cancelled: CancelledFn) -> Library:
         def step(number: int, message: str) -> None:
             if cancelled():
@@ -86,7 +93,8 @@ class MasterDbSource:
         try:
             step(0, "copy")
             snapshot_db = self._copy_to(snapshot)
-            return self._read(snapshot_db, step)
+            library = self._read(snapshot_db, step)
+            return replace(library, source=replace(library.source, fingerprint=sha256(snapshot_db)))
         finally:
             shutil.rmtree(snapshot, ignore_errors=True)
 

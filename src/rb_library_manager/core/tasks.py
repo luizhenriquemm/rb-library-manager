@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import threading
 from collections.abc import Callable
 from typing import Any
@@ -38,11 +39,20 @@ class BackgroundTask(QRunnable):
 
     def run(self) -> None:
         try:
-            result = self._work(self.signals.progress.emit, self._cancel.is_set)
+            result = self._work(self._progress, self._cancel.is_set)
         except BaseException as exc:  # reported to the UI, never lost in the thread
-            self.signals.failed.emit(exc)
+            self._emit(self.signals.failed, exc)
         else:
-            self.signals.succeeded.emit(result)
+            self._emit(self.signals.succeeded, result)
+
+    def _progress(self, step: int, total: int, message: str) -> None:
+        self._emit(self.signals.progress, step, total, message)
+
+    @staticmethod
+    def _emit(signal, *args) -> None:
+        # A RuntimeError means the receiver is gone: the app is quitting.
+        with contextlib.suppress(RuntimeError):
+            signal.emit(*args)
 
     def start(self) -> None:
         QThreadPool.globalInstance().start(self)

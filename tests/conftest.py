@@ -35,6 +35,8 @@ def no_real_rekordbox(monkeypatch):
     """Tests never detect or watch the Rekordbox installed on this computer."""
     monkeypatch.setattr("rb_library_manager.core.library.find_rekordbox", lambda: None)
     monkeypatch.setattr("rb_library_manager.core.library.is_rekordbox_running", lambda: False)
+    # pyrekordbox's own check before committing, so tests pass with Rekordbox open.
+    monkeypatch.setattr("pyrekordbox.masterdb.database.get_rekordbox_pid", lambda: 0)
 
 
 @pytest.fixture(scope="session", autouse=True)

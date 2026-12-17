@@ -30,6 +30,25 @@
     </message>
 </context>
 <context>
+    <name>Changes</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/core/changes.py" line="22"/>
+        <source>Create playlist “{0}” with %n track(s)</source>
+        <translation>
+            <numerusform>Criar a playlist “{0}” com %n faixa</numerusform>
+            <numerusform>Criar a playlist “{0}” com %n faixas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/core/changes.py" line="35"/>
+        <source>Add %n track(s) to playlist “{0}”</source>
+        <translation>
+            <numerusform>Adicionar %n faixa à playlist “{0}”</numerusform>
+            <numerusform>Adicionar %n faixas à playlist “{0}”</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>Duplicates</name>
     <message>
         <location filename="../src/rb_library_manager/modules/duplicates.py" line="13"/>
@@ -43,6 +62,119 @@
     </message>
 </context>
 <context>
+    <name>HistoryDialog</name>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="32"/>
+        <source>History</source>
+        <translation>Histórico</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="37"/>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="42"/>
+        <source>When</source>
+        <translation>Quando</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="37"/>
+        <source>Action</source>
+        <translation>Ação</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="37"/>
+        <source>Result</source>
+        <translation>Resultado</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="37"/>
+        <source>What</source>
+        <translation>O quê</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="42"/>
+        <source>Reason</source>
+        <translation>Motivo</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="42"/>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="45"/>
+        <source>Restore this backup…</source>
+        <translation>Restaurar este backup…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="57"/>
+        <source>Operations</source>
+        <translation>Operações</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="58"/>
+        <source>Backups</source>
+        <translation>Backups</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="60"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="74"/>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="74"/>
+        <source>Restore</source>
+        <translation>Restaurar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="76"/>
+        <source>Done</source>
+        <translation>Concluída</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="77"/>
+        <source>Failed</source>
+        <translation>Falhou</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="78"/>
+        <source>Refused</source>
+        <translation>Recusada</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="124"/>
+        <source>Restore backup</source>
+        <translation>Restaurar backup</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="126"/>
+        <source>Replace the library with the backup from {0}?
+
+The current library is backed up first, so this can be undone.</source>
+        <translation>Substituir a biblioteca pelo backup de {0}?
+
+Antes, a biblioteca atual também ganha um backup, então dá para desfazer.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="139"/>
+        <source>Backup restored</source>
+        <translation>Backup restaurado</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="139"/>
+        <source>The library was restored.</source>
+        <translation>A biblioteca foi restaurada.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/history_dialog.py" line="142"/>
+        <source>Backup not restored</source>
+        <translation>Backup não restaurado</translation>
+    </message>
+</context>
+<context>
     <name>HomePage</name>
     <message>
         <location filename="../src/rb_library_manager/ui/home.py" line="84"/>
@@ -53,123 +185,123 @@
 <context>
     <name>LibraryCard</name>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="60"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="63"/>
         <source>Open master.db…</source>
         <translation>Abrir master.db…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="82"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="85"/>
         <source>Loading library…</source>
         <translation>Carregando a biblioteca…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="83"/>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="129"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="86"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="138"/>
         <source>Copying the database…</source>
         <translation>Copiando o banco de dados…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="86"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="91"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="93"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="100"/>
         <source>{0} · loaded at {1}</source>
         <translation>{0} · carregada às {1}</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="95"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="102"/>
         <source>Reload</source>
         <translation>Recarregar</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="97"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="104"/>
         <source>Could not load the library</source>
         <translation>Não foi possível carregar a biblioteca</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="100"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="109"/>
         <source>Try again</source>
         <translation>Tentar de novo</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="103"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="112"/>
         <source>Rekordbox library found</source>
         <translation>Biblioteca do Rekordbox encontrada</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="106"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="115"/>
         <source>Load library</source>
         <translation>Carregar biblioteca</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="108"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="117"/>
         <source>No Rekordbox library found</source>
         <translation>Nenhuma biblioteca do Rekordbox encontrada</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="109"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="118"/>
         <source>Open a master.db file to start.</source>
         <translation>Abra um arquivo master.db para começar.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="117"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="126"/>
         <source>● Rekordbox is running</source>
         <translation>● O Rekordbox está aberto</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="120"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="129"/>
         <source>Rekordbox is closed</source>
         <translation>O Rekordbox está fechado</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="130"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="139"/>
         <source>Reading tracks…</source>
         <translation>Lendo as faixas…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="131"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="140"/>
         <source>Reading playlists…</source>
         <translation>Lendo as playlists…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="132"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="141"/>
         <source>Reading My Tags…</source>
         <translation>Lendo as My Tags…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="133"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="142"/>
         <source>Reading cue points…</source>
         <translation>Lendo os cue points…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="134"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="143"/>
         <source>Reading history…</source>
         <translation>Lendo o histórico…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="156"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="165"/>
         <source>Open a Rekordbox library</source>
         <translation>Abrir uma biblioteca do Rekordbox</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="158"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="167"/>
         <source>Rekordbox library (master.db);;All files (*)</source>
         <translation>Biblioteca do Rekordbox (master.db);;Todos os arquivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="167"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="176"/>
         <source>Rekordbox {0} library</source>
         <translation>Biblioteca do Rekordbox {0}</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="168"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="177"/>
         <source>Rekordbox library</source>
         <translation>Biblioteca do Rekordbox</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="172"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="181"/>
         <source>%Ln track(s)</source>
         <translation>
             <numerusform>%Ln faixa</numerusform>
@@ -177,7 +309,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="173"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="182"/>
         <source>%Ln playlist(s)</source>
         <translation>
             <numerusform>%Ln playlist</numerusform>
@@ -185,7 +317,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="177"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="186"/>
         <source>%Ln smart playlist(s)</source>
         <translation>
             <numerusform>%Ln playlist inteligente</numerusform>
@@ -193,7 +325,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="180"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="189"/>
         <source>%Ln folder(s)</source>
         <translation>
             <numerusform>%Ln pasta</numerusform>
@@ -201,7 +333,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="183"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="192"/>
         <source>%Ln My Tag(s)</source>
         <translation>
             <numerusform>%Ln My Tag</numerusform>
@@ -209,17 +341,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="188"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="197"/>
         <source>The file was not found.</source>
         <translation>O arquivo não foi encontrado.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="191"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="200"/>
         <source>This file is not a Rekordbox 6 or 7 library, or it can&apos;t be decrypted.</source>
         <translation>Este arquivo não é uma biblioteca do Rekordbox 6 ou 7, ou não pode ser descriptografado.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/library_card.py" line="192"/>
+        <location filename="../src/rb_library_manager/ui/library_card.py" line="201"/>
         <source>Unexpected error: {0}</source>
         <translation>Erro inesperado: {0}</translation>
     </message>
@@ -240,47 +372,57 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="65"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="73"/>
         <source>&amp;File</source>
         <translation>&amp;Arquivo</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="66"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="74"/>
         <source>&amp;Settings…</source>
         <translation>&amp;Configurações…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="72"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="80"/>
         <source>&amp;Quit</source>
         <translation>&amp;Sair</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="78"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="93"/>
         <source>&amp;Help</source>
         <translation>A&amp;juda</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="79"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="94"/>
         <source>&amp;About rb-library-manager</source>
         <translation>&amp;Sobre o rb-library-manager</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="108"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="117"/>
+        <source>Writing changes</source>
+        <translation>Gravando alterações</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="118"/>
+        <source>Changes are being written. Close the app when they are done.</source>
+        <translation>As alterações estão sendo gravadas. Feche o app quando terminar.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="159"/>
         <source>Restart required</source>
         <translation>Reinício necessário</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="109"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="160"/>
         <source>The new language applies after a restart. Restart now?</source>
         <translation>O novo idioma vale depois de reiniciar. Reiniciar agora?</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="117"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="168"/>
         <source>About rb-library-manager</source>
         <translation>Sobre o rb-library-manager</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="119"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="170"/>
         <source>rb-library-manager {0}
 
 A toolbox for organizing a Rekordbox library.</source>
@@ -308,36 +450,31 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
 <context>
     <name>PendingBar</name>
     <message>
-        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="16"/>
-        <source>Review</source>
-        <translation>Revisar</translation>
+        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="18"/>
+        <source>Discard</source>
+        <translation>Descartar</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="17"/>
-        <source>Apply</source>
-        <translation>Aplicar</translation>
-    </message>
-    <message>
-        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="19"/>
-        <source>Log</source>
-        <translation>Registro</translation>
+        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="20"/>
+        <source>Review and apply…</source>
+        <translation>Revisar e aplicar…</translation>
     </message>
     <message>
         <location filename="../src/rb_library_manager/ui/pending_bar.py" line="22"/>
-        <source>Coming soon</source>
-        <translation>Em breve</translation>
+        <source>History</source>
+        <translation>Histórico</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="32"/>
+        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="36"/>
         <source>No pending changes</source>
         <translation>Nenhuma alteração pendente</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="34"/>
-        <source>%n pending change(s)</source>
+        <location filename="../src/rb_library_manager/ui/pending_bar.py" line="39"/>
+        <source>%n pending change(s), not written yet</source>
         <translation>
-            <numerusform>%n alteração pendente</numerusform>
-            <numerusform>%n alterações pendentes</numerusform>
+            <numerusform>%n alteração pendente, ainda não gravada</numerusform>
+            <numerusform>%n alterações pendentes, ainda não gravadas</numerusform>
         </translation>
     </message>
 </context>
@@ -352,6 +489,44 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
         <location filename="../src/rb_library_manager/modules/placeholder.py" line="31"/>
         <source>This module is not built yet.</source>
         <translation>Este módulo ainda não foi construído.</translation>
+    </message>
+</context>
+<context>
+    <name>PreviewDialog</name>
+    <message>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="27"/>
+        <source>Review changes</source>
+        <translation>Revisar alterações</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="32"/>
+        <source>These changes are not written yet. When you apply them, the app first backs up your library, then writes everything at once.</source>
+        <translation>Estas alterações ainda não foram gravadas. Ao aplicar, o app primeiro faz backup da sua biblioteca e depois grava tudo de uma vez.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="49"/>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="51"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="53"/>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="127"/>
+        <source>Changes applied</source>
+        <translation>Alterações aplicadas</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="130"/>
+        <source>Changes not applied</source>
+        <translation>Alterações não aplicadas</translation>
     </message>
 </context>
 <context>
@@ -370,6 +545,75 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
         <location filename="../src/rb_library_manager/ui/settings_dialog.py" line="31"/>
         <source>A new language applies after the app restarts.</source>
         <translation>O novo idioma vale depois que o app reiniciar.</translation>
+    </message>
+</context>
+<context>
+    <name>WriteMessages</name>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="13"/>
+        <source>There are no pending changes.</source>
+        <translation>Não há alterações pendentes.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="14"/>
+        <source>Load a library first.</source>
+        <translation>Carregue uma biblioteca primeiro.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="15"/>
+        <source>This library can&apos;t be written to.</source>
+        <translation>Esta biblioteca não permite gravação.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="16"/>
+        <source>Close Rekordbox to apply changes.</source>
+        <translation>Feche o Rekordbox para aplicar as alterações.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="24"/>
+        <source>Done. A backup was saved first, and you can restore it from History.</source>
+        <translation>Pronto. Antes foi salvo um backup, que você pode restaurar pelo Histórico.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="29"/>
+        <source>The library changed since it was loaded, probably saved by Rekordbox. Nothing was written. Reload the library and apply again: your pending changes are kept.</source>
+        <translation>A biblioteca mudou desde que foi carregada, provavelmente salva pelo Rekordbox. Nada foi gravado. Recarregue a biblioteca e aplique de novo: suas alterações pendentes continuam aqui.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="37"/>
+        <source>Something went wrong and nothing was written.
+
+{0}</source>
+        <translation>Algo deu errado e nada foi gravado.
+
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="41"/>
+        <source>Something went wrong and the library may have changed. Restore the backup from History before opening Rekordbox.
+
+{0}</source>
+        <translation>Algo deu errado e a biblioteca pode ter mudado. Restaure o backup pelo Histórico antes de abrir o Rekordbox.
+
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="47"/>
+        <source>Nothing was written.</source>
+        <translation>Nada foi gravado.</translation>
+    </message>
+</context>
+<context>
+    <name>Writes</name>
+    <message>
+        <location filename="../src/rb_library_manager/core/writes.py" line="132"/>
+        <source>Backup from {0} ({1})</source>
+        <translation>Backup de {0} ({1})</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/core/writes.py" line="135"/>
+        <source>Before restoring the backup from {0}</source>
+        <translation>Antes de restaurar o backup de {0}</translation>
     </message>
 </context>
 </TS>

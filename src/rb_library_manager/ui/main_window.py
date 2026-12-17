@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from datetime import datetime
 
 from PySide6.QtCore import QProcess
 from PySide6.QtGui import QAction, QKeySequence
@@ -16,11 +17,14 @@ from PySide6.QtWidgets import (
 )
 
 from .. import __version__
+from ..core.changes import ChangeSet, CreatePlaylist
 from ..core.context import AppContext
 from ..core.modules import ModuleSpec, availability
+from .history_dialog import HistoryDialog
 from .home import HomePage
 from .module_shell import ModuleShell
 from .pending_bar import PendingBar
+from .preview_dialog import PreviewDialog
 from .settings_dialog import SettingsDialog
 
 
@@ -30,12 +34,14 @@ class MainWindow(QMainWindow):
         context: AppContext,
         modules: list[ModuleSpec],
         language: str,
+        dev_mode: bool = False,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
         self.context = context
         self.modules = modules
         self.language = language
+        self.dev_mode = dev_mode
         self.setWindowTitle("rb-library-manager")
         self.resize(1100, 720)
         self.setMinimumSize(760, 520)
@@ -47,7 +53,9 @@ class MainWindow(QMainWindow):
         self.stack = QStackedWidget()
         self.stack.addWidget(self.home)
         self.stack.addWidget(self.shell)
-        self.pending_bar = PendingBar()
+        self.pending_bar = PendingBar(context.pending)
+        self.pending_bar.review_button.clicked.connect(self.open_preview)
+        self.pending_bar.history_button.clicked.connect(self.open_history)
 
         central = QWidget()
         layout = QVBoxLayout(central)
@@ -75,6 +83,13 @@ class MainWindow(QMainWindow):
         quit_action.triggered.connect(self.close)
         file_menu.addAction(quit_action)
 
+        if self.dev_mode:
+            # Developer tools, only with --dev. Not translated on purpose.
+            dev_menu = self.menuBar().addMenu("&Developer")
+            test_playlist = QAction("Queue a test playlist (first 3 tracks)", self)
+            test_playlist.triggered.connect(self.queue_test_playlist)
+            dev_menu.addAction(test_playlist)
+
         help_menu = self.menuBar().addMenu(self.tr("&Help"))
         about = QAction(self.tr("&About rb-library-manager"), self)
         about.setMenuRole(QAction.MenuRole.AboutRole)
@@ -94,6 +109,42 @@ class MainWindow(QMainWindow):
 
     def show_home(self) -> None:
         self.stack.setCurrentWidget(self.home)
+
+    def closeEvent(self, event) -> None:
+        if self.context.writes.busy:
+            QMessageBox.information(
+                self,
+                self.tr("Writing changes"),
+                self.tr("Changes are being written. Close the app when they are done."),
+            )
+            event.ignore()
+            return
+        super().closeEvent(event)
+
+    def open_preview(self) -> None:
+        dialog = PreviewDialog(self.context.writes, self)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def open_history(self) -> None:
+        dialog = HistoryDialog(self.context.writes, self)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def queue_test_playlist(self) -> None:
+        library = self.context.library.library
+        if library is None:
+            QMessageBox.information(self, "Developer", "Load a library first.")
+            return
+        tracks = sorted(library.tracks.values(), key=lambda t: (t.title.lower(), t.id))[:3]
+        name = f"rb-library-manager test {datetime.now():%Y-%m-%d %H.%M.%S}"
+        self.context.pending.add(
+            ChangeSet(
+                title="Developer test playlist",
+                changes=(CreatePlaylist(name, tuple(t.id for t in tracks)),),
+                module_id="developer",
+            )
+        )
 
     def open_settings(self) -> None:
         dialog = SettingsDialog(self.language, self)

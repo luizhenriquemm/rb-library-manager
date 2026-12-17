@@ -78,6 +78,8 @@ class SourceInfo:
     rekordbox_version: str | None
     capabilities: frozenset[Capability]
     loaded_at: datetime
+    # SHA-256 of the database as it was read. Writing refuses if the file changed since.
+    fingerprint: str | None = None
 
 
 @dataclass(frozen=True)

@@ -51,6 +51,24 @@ Approved by the user (D22):
 - **Rekordbox running indicator.** The library card shows whether Rekordbox is running, checked every 5 seconds. Step 3 uses the same check to block writes.
 - Queries skip rows marked `rb_local_deleted`. The domain model holds tracks, playlists (with kind: playlist, folder, smart), My Tags (with groups), cues and the number of history sessions.
 
+## The write path (built in roadmap step 3)
+
+What was built, following the `master.db` writes section above:
+
+- **Changes are data.** `core/changes.py` defines each kind of change (so far: create a playlist, add tracks to a playlist). A module groups changes into a `ChangeSet`, which waits in `PendingChanges` until the user applies it. New kinds of change arrive with the modules that need them (remove a track, add a track, relink).
+- **Checks before writing**, in order: a library is loaded; its source can write; Rekordbox is closed (checked again right before writing); the file's SHA-256 still matches the snapshot that was loaded. If Rekordbox saved the library meanwhile, the app refuses and asks for a reload, keeping the pending changes.
+- **Backup**: `master.db` and `masterPlaylists6.xml` are copied into the app's data folder (`%LOCALAPPDATA%\rb-library-manager\rb-library-manager\backups` on Windows, `~/Library/Application Support/rb-library-manager/rb-library-manager/backups` on macOS), each copy checked by hash, with a `manifest.json`.
+- **One transaction**: every change is applied, then pyrekordbox commits once (bumping the USN and saving `masterPlaylists6.xml`). Any error rolls everything back; the app then checks the file still matches the backup.
+- **Log**: every apply, restore and refused attempt goes to `operations.jsonl` in the same folder.
+- **Restore**: from the History window. It refuses while Rekordbox runs, backs up the current state first (so a restore can be undone), copies the files back and checks their hashes, then reloads.
+
+Proposals by Claude, built and awaiting the user's review:
+
+- Keep the **last 10 backups** (about 45 MB each for the user's library); older ones are deleted. A setting can come later.
+- The pending-changes bar has **Discard**, **Review and apply…** and **History** instead of the mockup's Review / Apply / Log. "Apply" lives only inside the review window, so nothing can be written without seeing the preview first.
+- The app **won't close while a write is running**, and on quit it cancels loading and waits for background work.
+- A **Developer menu**, shown only with `--dev`, queues a test playlist with the first 3 tracks. It exists to try the write path before any module can write.
+
 ## Audio preview (approved, D14 and D17)
 
 Every module that shows tracks or files must let the user listen to them quickly. So playback belongs in the **core**, as a shared component, not in each module:

@@ -93,3 +93,15 @@ def make_fake_library(folder: Path, encrypted: bool = True) -> Path:
     connection.commit()
     connection.close()
     return path
+
+
+def execute(path: Path, sql: str) -> None:
+    """Change a fake library behind the app's back (as Rekordbox would)."""
+    import sqlcipher3
+    from pyrekordbox.masterdb.database import BLOB, deobfuscate
+
+    connection = sqlcipher3.connect(str(path))
+    connection.execute(f"PRAGMA key='{deobfuscate(BLOB)}'")
+    connection.execute(sql)
+    connection.commit()
+    connection.close()

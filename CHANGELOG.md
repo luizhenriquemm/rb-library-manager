@@ -8,3 +8,6 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 - Design docs: architecture, decisions, layout, Rekordbox facts, modules, roadmap.
 - `master.db` spikes: read, write a playlist, remove and add a track (`spike/`).
 - App skeleton (roadmap step 1): Python + PySide6 project managed with `uv`; main window with layout C (home with library card and module cards, module sidebar, pending-changes bar); module registry with capability checks; Loose files and Duplicates as placeholder modules; settings dialog with language choice (English, Português do Brasil), following the OS language on first launch; tests with `pytest-qt`.
+- Library connection (roadmap step 2): detect the installed Rekordbox; load `master.db` in the background from a temporary snapshot, never the live file; domain model for tracks, playlists, folders, smart playlists, My Tags, cues and history; library card with load, reload, cancel, open another `master.db`, error messages and a "Rekordbox is running" indicator; the last library reloads on startup.
+- English plural forms ("1 track", "2 tracks") through a plural-only English translation file.
+- Tests use a fake encrypted library built from the real Rekordbox 7.3 schema (`tests/fixtures/master_schema.sql`, structure only).

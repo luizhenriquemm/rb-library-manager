@@ -22,8 +22,7 @@ def test_pick_language(saved, system, expected):
 
 def test_every_language_has_compiled_translation():
     for code in i18n.LANGUAGES:
-        if code != i18n.DEFAULT_LANGUAGE:
-            assert (i18n.TRANSLATIONS_DIR / f"rb_library_manager_{code}.qm").is_file()
+        assert (i18n.TRANSLATIONS_DIR / f"rb_library_manager_{code}.qm").is_file()
 
 
 def test_portuguese_translation_loads(qapp):

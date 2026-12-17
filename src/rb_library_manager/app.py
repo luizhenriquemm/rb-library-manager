@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QApplication
 from . import __version__
 from .core import i18n
 from .core.context import AppContext
+from .core.library import LibraryController
 from .core.settings import APPLICATION, ORGANIZATION, Settings
 from .modules import all_modules
 from .resources import icon
@@ -28,6 +29,8 @@ def main() -> int:
     language = i18n.pick_language(settings.language, i18n.system_locale())
     app._translators = i18n.install_translators(app, language)  # keep them alive
 
-    window = MainWindow(AppContext(settings=settings), all_modules(), language)
+    library = LibraryController(settings)
+    window = MainWindow(AppContext(settings=settings, library=library), all_modules(), language)
     window.show()
+    library.start()
     return app.exec()

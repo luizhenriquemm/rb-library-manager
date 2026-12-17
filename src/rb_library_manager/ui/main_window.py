@@ -40,7 +40,7 @@ class MainWindow(QMainWindow):
         self.resize(1100, 720)
         self.setMinimumSize(760, 520)
 
-        self.home = HomePage(modules)
+        self.home = HomePage(modules, context.library)
         self.home.module_requested.connect(self.open_module)
         self.shell = ModuleShell(modules, context)
         self.shell.home_requested.connect(self.show_home)
@@ -58,6 +58,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central)
 
         self._build_menus()
+        context.library.state_changed.connect(self.refresh_availability)
         self.refresh_availability()
 
     def _build_menus(self) -> None:
@@ -81,7 +82,7 @@ class MainWindow(QMainWindow):
         help_menu.addAction(about)
 
     def refresh_availability(self) -> None:
-        source = None  # Sources arrive in roadmap step 2.
+        source = self.context.library.capabilities
         self.home.update_availability(source)
         for spec in self.modules:
             state = availability(spec, source)

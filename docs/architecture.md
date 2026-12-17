@@ -42,6 +42,15 @@ The modules in the diagram are only examples. Modules have not been discussed ye
 
 5. **Path mapping.** The core keeps a root-path mapping (for example, `C:\Music` ↔ `/Volumes/Music`) that all modules use.
 
+## Reading `master.db` (built in roadmap step 2)
+
+Proposals by Claude, built and awaiting the user's review:
+
+- **Read from a snapshot.** Loading copies `master.db` (with `masterPlaylists6.xml` and any SQLite sidecar files) to a temporary folder, reads the copy, and deletes it. The live file is never opened for reading, so reading can't change it or block Rekordbox, and it works while Rekordbox is running (the data is then as fresh as Rekordbox's last save). The copy takes a fraction of a second: the user's 3,478-track library loads in about 0.3 s.
+- **Startup.** On first launch the app detects Rekordbox and shows "Load library"; nothing loads until the user clicks. After a successful load, the app remembers that library and reloads it on every startup.
+- **Rekordbox running indicator.** The library card shows whether Rekordbox is running, checked every 5 seconds. Step 3 uses the same check to block writes.
+- Queries skip rows marked `rb_local_deleted`. The domain model holds tracks, playlists (with kind: playlist, folder, smart), My Tags (with groups), cues and the number of history sessions.
+
 ## Audio preview (approved, D14 and D17)
 
 Every module that shows tracks or files must let the user listen to them quickly. So playback belongs in the **core**, as a shared component, not in each module:

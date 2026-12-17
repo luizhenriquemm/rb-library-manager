@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .library import LibraryController
 from .settings import Settings
 
 
 @dataclass
 class AppContext:
     settings: Settings
-    # The loaded library source. None until step 2 of the roadmap adds sources.
-    source: object | None = None
+    library: LibraryController

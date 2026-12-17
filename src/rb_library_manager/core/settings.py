@@ -21,3 +21,14 @@ class Settings:
     def language(self, value: str) -> None:
         self._s.setValue("ui/language", value)
         self._s.sync()
+
+    @property
+    def last_library(self) -> str | None:
+        """Path of the last library loaded successfully, reloaded on startup."""
+        value = self._s.value("library/last_path")
+        return str(value) if value else None
+
+    @last_library.setter
+    def last_library(self, value: str | None) -> None:
+        self._s.setValue("library/last_path", value or "")
+        self._s.sync()

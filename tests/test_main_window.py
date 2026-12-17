@@ -2,13 +2,15 @@ import pytest
 from PySide6.QtCore import Qt
 
 from rb_library_manager.core.context import AppContext
+from rb_library_manager.core.library import LibraryController, LibraryState
 from rb_library_manager.modules import all_modules
 from rb_library_manager.ui.main_window import MainWindow
 
 
 @pytest.fixture
 def window(qtbot, settings):
-    win = MainWindow(AppContext(settings=settings), all_modules(), "en")
+    context = AppContext(settings=settings, library=LibraryController(settings))
+    win = MainWindow(context, all_modules(), "en")
     qtbot.addWidget(win)
     win.show()
     return win
@@ -45,3 +47,12 @@ def test_pending_bar_starts_empty(window):
 def test_language_setting_is_saved(settings):
     settings.language = "pt_BR"
     assert settings.language == "pt_BR"
+
+
+def test_module_text_follows_library_state(qtbot, window, fake_library):
+    window.open_module("duplicates")
+    page = window.shell.stack.currentWidget()
+    assert "No library loaded" in page.label.text()
+    window.context.library.load_file(fake_library)
+    qtbot.waitUntil(lambda: window.context.library.state is LibraryState.LOADED, timeout=10000)
+    assert page.label.text() == "This module is not built yet."

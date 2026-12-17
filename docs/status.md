@@ -4,7 +4,7 @@ _Last updated: 2026-12-17_
 
 ## Where we stopped
 
-**v0 development has started** (D20, D21). Roadmap step 1 (skeleton) is done; next is step 2. See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
+**v0 development has started** (D20, D21). Roadmap steps 1 (skeleton) and 2 (library connection) are done; next is step 3, the safe write path. See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
 
 The layout is chosen: option C, hybrid (D11).
 
@@ -18,9 +18,10 @@ The **track spike** for both modules is done: removing a track from the Collecti
 
 ## Next steps
 
-1. Roadmap step 2: library connection (detect Rekordbox, open `master.db` read-only, domain model, background loading). See [roadmap.md](roadmap.md).
-2. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
-3. More modules, if the user has other ideas.
+1. The user reviews Claude's proposals built in step 2 (reading from a snapshot, startup behavior): see [architecture.md](architecture.md#reading-masterdb-built-in-roadmap-step-2).
+2. Roadmap step 3: the safe write path (ChangeSet, preview, backup, Rekordbox-closed check, single transaction, log, restore). See [roadmap.md](roadmap.md).
+3. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
+4. More modules, if the user has other ideas.
 
 ## Session log
 
@@ -54,3 +55,4 @@ The **track spike** for both modules is done: removing a track from the Collecti
 - The user approved the playlist step after adding a file, ignoring smart playlists, and the two-tab layout for Loose files (D19). Commit postponed at the user's request.
 - Ran the track spike (`spike/db_spike_tracks.py`) and a manual check in Rekordbox, comparing our removal with Rekordbox's own. Our removal matches Rekordbox's rows, but the core must also delete orphaned artists, albums and genres plus the track's analysis and artwork files. `add_content` works, but the app must fill tags itself. Library and `share` folder restored and verified.
 - The user approved the v0 plan (D20) and committing straight to `develop` with a changelog (D21). Claude built roadmap step 1: the app skeleton with layout C, module registry, en/pt_BR translation and settings; 18 tests pass.
+- Step 2 built: Rekordbox detection, background loading of `master.db` from a temporary snapshot, domain model, library card with all states, running indicator. Loads the user's real library (3,478 tracks) in about 0.3 s. 32 tests pass, using a fake encrypted library built from the real schema.

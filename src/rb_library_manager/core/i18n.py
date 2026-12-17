@@ -42,13 +42,14 @@ def install_translators(app: QApplication, language: str) -> list[QTranslator]:
     The returned translators must be kept alive as long as they are installed.
     """
     QLocale.setDefault(QLocale(language))
-    if language == DEFAULT_LANGUAGE:
-        return []
     installed = []
+    # English loads too: its file holds the plural forms of the source strings.
     app_translator = QTranslator(app)
     if app_translator.load(str(TRANSLATIONS_DIR / f"rb_library_manager_{language}.qm")):
         app.installTranslator(app_translator)
         installed.append(app_translator)
+    if language == DEFAULT_LANGUAGE:
+        return installed
     qt_translator = QTranslator(app)
     qt_dir = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
     if qt_translator.load(f"qtbase_{language}", qt_dir):

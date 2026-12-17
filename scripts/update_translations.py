@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "src" / "rb_library_manager"
 TS_DIR = ROOT / "translations"
 QM_DIR = SOURCES / "i18n"
-LANGUAGES = ["pt_BR"]
+# English is the source language: its file only holds plural forms ("%n track(s)").
+LANGUAGES = {"pt_BR": [], "en": ["-pluralonly"]}
 
 
 def main() -> int:
@@ -31,7 +32,7 @@ def main() -> int:
     args = parser.parse_args()
 
     py_files = sorted(str(p) for p in SOURCES.rglob("*.py"))
-    for lang in LANGUAGES:
+    for lang, options in LANGUAGES.items():
         ts = TS_DIR / f"rb_library_manager_{lang}.ts"
         if not args.no_update:
             subprocess.run(
@@ -39,6 +40,7 @@ def main() -> int:
                     "pyside6-lupdate",
                     *py_files,
                     "-no-obsolete",
+                    *options,
                     "-target-language",
                     lang,
                     "-ts",

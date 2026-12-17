@@ -6,7 +6,6 @@ from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
-    QHBoxLayout,
     QLabel,
     QPushButton,
     QScrollArea,
@@ -16,41 +15,12 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.capabilities import Capability
+from ..core.library import LibraryController
 from ..core.modules import ModuleSpec, availability
 from ..resources import icon
+from .library_card import LibraryCard
 
 GRID_COLUMNS = 3
-
-
-class LibraryCard(QFrame):
-    """Shows which library is loaded. Loading arrives in roadmap step 2."""
-
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setObjectName("card")
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(16, 14, 16, 14)
-        layout.setSpacing(14)
-
-        art = QLabel()
-        art.setPixmap(icon("library").pixmap(QSize(36, 36)))
-        layout.addWidget(art)
-
-        texts = QVBoxLayout()
-        texts.setSpacing(2)
-        self.title = QLabel(self.tr("No library loaded"))
-        self.title.setObjectName("cardTitle")
-        self.detail = QLabel(self.tr("Connecting to your Rekordbox library is coming soon."))
-        self.detail.setObjectName("muted")
-        self.detail.setWordWrap(True)
-        texts.addWidget(self.title)
-        texts.addWidget(self.detail)
-        layout.addLayout(texts, 1)
-
-        self.open_button = QPushButton(self.tr("Load library…"))
-        self.open_button.setEnabled(False)
-        self.open_button.setToolTip(self.tr("Coming soon"))
-        layout.addWidget(self.open_button)
 
 
 class ModuleCard(QPushButton):
@@ -94,7 +64,12 @@ class ModuleCard(QPushButton):
 class HomePage(QWidget):
     module_requested = Signal(str)
 
-    def __init__(self, modules: list[ModuleSpec], parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        modules: list[ModuleSpec],
+        controller: LibraryController,
+        parent: QWidget | None = None,
+    ) -> None:
         super().__init__(parent)
         self.cards: dict[str, ModuleCard] = {}
 
@@ -103,7 +78,7 @@ class HomePage(QWidget):
         layout.setContentsMargins(32, 28, 32, 28)
         layout.setSpacing(20)
 
-        self.library_card = LibraryCard()
+        self.library_card = LibraryCard(controller)
         layout.addWidget(self.library_card)
 
         heading = QLabel(self.tr("Modules"))

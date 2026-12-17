@@ -42,6 +42,15 @@ The modules in the diagram are only examples. Modules have not been discussed ye
 
 5. **Path mapping.** The core keeps a root-path mapping (for example, `C:\Music` ↔ `/Volumes/Music`) that all modules use.
 
+## Audio preview (approved, D14 and D17)
+
+Every module that shows tracks or files must let the user listen to them quickly. So playback belongs in the **core**, as a shared component, not in each module:
+
+- One shared player in the main window (for example in the bottom bar), with play/pause, a seek bar and the current track's name.
+- Any list of tracks or files can start playback with one action: a play button on the row, the space bar, or a double click.
+- Implementation: Qt Multimedia (`QMediaPlayer`), which uses FFmpeg on both Windows and macOS since Qt 6.5. Supported formats need checking against what Rekordbox plays (MP3, WAV, AIFF, FLAC, M4A/AAC).
+- Later, to compare duplicates, the player could show the Rekordbox waveform from the analysis files (pyrekordbox's `anlz`).
+
 ## `master.db` writes
 
 Writing is a requirement (D8), so the write path gets extra protection:

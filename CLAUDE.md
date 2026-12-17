@@ -28,4 +28,5 @@ Target platforms: every OS Rekordbox runs on, which means **Windows and macOS**.
 | [docs/decisions.md](docs/decisions.md) | Decisions made and open questions |
 | [docs/architecture.md](docs/architecture.md) | Core design: sources, domain model, ChangeSet, stack, i18n |
 | [docs/layout.md](docs/layout.md) | UI layout options |
+| [docs/modules.md](docs/modules.md) | Module proposals and discussion |
 | [docs/rekordbox.md](docs/rekordbox.md) | Rekordbox technical facts that constrain the project |

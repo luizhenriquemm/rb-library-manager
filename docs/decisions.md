@@ -19,6 +19,18 @@
 
 - **D13. `master.db` writing through pyrekordbox is viable.** The spike passed on the user's real library (Rekordbox 7.3.0, pyrekordbox 0.5.0): read, write on a copy, and Rekordbox accepted the changed copy. The open spike item is closed. See [rekordbox.md](rekordbox.md#spike-results-on-the-real-library-session-4-2026-12-17). _(session 4)_
 
+- **D14. Listening is always at hand.** Whenever a module deals with files, or with Collection tracks that have files, the user must have a quick, practical and convenient way to listen to the music, in every module. _(session 4)_
+
+- **D15. Duplicates module: list, listen, decide case by case.** The module lists duplicates and the user decides each case. The user can play each track and interact with playback (seek through it) to compare. The action is to delete the duplicate, with a checkbox to also delete its file. See [modules.md](modules.md#1-duplicates). _(session 4)_
+
+- **D16. Loose files module: relink first, then add or delete.** When a loose file is found, the module searches the Collection for tracks whose files are missing, to detect a moved or renamed file and relink it. Otherwise the user can add the file to the Collection, by direct insertion into `master.db` (the user then has Rekordbox analyze it on next launch, for the waveform and auto cue points) or through an XML import, or delete the file. See [modules.md](modules.md#2-loose-files). _(session 4)_
+
+- **D17. Shared audio player, trash, and delete warnings.** The user approved three proposals: (1) playback is a shared player in the core, used by every module ([architecture.md](architecture.md#audio-preview-approved-d14-d17)); (2) deleting a file sends it to the system trash, never a permanent delete; (3) when a track is removed from the Collection, the ChangeSet preview warns that it also leaves every playlist and loses its cues, My Tags and history, and lists the playlists affected. _(session 4)_
+
+- **D18. Loose files also covers tracks in no playlist.** Besides files outside the Collection, the module lists Collection tracks that are in no playlist. The user can select them and create a new playlist with them or add them to an existing one. See [modules.md](modules.md#2-loose-files). _(session 4)_
+
+- **D19. Loose files details.** (1) Right after a file is added to the Collection, the module offers to put it in a new or existing playlist. (2) Smart playlists don't count as "being in a playlist"; only regular playlists do. The list shows, as a column, which smart playlists a track matches. (3) The module has two tabs: "Not in the Collection" and "In no playlist". _(session 4)_
+
 ## Open
 
 _None right now._

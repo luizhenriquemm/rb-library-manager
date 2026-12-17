@@ -12,9 +12,15 @@ The i18n approach is approved (D12).
 
 The **`master.db` spike is done** (session 4, D13). Read and write on a copy of the real library passed, and Rekordbox 7.3.0 opened the changed copy normally. See [rekordbox.md](rekordbox.md#spike-results-on-the-real-library-session-4-2026-12-17). No open items remain in [decisions.md](decisions.md).
 
+The **modules discussion has started**. The user proposed the first two (duplicates, loose files). The user decided how both should work (D15, D16), and that every module must offer quick playback (D14). Details and remaining proposals are in [modules.md](modules.md).
+
+The **track spike** for both modules is done: removing a track from the Collection and adding one with `add_content` both work, and Rekordbox accepted them. Findings that shape the core are in [rekordbox.md](rekordbox.md#track-spike-removing-and-adding-tracks-session-4-2026-12-17).
+
 ## Next steps
 
-1. Start discussing the modules.
+1. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
+2. More modules, if the user has other ideas.
+3. Commit and push the docs changes from session 4's modules discussion (the user asked to commit later).
 
 ## Session log
 
@@ -42,3 +48,8 @@ The **`master.db` spike is done** (session 4, D13). Read and write on a copy of 
 - Ran `spike/db_spike.py` and `--write` on copies of the real library: all checks passed, originals unchanged. Installed Rekordbox is 7.3.0. Results in [rekordbox.md](rekordbox.md#spike-results-on-the-real-library-session-4-2026-12-17).
 - Manual check: Claude swapped the changed copy into the Rekordbox folder (originals renamed to `.orig`, plus an extra backup with SHA-256 hashes). The user opened Rekordbox: the test playlist showed its 3 tracks. Claude then restored the originals (hashes match) and moved Rekordbox's automatic backup of the test database out of the Rekordbox folder, into `spike/spike-work/`.
 - The spike is closed (D13).
+- Modules discussion started: the user proposed Duplicates and Loose files. Claude wrote proposals in [modules.md](modules.md) (criteria, names, actions, open questions).
+- The user decided: Duplicates lists and lets the user decide case by case, with playback, deleting the track and optionally its file (D15). Loose files relinks moved files first, else adds via direct insertion or XML, or deletes (D16). Quick listening in every module (D14).
+- The user approved the shared player, deleting to trash, and the delete warnings in the preview (D17). Loose files also lists tracks in no playlist, to put them in a new or existing playlist (D18).
+- The user approved the playlist step after adding a file, ignoring smart playlists, and the two-tab layout for Loose files (D19). Commit postponed at the user's request.
+- Ran the track spike (`spike/db_spike_tracks.py`) and a manual check in Rekordbox, comparing our removal with Rekordbox's own. Our removal matches Rekordbox's rows, but the core must also delete orphaned artists, albums and genres plus the track's analysis and artwork files. `add_content` works, but the app must fill tags itself. Library and `share` folder restored and verified.

@@ -70,3 +70,34 @@ Windows 11, Python 3.14, pyrekordbox 0.5.0, the user's Rekordbox 7.3.0 library (
 Rekordbox 7.3.0 is newer than any version pyrekordbox was tested with, so rerun the spike after updates to either.
 
 **Side effect seen during the manual check:** when Rekordbox opened the swapped database, it wrote its own automatic backup `master.backup.<date>.db` in its folder, and it updated `automixPlaylist6.xml`, `networkAnalyze6.db` and `networkRecommend.db`. Any test that swaps files in the Rekordbox folder must also remove that backup afterwards, or it keeps the test data.
+
+### Track spike: removing and adding tracks (session 4, 2026-12-17)
+
+Script: [spike/db_spike_tracks.py](../spike/db_spike_tracks.py). Same safety as the first spike: it changes only a copy. The changed copy was then swapped into the Rekordbox folder for a manual check, with backups of the originals and of the whole `share` folder. Everything was restored afterwards and verified by hash.
+
+**What references a track.** 17 table/column pairs hold a track ID: `djmdSongPlaylist`, `djmdSongHistory`, `djmdSongMyTag`, `djmdSongTagList`, `djmdSongSampler`, `djmdSongHotCueBanklist`, `djmdSongRelatedTracks`, `djmdSongRequestList`, `djmdCloudExportSongPlaylist`, `djmdCue`, `djmdMixerParam`, `djmdActiveCensor`, `djmdRecommendLike` (two columns), `contentCue`, `contentActiveCensor`, `contentFile`. The database has **no foreign keys and no triggers**, so whoever removes a track must clean all of them. Most of the `djmdSong*` tables are ordered lists (`TrackNo`), so positions after the removed row must move up.
+
+**Removing a track.**
+
+| | Our code ("Senta Poca - Eletrofunk") | Rekordbox's own Remove from Collection ("Barbie Eletrofunk") |
+|---|---|---|
+| Rows | Deleted in playlists (3), history (4), cues (4), mixer params, `contentCue`, `contentFile` (5) | The same tables and counts |
+| Soft delete (`rb_local_deleted`) | No | No: Rekordbox deletes the rows for real |
+| Artist, album, genre left with no track | Left behind (1 each) | Deleted. Rekordbox also deleted the 3 orphans our code left |
+| Analysis files (`share/PIONEER/USBANLZ/...`) and artwork (`share/PIONEER/Artwork/...`) | Left behind | Deleted |
+
+So the core's "remove from Collection" must also delete orphaned artists, albums and genres, and the track's analysis and artwork folders. The original library had zero orphans, which confirms Rekordbox keeps it clean.
+
+**Manual check of our removal.** The user didn't open the affected playlists in Rekordbox, so there is no visual check. The database shows Rekordbox worked on top of our change without trouble: "Barbie Eletrofunk" was in the same three playlists as "Senta Poca", and after Rekordbox removed it, each playlist had lost exactly the two tracks with positions still 1..n, no gaps or repeats. Do the visual check when testing the core's real remove implementation.
+
+**Adding a track** with `add_content` (a generated 2-minute MP3):
+
+- Rekordbox showed it, in the new playlist, as an unanalyzed track. After the user ran Analyze, it had length 2:00, BPM 128.00, a key, 8 cues and its analysis files.
+- Rekordbox did **not** read the file's tags: the title stayed as the file name passed to `add_content`, and the artist stayed empty. The core must read the tags itself (for example with `mutagen`) and fill title, artist, album, genre and the like when adding.
+
+**pyrekordbox notes:**
+
+- It has no model for some tables (for example `djmdSongRequestList`), so the remove code needs plain SQL for those.
+- `remove_from_playlist` commits by itself in the middle. The core can't use it inside a ChangeSet, which must be one transaction; it must do the same work without committing.
+- The test playlist's name, `rb-library-manager spike add 2026-12-17 01:06:44`, showed in Rekordbox only as "rb-library-manager". The name in the database was still whole after Rekordbox closed, so this is most likely the sidebar cutting the text. Not confirmed; check with a wider sidebar next time.
+- Rekordbox's own side effects when it opens a database: it writes `master.backup.<date>.db` and updates `automixPlaylist6.xml`, `networkAnalyze6.db` and `networkRecommend.db`.

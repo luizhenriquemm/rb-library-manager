@@ -1,0 +1,93 @@
+# Modules
+
+> **Status:** under discussion since session 4. Everything below is a **proposal** unless it cites a decision in [decisions.md](decisions.md).
+
+The user's first two module ideas (session 4): finding duplicate tracks, and finding music files that are not in the Rekordbox collection.
+
+Terminology: Rekordbox calls its main library the **Collection** ("Coleção" in the Portuguese UI). In `master.db`, each track in the Collection is a row in `djmdContent`.
+
+---
+
+## 1. Duplicates
+
+**User's idea:** search one or more playlists for repeated tracks. The same song often has slightly different names, so name matching is not enough. The user suggested audio fingerprinting, as in MusicBrainz Picard, and a configurable criterion.
+
+**Proposed name:** "Duplicates" (pt_BR: "Duplicadas").
+
+### Decided (D15)
+
+- The module **only lists** duplicate groups. The user decides **case by case**; nothing is resolved automatically.
+- The user can **play each track and interact with playback** (seek) to compare them (see also D14).
+- The action is **delete the duplicate**, with a checkbox to **also delete its file**.
+
+**Wish, not a decision:** later, show on the track's timeline where two versions differ. The user flagged this as a wish to discuss later.
+
+### Scope (proposal)
+
+The user picks where to search: the whole Collection, or one or more playlists. A second option controls the kind of duplicate:
+
+- the same track appearing twice in one playlist;
+- two different Collection entries that are the same song, whether or not they share a playlist.
+
+### Criteria (proposal)
+
+The criteria are configurable, and each can run on its own. Each one assigns a confidence level to a match:
+
+| Criterion | How | Catches | Cost |
+|---|---|---|---|
+| Same file | Same path, or same size and content hash | The same file imported twice | Fast |
+| Metadata | Normalize title and artist (case, accents, punctuation, `feat.`, `(Original Mix)`), fuzzy comparison, duration within ±2 s | Slightly different names | Fast |
+| Audio fingerprint | Chromaprint (`fpcalc`), the engine Picard uses through AcoustID. Fingerprints are compared locally, so no web service is needed | Different names and tags, different files of the same audio (MP3 vs. WAV) | Slow on first run, then cached |
+
+Notes on fingerprints:
+
+- The fingerprints go in the app's local cache (architecture principle 4), keyed by path, size and modification date. Only new or changed files are fingerprinted again.
+- The first run over about 3,500 tracks is estimated at tens of minutes, as a background task with progress and cancel. This estimate needs measuring.
+- `fpcalc` must be bundled for Windows and macOS. Its license (LGPL, with FFmpeg inside) needs checking before distribution.
+- Different edits of the same song (radio edit vs. extended mix) can share a large part of their audio. The module must show these matches as "similar", not "identical", because a DJ often wants to keep both.
+- Chromaprint fingerprints are time-aligned, so they could also support the "where do they differ" wish later.
+
+### Deleting a duplicate (proposal and risks)
+
+- "Delete" removes the track from the Collection, which also removes it from every playlist and drops its cues, My Tags and play history. Decided (D17): the preview says so, and shows which playlists will lose the track.
+- pyrekordbox has no helper for removing a track from the Collection. The session 4 spike worked it out: remove the rows in 17 tables, close up positions, then delete orphaned artists, albums and genres and the track's analysis and artwork files, as Rekordbox does. See [rekordbox.md](rekordbox.md#track-spike-removing-and-adding-tracks-session-4-2026-12-17).
+- Decided (D17): the "also delete the file" checkbox sends the file to the system trash, not a permanent delete.
+
+---
+
+## 2. Loose files
+
+**User's idea:** find music files in a configurable folder that are not in the Collection. The user can then delete them, for example songs that were removed from the library before, or add them back to the Collection.
+
+**Proposed name:** "Loose files" (pt_BR: "Arquivos soltos"). Alternatives: "Untracked files", "Files outside the collection".
+
+### Decided (D16)
+
+1. When the module finds a loose file, it searches the Collection for tracks whose file is **missing** from storage, to detect a file that was moved or renamed. If it matches, the user can **relink** the track to the file (`update_content_path`), which keeps cues, My Tags and playlists.
+2. Otherwise, the user can:
+   - **add the file to the Collection by direct insertion** into `master.db` (pyrekordbox's `add_content`). The track enters without analysis; the user then has Rekordbox analyze it on next launch, for the waveform and auto cue points;
+   - **add it through XML**: generate a Rekordbox XML for the user to import;
+   - **delete the file**.
+3. The user can listen to each file before deciding (D14).
+4. **Tracks in no playlist (D18):** the module also lists Collection tracks that are in no playlist. The user selects some or all of them and either **creates a new playlist** with them or **adds them to an existing playlist**.
+
+With D18, the module covers both kinds of loose music: files outside the Collection, and tracks in the Collection but in no playlist. Layout (D19): two tabs, "Not in the Collection" and "In no playlist".
+
+### How it works (proposal)
+
+1. The user picks one or more folders and the file types (default: the formats Rekordbox plays, such as MP3, WAV, AIFF, FLAC, M4A/AAC).
+2. The module compares the files on disk with the paths in `djmdContent`. The comparison ignores case on Windows and normalizes Unicode on macOS, where file names are stored decomposed (NFD). It also applies the core's path mapping.
+3. Results: files on disk that are not in the Collection.
+4. Matching a loose file with a missing track: by file name, size and duration first, and by audio fingerprint when that is ambiguous. The fingerprint cache is shared with the Duplicates module.
+
+### Risks and proposals
+
+- **Direct insertion works** (session 4 spike): Rekordbox shows the track as unanalyzed, and its analysis fills in length, BPM, key, waveform and cues. Rekordbox does not read the file's tags, so the module reads them and fills title, artist, album and genre itself.
+- Decided (D17): deleting sends files to the system trash (Recycle Bin / Trash), never a permanent delete. Deleting goes through the ChangeSet preview like any other change.
+- Decided (D19): when a file is added to the Collection, offer the same "new playlist / existing playlist" step, so it doesn't become a track in no playlist right away.
+- Decided (D19): smart playlists don't count as "being in a playlist", because their content changes with their rules. Only regular playlists count. The list shows, as a column, which smart playlists a track matches.
+- Creating playlists and adding tracks uses `create_playlist` and `add_to_playlist`, the same operations the session 4 spike tested and Rekordbox accepted. No new spike needed.
+
+### Notes
+
+- `master.db` doesn't keep removed tracks, so the module can't tell a file that "used to be" in the library from one that was never imported. The user decides.

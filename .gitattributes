@@ -1,0 +1,15 @@
+# Store text files with LF in the repository, on every OS.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files.
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.qm binary
+*.db binary

@@ -45,5 +45,6 @@ The script proves that pyrekordbox writes the copy correctly. It can't prove tha
 3. Copy `master.db` and `masterPlaylists6.xml` from the run folder into the Rekordbox folder.
 4. Open Rekordbox. Check that the test playlist is there with its three tracks, and that the rest of the library looks normal.
 5. Close Rekordbox, delete the two copied files, and rename the `.orig` files back.
+6. Rekordbox writes its own backup of the database it opened, named `master.backup.<date>.db`, in the same folder. That backup holds the test playlist, so move it out of the Rekordbox folder too.
 
 If your Rekordbox account uses **Cloud Library Sync**, turn it off before step 4, or skip this check. Otherwise the test playlist may sync to your other devices.

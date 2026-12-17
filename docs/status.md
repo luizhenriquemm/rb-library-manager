@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-12-16_
+_Last updated: 2026-12-17_
 
 ## Where we stopped
 
@@ -10,12 +10,11 @@ The layout is chosen: option C, hybrid (D11).
 
 The i18n approach is approved (D12).
 
-Still open: the **`master.db` write spike**. The user made a manual backup of their Rekordbox data. Claude wrote [spike/db_spike.py](../spike/README.md) and tested it against a fake encrypted database (all checks passed). Rekordbox is not installed on the machine used in session 3, so the spike must run on the user's Rekordbox machine.
+The **`master.db` spike is done** (session 4, D13). Read and write on a copy of the real library passed, and Rekordbox 7.3.0 opened the changed copy normally. See [rekordbox.md](rekordbox.md#spike-results-on-the-real-library-session-4-2026-12-17). No open items remain in [decisions.md](decisions.md).
 
 ## Next steps
 
-1. The user runs `spike/db_spike.py`, then `--write`, on the Rekordbox machine and sends back the `report.txt` files. Optionally, they confirm by hand that Rekordbox accepts the changed copy (steps in [spike/README.md](../spike/README.md)). Writing is a requirement, so this is the biggest technical risk.
-2. Start discussing the modules.
+1. Start discussing the modules.
 
 ## Session log
 
@@ -37,3 +36,9 @@ Still open: the **`master.db` write spike**. The user made a manual backup of th
 - Claude built clickable mockups of layouts A, B and C (link in [layout.md](layout.md)). The user chose option C, hybrid.
 - The user approved the i18n approach (D12).
 - The user backed up their Rekordbox library. Claude studied pyrekordbox 0.5.0 (findings in [rekordbox.md](rekordbox.md#pyrekordbox-findings-session-3-version-050)) and wrote the `master.db` spike script.
+
+### 2026-12-17 — session 4
+- Continued on the user's Rekordbox machine (Windows 11, Python 3.14, pyrekordbox 0.5.0 already installed).
+- Ran `spike/db_spike.py` and `--write` on copies of the real library: all checks passed, originals unchanged. Installed Rekordbox is 7.3.0. Results in [rekordbox.md](rekordbox.md#spike-results-on-the-real-library-session-4-2026-12-17).
+- Manual check: Claude swapped the changed copy into the Rekordbox folder (originals renamed to `.orig`, plus an extra backup with SHA-256 hashes). The user opened Rekordbox: the test playlist showed its 3 tracks. Claude then restored the originals (hashes match) and moved Rekordbox's automatic backup of the test database out of the Rekordbox folder, into `spike/spike-work/`.
+- The spike is closed (D13).

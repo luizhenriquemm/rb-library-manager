@@ -46,8 +46,27 @@ Read from the 0.5.0 source code and docs:
 Writing to `master.db` is a requirement (D8), so this must be checked early, on a **copy** of the user's real Rekordbox 7 database. The script in [spike/](../spike/README.md) does it:
 
 1. ~~**Opening the database:** how pyrekordbox gets the key for Rekordbox 7.~~ Answered: the key is embedded.
-2. **Reading** tracks, playlists, folders, cues and My Tags from the real database.
-3. **Writing** a harmless change (creating a playlist) on the copy, then optionally opening the changed copy in Rekordbox to confirm it was accepted.
-4. **pyrekordbox's support level** for the user's exact Rekordbox 7 version (tested up to 7.0.9).
+2. ~~**Reading** tracks, playlists, folders, cues and My Tags from the real database.~~ Passed (session 4).
+3. ~~**Writing** a harmless change (creating a playlist) on the copy, then opening the changed copy in Rekordbox.~~ Passed (session 4): Rekordbox 7.3.0 opened the changed copy and showed the test playlist with its 3 tracks.
+4. **pyrekordbox's support level** for the user's exact Rekordbox 7 version (tested up to 7.0.9). The user runs **7.3.0** (build 7.3.0.0379). Read and write worked anyway, and Rekordbox accepted the result (session 4). Recheck after pyrekordbox or Rekordbox updates.
 
-The script passed every check against a fake encrypted database built from pyrekordbox's own models. It still has to run against the user's real library.
+The script passed every check against a fake encrypted database built from pyrekordbox's own models (session 3).
+
+### Spike results on the real library (session 4, 2026-12-17)
+
+Windows 11, Python 3.14, pyrekordbox 0.5.0, the user's Rekordbox 7.3.0 library (`master.db` 43.7 MB). All checks passed, and the originals were unchanged after both runs.
+
+| Check | Result |
+|---|---|
+| Open and unlock the copy | OK, 0.02 to 0.16 s |
+| Counts | 3,478 tracks, 13 playlists and folders, 360 playlist entries, 44 My Tags, 13,825 cues, 10 history sessions |
+| Load all tracks with artists | 1.05 to 1.14 s |
+| Create a playlist with 3 tracks, commit, reopen | OK, playlist found with 3 tracks |
+| Local USN | 149678 -> 149683 (+5) |
+| `masterPlaylists6.xml` | updated with the new playlist |
+
+| Rekordbox opens the changed copy | OK: the test playlist appeared with its 3 tracks, no warnings (manual check by the user) |
+
+Rekordbox 7.3.0 is newer than any version pyrekordbox was tested with, so rerun the spike after updates to either.
+
+**Side effect seen during the manual check:** when Rekordbox opened the swapped database, it wrote its own automatic backup `master.backup.<date>.db` in its folder, and it updated `automixPlaylist6.xml`, `networkAnalyze6.db` and `networkRecommend.db`. Any test that swaps files in the Rekordbox folder must also remove that backup afterwards, or it keeps the test data.

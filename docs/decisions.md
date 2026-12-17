@@ -17,6 +17,8 @@
 
 - **D12. i18n approach.** Qt's translation system (`tr()`, `.ts`/`.qm`), languages `en` (default) and `pt_BR`, a picker in the settings, first launch follows the OS language when supported, Rekordbox data is never translated. See [architecture.md](architecture.md#internationalization-i18n). _(session 3)_
 
+- **D13. `master.db` writing through pyrekordbox is viable.** The spike passed on the user's real library (Rekordbox 7.3.0, pyrekordbox 0.5.0): read, write on a copy, and Rekordbox accepted the changed copy. The open spike item is closed. See [rekordbox.md](rekordbox.md#spike-results-on-the-real-library-session-4-2026-12-17). _(session 4)_
+
 ## Open
 
-- **`master.db` write spike:** before building the core, confirm on a copy of the user's real database that pyrekordbox can open, read and write a Rekordbox 7 `master.db`. See [rekordbox.md](rekordbox.md#risks-to-verify).
+_None right now._

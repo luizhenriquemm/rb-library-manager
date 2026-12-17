@@ -35,6 +35,8 @@
 
 - **D21. Git workflow for v0.** Commit straight to `develop`, no feature branches for now, since everything is v0. Commit messages are short and objective, and `CHANGELOG.md` records what changed. _(session 4)_
 
+- **D22. Reading and startup behavior.** The user approved Claude's step 2 proposals: the app reads `master.db` from a temporary snapshot, never the live file; on first launch it waits for the user to click "Load library"; afterwards it reloads the last library on startup. See [architecture.md](architecture.md#reading-masterdb-built-in-roadmap-step-2). _(session 4)_
+
 ## Open
 
 _None right now._

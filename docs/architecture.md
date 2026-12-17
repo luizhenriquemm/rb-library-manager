@@ -44,7 +44,7 @@ The modules in the diagram are only examples. Modules have not been discussed ye
 
 ## Reading `master.db` (built in roadmap step 2)
 
-Proposals by Claude, built and awaiting the user's review:
+Approved by the user (D22):
 
 - **Read from a snapshot.** Loading copies `master.db` (with `masterPlaylists6.xml` and any SQLite sidecar files) to a temporary folder, reads the copy, and deletes it. The live file is never opened for reading, so reading can't change it or block Rekordbox, and it works while Rekordbox is running (the data is then as fresh as Rekordbox's last save). The copy takes a fraction of a second: the user's 3,478-track library loads in about 0.3 s.
 - **Startup.** On first launch the app detects Rekordbox and shows "Load library"; nothing loads until the user clicks. After a successful load, the app remembers that library and reloads it on every startup.

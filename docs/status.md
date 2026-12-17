@@ -18,10 +18,9 @@ The **track spike** for both modules is done: removing a track from the Collecti
 
 ## Next steps
 
-1. The user reviews Claude's proposals built in step 2 (reading from a snapshot, startup behavior): see [architecture.md](architecture.md#reading-masterdb-built-in-roadmap-step-2).
-2. Roadmap step 3: the safe write path (ChangeSet, preview, backup, Rekordbox-closed check, single transaction, log, restore). See [roadmap.md](roadmap.md).
-3. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
-4. More modules, if the user has other ideas.
+1. Roadmap step 3: the safe write path (ChangeSet, preview, backup, Rekordbox-closed check, single transaction, log, restore). See [roadmap.md](roadmap.md).
+2. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
+3. More modules, if the user has other ideas.
 
 ## Session log
 

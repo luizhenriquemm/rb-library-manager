@@ -6,3 +6,7 @@ venv/
 
 # Spike runs: copies of the user's Rekordbox library, never commit
 spike-work/
+
+# Tools
+.ruff_cache/
+.pytest_cache/

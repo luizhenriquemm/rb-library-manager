@@ -8,7 +8,7 @@ Each step ends with something that runs.
 
 | Step | Delivers | What the user can see | Status |
 |---|---|---|---|
-| 1. Skeleton | Project layout, app window with layout C (home with module cards and library card, icon sidebar, pending-changes bar), module system, en/pt_BR translation, settings | The app opens; navigate home ↔ the two (empty) modules; switch language | In progress |
+| 1. Skeleton | Project layout, app window with layout C (home with module cards and library card, icon sidebar, pending-changes bar), module system, en/pt_BR translation, settings | The app opens; navigate home ↔ the two (empty) modules; switch language | Done (session 4) |
 | 2. Library connection | Detect Rekordbox, open `master.db` read-only, domain model (track, playlist, folder, cue, My Tag), background loading | The library card shows the tracks and playlists | |
 | 3. Safe write path | ChangeSet, preview, Rekordbox-closed check, automatic backup, single transaction, operation log, restore a backup | A test action previews, backs up and writes; the backup can be restored | |
 | 4. Shared player | Audio player in the core (D14, D17) | Play any track from a list | |

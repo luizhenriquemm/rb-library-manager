@@ -1,0 +1,23 @@
+"""User settings, stored by Qt in the OS's usual place (registry on Windows, plist on macOS)."""
+
+from __future__ import annotations
+
+from PySide6.QtCore import QSettings
+
+ORGANIZATION = "rb-library-manager"
+APPLICATION = "rb-library-manager"
+
+
+class Settings:
+    def __init__(self, qsettings: QSettings | None = None) -> None:
+        self._s = qsettings or QSettings(ORGANIZATION, APPLICATION)
+
+    @property
+    def language(self) -> str | None:
+        value = self._s.value("ui/language")
+        return str(value) if value else None
+
+    @language.setter
+    def language(self, value: str) -> None:
+        self._s.setValue("ui/language", value)
+        self._s.sync()

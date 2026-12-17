@@ -4,7 +4,7 @@ _Last updated: 2026-12-17_
 
 ## Where we stopped
 
-We are still designing the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
+**v0 development has started** (D20, D21). Roadmap step 1 (skeleton) is done; next is step 2. See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
 
 The layout is chosen: option C, hybrid (D11).
 
@@ -18,9 +18,9 @@ The **track spike** for both modules is done: removing a track from the Collecti
 
 ## Next steps
 
-1. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
-2. More modules, if the user has other ideas.
-3. Commit and push the docs changes from session 4's modules discussion (the user asked to commit later).
+1. Roadmap step 2: library connection (detect Rekordbox, open `master.db` read-only, domain model, background loading). See [roadmap.md](roadmap.md).
+2. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
+3. More modules, if the user has other ideas.
 
 ## Session log
 
@@ -53,3 +53,4 @@ The **track spike** for both modules is done: removing a track from the Collecti
 - The user approved the shared player, deleting to trash, and the delete warnings in the preview (D17). Loose files also lists tracks in no playlist, to put them in a new or existing playlist (D18).
 - The user approved the playlist step after adding a file, ignoring smart playlists, and the two-tab layout for Loose files (D19). Commit postponed at the user's request.
 - Ran the track spike (`spike/db_spike_tracks.py`) and a manual check in Rekordbox, comparing our removal with Rekordbox's own. Our removal matches Rekordbox's rows, but the core must also delete orphaned artists, albums and genres plus the track's analysis and artwork files. `add_content` works, but the app must fill tags itself. Library and `share` folder restored and verified.
+- The user approved the v0 plan (D20) and committing straight to `develop` with a changelog (D21). Claude built roadmap step 1: the app skeleton with layout C, module registry, en/pt_BR translation and settings; 18 tests pass.

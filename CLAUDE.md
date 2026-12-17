@@ -14,7 +14,7 @@ Target platforms: every OS Rekordbox runs on, which means **Windows and macOS**.
   - Talk to the user in **Brazilian Portuguese**.
   - Write code, comments, commit messages and repository docs in **English**.
   - The UI defaults to English and must be translatable. Brazilian Portuguese (`pt_BR`) ships as a second language.
-- **Current phase: designing the core.** There is no code yet. Don't start implementing until the open items in [docs/decisions.md](docs/decisions.md) are closed or the user asks for it.
+- **Current phase: building v0** following [docs/roadmap.md](docs/roadmap.md) (D20). Commit straight to `develop` with short, objective messages, and update `CHANGELOG.md` with each change (D21).
 - **At the start of a session,** read [docs/status.md](docs/status.md) to see where things stopped.
 - **When a topic or session ends,** update `docs/status.md` (where we stopped, next steps, session log) and record what the user decided in `docs/decisions.md`. The user continues the work from other devices, so anything not in the docs is lost.
 - Always tell apart a **proposal** (something Claude suggested) from a **decision** (something the user approved).
@@ -29,4 +29,6 @@ Target platforms: every OS Rekordbox runs on, which means **Windows and macOS**.
 | [docs/architecture.md](docs/architecture.md) | Core design: sources, domain model, ChangeSet, stack, i18n |
 | [docs/layout.md](docs/layout.md) | UI layout options |
 | [docs/modules.md](docs/modules.md) | Module proposals and discussion |
+| [docs/roadmap.md](docs/roadmap.md) | v0 development plan and progress |
+| [CHANGELOG.md](CHANGELOG.md) | What changed, per version |
 | [docs/rekordbox.md](docs/rekordbox.md) | Rekordbox technical facts that constrain the project |

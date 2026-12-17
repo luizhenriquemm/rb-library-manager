@@ -31,6 +31,10 @@
 
 - **D19. Loose files details.** (1) Right after a file is added to the Collection, the module offers to put it in a new or existing playlist. (2) Smart playlists don't count as "being in a playlist"; only regular playlists do. The list shows, as a column, which smart playlists a track matches. (3) The module has two tabs: "Not in the Collection" and "In no playlist". _(session 4)_
 
+- **D20. Development plan for the base app (v0).** Four steps, each ending in something that runs: (1) skeleton, (2) library connection, (3) safe write path, (4) shared player; then the modules. Tools: `uv`, `ruff`, `pytest` with `pytest-qt`; tests never touch the user's library. See [roadmap.md](roadmap.md). _(session 4)_
+
+- **D21. Git workflow for v0.** Commit straight to `develop`, no feature branches for now, since everything is v0. Commit messages are short and objective, and `CHANGELOG.md` records what changed. _(session 4)_
+
 ## Open
 
 _None right now._

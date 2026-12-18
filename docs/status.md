@@ -4,7 +4,7 @@ _Last updated: 2026-12-18_
 
 ## Where we stopped
 
-**v0 development has started** (D20, D21). **The v0 base app is complete**: roadmap steps 1 (skeleton), 2 (library connection), 3 (safe write path) and 4 (shared player) are done. **The Loose files module is done** (D25). **The Duplicates module is built** and awaits the user's review: Claude's choices are listed in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review). See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
+**v0 development has started** (D20, D21). **The v0 base app is complete**: roadmap steps 1 (skeleton), 2 (library connection), 3 (safe write path) and 4 (shared player) are done. **The Loose files module is done** (D25). **The Duplicates module is built** and awaits the user's review: Claude's choices are listed in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review). **The Spotify playlists module is built** (D28) and awaits the user's review and a first test with their own Spotify account: see [modules.md](modules.md#3-spotify-playlists). See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
 
 The layout is chosen: option C, hybrid (D11).
 
@@ -19,8 +19,9 @@ The **track spike** for both modules is done: removing a track from the Collecti
 ## Next steps
 
 1. The user tries the Duplicates module and reviews Claude's choices in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review).
-2. Test the real remove-from-Collection in Rekordbox and look at the affected playlists on screen (not done in the spike). It passed on a copy of the library.
-4. More modules, if the user has other ideas.
+2. The user creates their Spotify developer app, connects, and tries the Spotify playlists module on real playlists; then reviews Claude's choices in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review-1). The matching thresholds were only tested with made-up songs, since Claude has no access to the user's Spotify account.
+3. Test the real remove-from-Collection in Rekordbox and look at the affected playlists on screen (not done in the spike). It passed on a copy of the library. Likewise, look at a replicated "Spotify" folder in Rekordbox.
+4. More modules, if the user has other ideas. Downloading the missing Spotify songs is a possible later step (D28).
 
 ## Session log
 
@@ -65,3 +66,5 @@ The **track spike** for both modules is done: removing a track from the Collecti
 - Checked on a copy of the real library: 68 groups found in 1.5 s; removing a track in 2 playlists left no reference, no gaps and no orphans, and deleted its analysis and artwork folders. Originals unchanged; the copy was deleted.
 - The user asked whether `fpcalc` is paid (it is free, LGPL 2.1), decided the project will be open source under the GPL-3.0 (D26), and approved the fingerprint criterion (D27).
 - Added `LICENSE`, `THIRD_PARTY_NOTICES.md` and `scripts/fetch_fpcalc.py` (official release, SHA-256 checked, not kept in git). Built "Same audio" and "Include other versions" in Duplicates, with a fingerprint cache. Calibrated on the user's library (read only); two problems found and fixed on the way: an index sampling that skipped some audio, and matches between different songs on a short intro or outro. 78 tests pass.
+- The user asked whether a module could list a Spotify playlist's songs. Claude checked Spotify's 2026 API rules (Personal tier, PKCE, `/items` endpoint) and proposed a module. The user decided on a playlist replicator (D28): their own developer app, mirror on sync, Collection then search folders, sure matches automatic and doubts for the user, a "Spotify" folder.
+- Spotify playlists built: sign-in with the user's app (refresh token in the system credential store via `keyring`), playlist list, comparison with doubts to listen to and answer, answers remembered, links to Rekordbox playlists, export of missing songs as CSV. New core changes: create a playlist folder, mirror a playlist. Checked on a copy of the real library: folder, playlist and mirror written, `masterPlaylists6.xml` updated, originals unchanged, copy deleted. None of the user's tracks or files has an ISRC, so matching uses title, artist and length. 99 tests pass.

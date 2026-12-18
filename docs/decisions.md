@@ -47,6 +47,8 @@
 
 - **D27. Audio fingerprints in Duplicates.** The user approved adding the fingerprint criterion with Chromaprint's `fpcalc` shipped with the app. `fpcalc` is free (LGPL 2.1, with MIT parts); it runs as a separate program, and its license notice and source link go with the app. _(session 4)_
 
+- **D28. Spotify playlists module.** The user proposed a module that replicates their Spotify playlists in Rekordbox, without downloading music (downloading may come later). They decided: each user connects with **their own Spotify developer app** (the project ships no credentials); a replicated playlist **mirrors** the Spotify one on every sync (adds, removes and reorders, shown in the review window); songs are looked up **in the Collection first, then in search folders**, and files found in a folder are added to the Collection; **sure matches go in by themselves, unsure ones wait for the user**, who listens and picks a file or "none of these", and songs without a file go to a missing list; replicated playlists live in a **"Spotify" folder** in Rekordbox. Liked Songs and followed playlists were not chosen. _(session 4)_
+
 ## Open
 
 _None right now._

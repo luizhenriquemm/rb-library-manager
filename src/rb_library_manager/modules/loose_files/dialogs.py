@@ -46,14 +46,19 @@ class FoldersDialog(QDialog):
     """Edit the folders the scan looks in."""
 
     def __init__(
-        self, folders: list[str], suggested: list[str], parent: QWidget | None = None
+        self,
+        folders: list[str],
+        suggested: list[str],
+        parent: QWidget | None = None,
+        intro: str | None = None,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(self.tr("Folders to scan"))
         self.resize(560, 320)
         self.suggested = suggested
         intro = QLabel(
-            self.tr(
+            intro
+            or self.tr(
                 "Music files in these folders and their subfolders are compared "
                 "with the Collection."
             )

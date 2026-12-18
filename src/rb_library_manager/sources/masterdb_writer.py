@@ -8,6 +8,7 @@ File-only changes (such as moving a file to the trash) are not handled here.
 from __future__ import annotations
 
 import contextlib
+from collections import Counter
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
@@ -17,7 +18,9 @@ from ..core.changes import (
     AddTrack,
     Change,
     ChangeSet,
+    CreateFolder,
     CreatePlaylist,
+    MirrorPlaylist,
     RelinkTrack,
     RemoveRepeats,
     RemoveTrack,
@@ -72,6 +75,7 @@ class _Context:
         self.db = db
         self.keep_file = keep_file
         self.new_tracks: dict[str, str] = {}  # "new:<ref>" -> content ID
+        self.new_folders: dict[str, object] = {}  # "new:<ref>" -> playlist folder row
         self.after_commit: list[Callable[[], None]] = []
 
 
@@ -115,11 +119,16 @@ def apply_changes(
 
 def _apply(context: _Context, change: Change) -> None:
     db = context.db
-    if isinstance(change, CreatePlaylist):
+    if isinstance(change, CreateFolder):
+        parent = _parent(context, change.parent_id)
+        context.new_folders[change.ref] = db.create_playlist_folder(change.name, parent=parent)
+    elif isinstance(change, CreatePlaylist):
         tracks = [_track(context, track_id) for track_id in change.track_ids]
-        playlist = db.create_playlist(change.name, parent=change.parent_id)
+        playlist = db.create_playlist(change.name, parent=_parent(context, change.parent_id))
         for track in tracks:
             db.add_to_playlist(playlist, track)
+    elif isinstance(change, MirrorPlaylist):
+        _mirror_playlist(context, change)
     elif isinstance(change, AddToPlaylist):
         playlist = db.get_playlist(ID=change.playlist_id)
         if playlist is None:
@@ -147,6 +156,14 @@ def _track(context: _Context, track_id: str):
     if track is None:
         raise ChangeError(f"Track {track_id} no longer exists")
     return track
+
+
+def _parent(context: _Context, parent_id: str | None):
+    if parent_id is None or not parent_id.startswith(NEW_TRACK_PREFIX):
+        return parent_id
+    if parent_id not in context.new_folders:
+        raise ChangeError(f"Folder {parent_id} must be created before it is used")
+    return context.new_folders[parent_id]
 
 
 def _text_ids(db) -> None:
@@ -398,3 +415,55 @@ def _remove_repeats(context: _Context, change: RemoveRepeats) -> None:
     # From the last one up, so the positions of the ones still to delete don't move.
     for row in reversed(rows[1:]):
         _delete_ordered(db, model, row, "PlaylistID")
+
+
+def _mirror_playlist(context: _Context, change: MirrorPlaylist) -> None:
+    """Make the playlist hold change.track_ids, in order, keeping the rows that stay."""
+    from datetime import datetime
+
+    from pyrekordbox.masterdb import models
+
+    db = context.db
+    playlist = db.get_playlist(ID=change.playlist_id)
+    if playlist is None or playlist.Attribute != 0:
+        raise ChangeError(f"Playlist {change.playlist_name} no longer exists")
+    model = models.DjmdSongPlaylist
+    rows = db.query(model).filter_by(PlaylistID=playlist.ID).order_by(model.TrackNo).all()
+    if tuple(row.ContentID for row in rows) != change.old_track_ids:
+        raise ChangeError(f"Playlist {change.playlist_name} changed since the library was loaded")
+    target = [_track(context, track_id) for track_id in change.track_ids]
+
+    # Keep the first entries of each track the target still needs; drop the rest.
+    needed = Counter(track.ID for track in target)
+    kept, dropped = [], []
+    for row in rows:
+        if needed[row.ContentID] > 0:
+            needed[row.ContentID] -= 1
+            kept.append(row)
+        else:
+            dropped.append(row)
+    for row in reversed(dropped):  # from the last up, so earlier positions don't move
+        _delete_ordered(db, model, row, "PlaylistID")
+
+    # Add the missing entries at the end, in the target's order.
+    missing = Counter(track.ID for track in target) - Counter(row.ContentID for row in kept)
+    for track in target:
+        if missing[track.ID] > 0:
+            missing[track.ID] -= 1
+            kept.append(db.add_to_playlist(playlist, track))
+
+    # Then give every entry its place in the target.
+    pool: dict[str, list] = {}
+    for row in kept:
+        pool.setdefault(row.ContentID, []).append(row)
+    now = datetime.now()
+    moved = []
+    with db.registry.disabled():
+        for number, track in enumerate(target, start=1):
+            row = pool[track.ID].pop(0)
+            if row.TrackNo != number:
+                row.TrackNo = number
+                row.updated_at = now
+                moved.append(row)
+    if moved:
+        db.registry.on_move(moved)

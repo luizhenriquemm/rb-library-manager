@@ -117,3 +117,37 @@ The module follows D16–D19. Choices Claude made while building it:
 ### Notes
 
 - `master.db` doesn't keep removed tracks, so the module can't tell a file that "used to be" in the library from one that was never imported. The user decides.
+
+---
+
+## 3. Spotify playlists
+
+The user's idea (session 4): they find music on Spotify and keep adding it to their playlists there. The module reads those playlists and builds the same playlists in Rekordbox from the files the user already has. Downloading songs is a possible later step, not part of this module now.
+
+### Decided (D28)
+
+- The user connects with **their own Spotify developer app** (free, created once in Spotify's Developer Dashboard). The project ships no credentials.
+- **Mirror:** a replicated playlist becomes equal to the Spotify one on every sync: missing songs are added, songs removed on Spotify leave, and the order follows Spotify. The review window shows it.
+- **Where files are looked up:** the Collection first; songs not found there are looked up in search folders, and files found there are added to the Collection.
+- **Doubts:** sure matches go in by themselves; unsure ones are listed for the user to listen to and pick a file, or "none of these". Songs without a file are listed as missing.
+- Replicated playlists live in a **"Spotify" folder** in Rekordbox.
+- Only the user's own and collaborative playlists; not Liked Songs, not followed playlists.
+
+### Spotify facts (checked 2026-12-18)
+
+- The free developer tier is called **Personal** (renamed from Development Mode in December 2026), for personal, non-commercial use. Since February 2026 Spotify's rules changed several times, so the module may need updates.
+- Endpoints used: `GET /me`, `GET /me/playlists` (50 per page), `GET /playlists/{id}/items` (100 per page; the entry's object is now `item`, formerly `track`). Scopes: `playlist-read-private`, `playlist-read-collaborative`.
+- Sign-in: Authorization Code with PKCE (no client secret). The redirect URI must use `127.0.0.1` (not `localhost`); with PKCE any port works as long as the path matches. The refresh token lasts 180 days from sign-in and may be rotated on refresh.
+- Tracks come with title, artists, album, duration and ISRC (`external_ids`, restored in March 2026).
+- **ISRC can't help with the user's library:** none of the 3,478 tracks has an ISRC in `master.db`, and none of 300 sampled files has one in its tags. Matching relies on title, artist and length.
+
+### As built (session 4; Claude's proposals awaiting the user's review)
+
+- **Connecting:** "Connect to Spotify…" explains the five steps (create the app, add the redirect URI `http://127.0.0.1:43821/callback`, tick Web API, copy the Client ID) and opens the browser. The Client ID is saved in the settings; the refresh token goes to the system's credential store (Windows Credential Manager, macOS Keychain) through the `keyring` package. "Disconnect" forgets it. If Spotify refuses the saved sign-in, the module asks to connect again.
+- **Screen:** the user's playlists with checkboxes on the left (tooltip: which Rekordbox playlist each syncs to); "Compare with the library" reads the ticked playlists and shows, per playlist, every song with its result: in the Collection, found in a folder (will be added), choose the file, no file found. Doubts show their candidate files below them, each playable, with "None of these".
+- **Matching** (`modules/spotify_sync/logic.py`): titles are normalized as in Duplicates, plus Spotify's "Title - Extended Mix" style becomes "Title (Extended Mix)" and remaster notes are ignored. A **sure** match has the same title including the version, a shared artist and a length within 3 seconds. A **doubt** has the same title without the version and either a shared artist or a length within 2 seconds. Two sure copies in the Collection are a doubt too, unless one is already in the Rekordbox playlist. A file already in the synced Rekordbox playlist is kept (the user or an earlier sync put it there).
+- **Search folders:** by default the Loose files folders; "Search folders…" sets the module's own list. Only files not in the Collection are read, with their tags; a file without tags named "Artist - Title" is read from its name. Folders are searched only for songs without a sure match in the Collection.
+- **Answers are remembered** per Spotify song (in `spotify_sync.json` in the app's data folder), so a doubt is asked once, in any playlist. Songs left unanswered stay out of the playlist and are asked again next time.
+- **Which Rekordbox playlist a Spotify playlist syncs to:** the saved link; else a playlist with the same name in the "Spotify" folder, which is then linked. Renaming the Rekordbox playlist keeps the link. A new playlist whose name is taken gets "(2)".
+- **Replicate in Rekordbox** queues one ChangeSet: create the "Spotify" folder if needed, add the files found in folders, create new playlists, mirror existing ones. Only one Spotify ChangeSet can wait at a time. After the write, the library reloads and the module asks to compare again.
+- **Export missing songs…** saves a CSV (playlist, artist, title, album) of songs without a file, to find or buy them.

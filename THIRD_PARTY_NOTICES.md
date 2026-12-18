@@ -54,3 +54,7 @@ Installed as dependencies; each package carries its own license file.
 | packaging | Apache-2.0 OR BSD-2-Clause |
 | tzdata | Apache-2.0 |
 | typing_extensions | PSF-2.0 |
+| keyring | MIT |
+| jaraco.classes, jaraco.context, jaraco.functools | MIT |
+| more-itertools | MIT |
+| pywin32-ctypes (Windows only) | BSD-3-Clause |

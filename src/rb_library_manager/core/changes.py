@@ -7,16 +7,30 @@ New kinds of change are added as modules need them.
 from __future__ import annotations
 
 import uuid
+from collections import Counter
 from dataclasses import dataclass, field
 
 from PySide6.QtCore import QCoreApplication
 
 
 @dataclass(frozen=True)
+class CreateFolder:
+    """A playlist folder. Changes after it in the same apply refer to it by its ref."""
+
+    ref: str
+    name: str
+    parent_id: str | None = None
+
+    def describe(self) -> str:
+        text = QCoreApplication.translate("Changes", "Create playlist folder “{0}”")
+        return text.format(self.name)
+
+
+@dataclass(frozen=True)
 class CreatePlaylist:
     name: str
     track_ids: tuple[str, ...] = ()
-    parent_id: str | None = None
+    parent_id: str | None = None  # a folder's ID, or the ref of a CreateFolder before it
 
     def describe(self) -> str:
         text = QCoreApplication.translate(
@@ -38,12 +52,48 @@ class AddToPlaylist:
         return text.format(self.playlist_name)
 
 
-# A track added in the same apply has no ID yet: changes refer to it as "new:<ref>".
+@dataclass(frozen=True)
+class MirrorPlaylist:
+    """Make a playlist hold exactly these tracks, in this order.
+
+    Entries that stay keep their row (and date added); the others leave, the
+    missing ones are added, then the order is fixed. old_track_ids is the
+    playlist as the module saw it: the write refuses if it changed since.
+    """
+
+    playlist_id: str
+    playlist_name: str
+    old_track_ids: tuple[str, ...]
+    track_ids: tuple[str, ...]
+
+    def counts(self) -> tuple[int, int]:
+        """(entries added, entries removed)."""
+        old, new = Counter(self.old_track_ids), Counter(self.track_ids)
+        return sum((new - old).values()), sum((old - new).values())
+
+    def describe(self) -> str:
+        added, removed = self.counts()
+        parts = []
+        if added:
+            parts.append(QCoreApplication.translate("Changes", "add %n track(s)", None, added))
+        if removed:
+            parts.append(QCoreApplication.translate("Changes", "remove %n track(s)", None, removed))
+        if not parts:
+            parts.append(QCoreApplication.translate("Changes", "fix the order"))
+        text = QCoreApplication.translate("Changes", "Sync playlist “{0}”: {1}")
+        return text.format(self.playlist_name, ", ".join(parts))
+
+
+# A track or folder created in the same apply has no ID yet: changes refer to it
+# as "new:<ref>".
 NEW_TRACK_PREFIX = "new:"
 
 
 def new_track_ref() -> str:
     return NEW_TRACK_PREFIX + uuid.uuid4().hex
+
+
+new_ref = new_track_ref
 
 
 @dataclass(frozen=True)
@@ -135,7 +185,9 @@ class TrashFile:
 
 
 Change = (
-    CreatePlaylist
+    CreateFolder
+    | CreatePlaylist
+    | MirrorPlaylist
     | AddToPlaylist
     | AddTrack
     | RelinkTrack

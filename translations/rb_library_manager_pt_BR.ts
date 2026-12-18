@@ -4,12 +4,12 @@
 <context>
     <name>AddDialog</name>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="187"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="192"/>
         <source>Add to the Collection</source>
         <translation>Adicionar à Coleção</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="190"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="195"/>
         <source>Add %n file(s) to the Collection.</source>
         <translation>
             <numerusform>Adicionar %n arquivo à Coleção.</numerusform>
@@ -17,7 +17,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="194"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="199"/>
         <source>%n of them look like a Collection track whose file is missing. Relinking keeps that track&apos;s cues, playlists and analysis; adding creates a new track.</source>
         <translation>
             <numerusform>%n deles parece ser uma faixa da Coleção que perdeu o arquivo. Reapontar mantém cues, playlists e análise dessa faixa; adicionar cria uma faixa nova.</numerusform>
@@ -25,27 +25,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="205"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="210"/>
         <source>How</source>
         <translation>Como</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="206"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="211"/>
         <source>Directly into the library</source>
         <translation>Direto na biblioteca</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="209"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="214"/>
         <source>Written to the library when you apply the pending changes. Rekordbox analyzes the tracks when you load them.</source>
         <translation>Gravado na biblioteca quando você aplicar as alterações pendentes. O Rekordbox analisa as faixas quando você carregá-las.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="213"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="218"/>
         <source>Export an XML file to import in Rekordbox</source>
         <translation>Exportar um arquivo XML para importar no Rekordbox</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="216"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="221"/>
         <source>Saved now. The library is not changed: you import the file from Rekordbox&apos;s “rekordbox xml” view.</source>
         <translation>Salvo agora. A biblioteca não é alterada: você importa o arquivo pela visão “rekordbox xml” do Rekordbox.</translation>
     </message>
@@ -80,8 +80,13 @@
 </context>
 <context>
     <name>Changes</name>
+    <message>
+        <location filename="../src/rb_library_manager/core/changes.py" line="25"/>
+        <source>Create playlist folder “{0}”</source>
+        <translation>Criar a pasta de playlists “{0}”</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/core/changes.py" line="22"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="36"/>
         <source>Create playlist “{0}” with %n track(s)</source>
         <translation>
             <numerusform>Criar a playlist “{0}” com %n faixa</numerusform>
@@ -89,30 +94,56 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/core/changes.py" line="35"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="49"/>
         <source>Add %n track(s) to playlist “{0}”</source>
         <translation>
             <numerusform>Adicionar %n faixa à playlist “{0}”</numerusform>
             <numerusform>Adicionar %n faixas à playlist “{0}”</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/core/changes.py" line="78"/>
+        <source>add %n track(s)</source>
+        <translation>
+            <numerusform>adicionar %n faixa</numerusform>
+            <numerusform>adicionar %n faixas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/core/changes.py" line="80"/>
+        <source>remove %n track(s)</source>
+        <translation>
+            <numerusform>remover %n faixa</numerusform>
+            <numerusform>remover %n faixas</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../src/rb_library_manager/core/changes.py" line="62"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="82"/>
+        <source>fix the order</source>
+        <translation>corrigir a ordem</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/core/changes.py" line="83"/>
+        <source>Sync playlist “{0}”: {1}</source>
+        <translation>Sincronizar a playlist “{0}”: {1}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/core/changes.py" line="112"/>
         <source>Add “{0}” to the Collection ({1})</source>
         <translation>Adicionar “{0}” à Coleção ({1})</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/core/changes.py" line="76"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="126"/>
         <source>Point “{0}” to {1}</source>
         <translation>Apontar “{0}” para {1}</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/core/changes.py" line="95"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="145"/>
         <source>Remove “{0}” from the Collection</source>
         <translation>Remover “{0}” da Coleção</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/core/changes.py" line="97"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="147"/>
         <source>Remove “{0}” from the Collection and from %n playlist(s): {1}</source>
         <translation>
             <numerusform>Remover “{0}” da Coleção e de %n playlist: {1}</numerusform>
@@ -120,7 +151,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/core/changes.py" line="117"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="167"/>
         <source>Remove %n repeated entry(ies) of “{0}” from playlist “{1}”</source>
         <translation>
             <numerusform>Remover %n entrada repetida de “{0}” da playlist “{1}”</numerusform>
@@ -128,7 +159,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/core/changes.py" line="133"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="183"/>
         <source>Move {0} to the trash</source>
         <translation>Mover {0} para a lixeira</translation>
     </message>
@@ -136,17 +167,70 @@
 <context>
     <name>ChoosePlaylistDialog</name>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="259"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="264"/>
         <source>Add to playlist</source>
         <translation>Adicionar à playlist</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="271"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="276"/>
         <source>Add %n track(s) to:</source>
         <translation>
             <numerusform>Adicionar %n faixa a:</numerusform>
             <numerusform>Adicionar %n faixas a:</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>ConnectDialog</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="31"/>
+        <source>Connect to Spotify</source>
+        <translation>Conectar ao Spotify</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="38"/>
+        <source>&lt;p&gt;Spotify lets each person read their own playlists through an app they create for themselves, free of charge. You do this once:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Open the &lt;a href=&apos;{0}&apos;&gt;Spotify Developer Dashboard&lt;/a&gt; and sign in with your Spotify account.&lt;/li&gt;&lt;li&gt;Create an app. Any name and description will do.&lt;/li&gt;&lt;li&gt;Under &lt;b&gt;Redirect URIs&lt;/b&gt;, add the address below.&lt;/li&gt;&lt;li&gt;Under &lt;b&gt;Which API/SDKs are you planning to use?&lt;/b&gt;, tick &lt;b&gt;Web API&lt;/b&gt;, and save.&lt;/li&gt;&lt;li&gt;Copy the app&apos;s &lt;b&gt;Client ID&lt;/b&gt; and paste it here.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;The app only reads your playlists. It never sees your password, and it can&apos;t change anything in your Spotify account.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;O Spotify deixa cada pessoa ler as próprias playlists por meio de um app que ela mesma cria, de graça. Você faz isto uma vez só:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Abra o &lt;a href=&apos;{0}&apos;&gt;Spotify Developer Dashboard&lt;/a&gt; e entre com a sua conta do Spotify.&lt;/li&gt;&lt;li&gt;Crie um app. Qualquer nome e descrição servem.&lt;/li&gt;&lt;li&gt;Em &lt;b&gt;Redirect URIs&lt;/b&gt;, adicione o endereço abaixo.&lt;/li&gt;&lt;li&gt;Em &lt;b&gt;Which API/SDKs are you planning to use?&lt;/b&gt;, marque &lt;b&gt;Web API&lt;/b&gt; e salve.&lt;/li&gt;&lt;li&gt;Copie o &lt;b&gt;Client ID&lt;/b&gt; do app e cole aqui.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;O app só lê as suas playlists. Ele nunca vê a sua senha e não consegue mudar nada na sua conta do Spotify.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="59"/>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="62"/>
+        <source>Redirect URI:</source>
+        <translation>Redirect URI:</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="67"/>
+        <source>Paste the Client ID</source>
+        <translation>Cole o Client ID</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="70"/>
+        <source>Client ID:</source>
+        <translation>Client ID:</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="79"/>
+        <source>Connect</source>
+        <translation>Conectar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="113"/>
+        <source>Your browser opened Spotify&apos;s page. Allow access there, then come back.</source>
+        <translation>O navegador abriu a página do Spotify. Permita o acesso lá e depois volte.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="127"/>
+        <source>Sign-in cancelled or timed out.</source>
+        <translation>Login cancelado ou tempo esgotado.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/dialogs.py" line="131"/>
+        <source>Spotify didn&apos;t connect: {0}. Check the Client ID and that the Redirect URI is saved in your app.</source>
+        <translation>O Spotify não conectou: {0}. Confira o Client ID e se o Redirect URI está salvo no seu app.</translation>
     </message>
 </context>
 <context>
@@ -549,32 +633,32 @@
 <context>
     <name>FoldersDialog</name>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="52"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="56"/>
         <source>Folders to scan</source>
         <translation>Pastas para vasculhar</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="57"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="62"/>
         <source>Music files in these folders and their subfolders are compared with the Collection.</source>
         <translation>Os arquivos de música destas pastas e das subpastas são comparados com a Coleção.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="64"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="69"/>
         <source>Add…</source>
         <translation>Adicionar…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="66"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="71"/>
         <source>Remove</source>
         <translation>Remover</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="68"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="73"/>
         <source>Use suggested</source>
         <translation>Usar as sugeridas</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="90"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="95"/>
         <source>Add a folder to scan</source>
         <translation>Adicionar uma pasta para vasculhar</translation>
     </message>
@@ -1317,27 +1401,27 @@ No Rekordbox, abra Preferências &gt; Avançado &gt; Banco de dados e escolha es
 <context>
     <name>PlaylistStepBox</name>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="124"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="129"/>
         <source>Playlist</source>
         <translation>Playlist</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="125"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="130"/>
         <source>Don&apos;t add to a playlist</source>
         <translation>Não adicionar a uma playlist</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="126"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="131"/>
         <source>New playlist:</source>
         <translation>Nova playlist:</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="127"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="132"/>
         <source>Existing playlist:</source>
         <translation>Playlist existente:</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="129"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="134"/>
         <source>Playlist name</source>
         <translation>Nome da playlist</translation>
     </message>
@@ -1456,6 +1540,393 @@ No Rekordbox, abra Preferências &gt; Avançado &gt; Banco de dados e escolha es
         <location filename="../src/rb_library_manager/ui/settings_dialog.py" line="31"/>
         <source>A new language applies after the app restarts.</source>
         <translation>O novo idioma vale depois que o app reiniciar.</translation>
+    </message>
+</context>
+<context>
+    <name>SpotifySync</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/__init__.py" line="19"/>
+        <source>Spotify playlists</source>
+        <translation>Playlists do Spotify</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/__init__.py" line="20"/>
+        <source>Replicate your Spotify playlists in Rekordbox with the files you already have.</source>
+        <translation>Replique as suas playlists do Spotify no Rekordbox com os arquivos que você já tem.</translation>
+    </message>
+</context>
+<context>
+    <name>SpotifySyncWidget</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="129"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="244"/>
+        <source>Connect to Spotify…</source>
+        <translation>Conectar ao Spotify…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="131"/>
+        <source>Disconnect</source>
+        <translation>Desconectar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="135"/>
+        <source>Search folders…</source>
+        <translation>Pastas de busca…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="148"/>
+        <source>Reload</source>
+        <translation>Recarregar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="149"/>
+        <source>Read your playlists from Spotify again.</source>
+        <translation>Ler as suas playlists do Spotify de novo.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="151"/>
+        <source>All</source>
+        <translation>Todas</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="153"/>
+        <source>None</source>
+        <translation>Nenhuma</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="155"/>
+        <source>Compare with the library</source>
+        <translation>Comparar com a biblioteca</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="158"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="169"/>
+        <source>Your Spotify playlists:</source>
+        <translation>Suas playlists do Spotify:</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="184"/>
+        <source>Spotify song</source>
+        <translation>Música no Spotify</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="185"/>
+        <source>Artist</source>
+        <translation>Artista</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="186"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="190"/>
+        <source>Length</source>
+        <translation>Duração</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="187"/>
+        <source>Result</source>
+        <translation>Resultado</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="188"/>
+        <source>File title</source>
+        <translation>Título do arquivo</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="189"/>
+        <source>File artist</source>
+        <translation>Artista do arquivo</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="191"/>
+        <source>File</source>
+        <translation>Arquivo</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="210"/>
+        <source>Export missing songs…</source>
+        <translation>Exportar músicas faltantes…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="212"/>
+        <source>Save the songs without a file as a CSV list, to find or buy them.</source>
+        <translation>Salvar as músicas sem arquivo numa lista CSV, para procurar ou comprar.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="215"/>
+        <source>Replicate in Rekordbox</source>
+        <translation>Replicar no Rekordbox</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="238"/>
+        <source>Connect your Spotify account to replicate your playlists in Rekordbox. Each song is looked up in your Collection, then in your search folders; nothing is downloaded. Spotify asks you to create a free developer app for this: the Connect window shows how.</source>
+        <translation>Conecte a sua conta do Spotify para replicar as suas playlists no Rekordbox. Cada música é procurada na sua Coleção e depois nas suas pastas de busca; nada é baixado. Para isso, o Spotify pede que você crie um app de desenvolvedor gratuito: a janela de conexão mostra como.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="278"/>
+        <source>Tick the playlists to replicate and press Compare with the library. Nothing is changed until you review and apply.</source>
+        <translation>Marque as playlists a replicar e clique em Comparar com a biblioteca. Nada muda até você revisar e aplicar.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="292"/>
+        <source>Loading the library…</source>
+        <translation>Carregando a biblioteca…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="295"/>
+        <source>No library loaded. Load your Rekordbox library from the home screen.</source>
+        <translation>Nenhuma biblioteca carregada. Carregue sua biblioteca do Rekordbox na tela inicial.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="312"/>
+        <source>The library changed. Compare again to see where it stands.</source>
+        <translation>A biblioteca mudou. Compare de novo para ver como ficou.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="344"/>
+        <source>Couldn&apos;t save the sign-in: {0}</source>
+        <translation>Não foi possível salvar o login: {0}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="364"/>
+        <source>Spotify: connected as {0}</source>
+        <translation>Spotify: conectado como {0}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="366"/>
+        <source>Spotify: connecting…</source>
+        <translation>Spotify: conectando…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="368"/>
+        <source>Spotify: not connected</source>
+        <translation>Spotify: não conectado</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="380"/>
+        <source>The Spotify sign-in expired or was revoked. Connect again.</source>
+        <translation>O login do Spotify expirou ou foi revogado. Conecte de novo.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="394"/>
+        <source>Reading your playlists from Spotify…</source>
+        <translation>Lendo as suas playlists do Spotify…</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="403"/>
+        <source>%n playlist(s) on Spotify.</source>
+        <translation>
+            <numerusform>%n playlist no Spotify.</numerusform>
+            <numerusform>%n playlists no Spotify.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="415"/>
+        <source>{0} (%n song(s))</source>
+        <translation>
+            <numerusform>{0} (%n música)</numerusform>
+            <numerusform>{0} (%n músicas)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="424"/>
+        <source>Synced to the Rekordbox playlist “{0}”</source>
+        <translation>Sincronizada com a playlist “{0}” do Rekordbox</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="427"/>
+        <source>Not in Rekordbox yet</source>
+        <translation>Ainda não está no Rekordbox</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="455"/>
+        <source>Search folders: %n</source>
+        <translation>
+            <numerusform>Pastas de busca: %n</numerusform>
+            <numerusform>Pastas de busca: %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="457"/>
+        <source>Search folders: none (Collection only)</source>
+        <translation>Pastas de busca: nenhuma (só a Coleção)</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="468"/>
+        <source>Songs not found in the Collection are looked up in these folders and their subfolders. Files found there are added to the Collection.</source>
+        <translation>As músicas que não estão na Coleção são procuradas nestas pastas e subpastas. Os arquivos achados nelas são adicionados à Coleção.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="504"/>
+        <source>Comparing…</source>
+        <translation>Comparando…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="533"/>
+        <source>Looking in the search folders… {0} files</source>
+        <translation>Procurando nas pastas de busca… {0} arquivos</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="536"/>
+        <source>Reading tags of files outside the Collection… {0} of {1}</source>
+        <translation>Lendo as tags dos arquivos fora da Coleção… {0} de {1}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="542"/>
+        <source>Reading “{0}” from Spotify… ({1} of {2})</source>
+        <translation>Lendo “{0}” do Spotify… ({1} de {2})</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="563"/>
+        <source>Cancelled.</source>
+        <translation>Cancelado.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="565"/>
+        <source>Something went wrong: {0}</source>
+        <translation>Algo deu errado: {0}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="578"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="653"/>
+        <source>In the Collection</source>
+        <translation>Na Coleção</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="579"/>
+        <source>Found in a folder: will be added</source>
+        <translation>Achada numa pasta: será adicionada</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="580"/>
+        <source>Choose the file</source>
+        <translation>Escolha o arquivo</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="581"/>
+        <source>No file found</source>
+        <translation>Nenhum arquivo achado</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="582"/>
+        <source>None of the files</source>
+        <translation>Nenhum dos arquivos</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="589"/>
+        <source>syncs to “{0}”</source>
+        <translation>sincroniza com “{0}”</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="591"/>
+        <source>new playlist in the “{0}” folder</source>
+        <translation>playlist nova na pasta “{0}”</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="592"/>
+        <source>{0} of %n found</source>
+        <translation>
+            <numerusform>{0} de %n achada</numerusform>
+            <numerusform>{0} de %n achadas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="594"/>
+        <source>%n from folders</source>
+        <translation>
+            <numerusform>%n de pastas</numerusform>
+            <numerusform>%n de pastas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="596"/>
+        <source>%n to choose</source>
+        <translation>
+            <numerusform>%n para escolher</numerusform>
+            <numerusform>%n para escolher</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="599"/>
+        <source>%n missing</source>
+        <translation>
+            <numerusform>%n faltando</numerusform>
+            <numerusform>%n faltando</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="623"/>
+        <source>Nothing to show.</source>
+        <translation>Nada para mostrar.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="643"/>
+        <source>None of these</source>
+        <translation>Nenhum destes</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="653"/>
+        <source>In a folder</source>
+        <translation>Numa pasta</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="714"/>
+        <source>Compared %n playlist(s).</source>
+        <translation>
+            <numerusform>%n playlist comparada.</numerusform>
+            <numerusform>%n playlists comparadas.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="717"/>
+        <source>%n song(s) have more than one possible file: listen and tick the right one, or “None of these”. Songs left unanswered stay out of the playlist.</source>
+        <translation>
+            <numerusform>%n música tem mais de um arquivo possível: ouça e marque o certo, ou “Nenhum destes”. Músicas sem resposta ficam fora da playlist.</numerusform>
+            <numerusform>%n músicas têm mais de um arquivo possível: ouça e marque o certo, ou “Nenhum destes”. Músicas sem resposta ficam fora da playlist.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="757"/>
+        <source>Already waiting in the pending changes: apply or discard them first.</source>
+        <translation>Já está nas mudanças pendentes: aplique ou descarte primeiro.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="759"/>
+        <source>Queue the playlists for review. Nothing is written until you apply.</source>
+        <translation>Coloca as playlists na fila para revisão. Nada é gravado até você aplicar.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="773"/>
+        <source>Rekordbox already matches Spotify. Nothing to do.</source>
+        <translation>O Rekordbox já está igual ao Spotify. Nada a fazer.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="775"/>
+        <source>Replicate %n Spotify playlist(s)</source>
+        <translation>
+            <numerusform>Replicar %n playlist do Spotify</numerusform>
+            <numerusform>Replicar %n playlists do Spotify</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="782"/>
+        <source>Export missing songs</source>
+        <translation>Exportar músicas faltantes</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="782"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="787"/>
+        <source>Saved %n song(s) to {0}.</source>
+        <translation>
+            <numerusform>%n música salva em {0}.</numerusform>
+            <numerusform>%n músicas salvas em {0}.</numerusform>
+        </translation>
     </message>
 </context>
 <context>

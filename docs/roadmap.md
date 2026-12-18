@@ -19,6 +19,7 @@ Then the modules ([modules.md](modules.md)):
 |---|---|
 | Loose files (D16–D19) | Done (session 4, D25) |
 | Duplicates (D15) | Built (session 4), awaiting the user's review |
+| Spotify playlists (D28) | Built (session 4), awaiting the user's review and a test with their Spotify account |
 
 ## Tooling
 

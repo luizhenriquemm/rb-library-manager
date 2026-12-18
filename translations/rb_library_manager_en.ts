@@ -4,7 +4,7 @@
 <context>
     <name>AddDialog</name>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="190"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="195"/>
         <source>Add %n file(s) to the Collection.</source>
         <translation>
             <numerusform>Add %n file to the Collection.</numerusform>
@@ -12,7 +12,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="194"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="199"/>
         <source>%n of them look like a Collection track whose file is missing. Relinking keeps that track&apos;s cues, playlists and analysis; adding creates a new track.</source>
         <translation>
             <numerusform>%n of them looks like a Collection track whose file is missing. Relinking keeps that track&apos;s cues, playlists and analysis; adding creates a new track.</numerusform>
@@ -23,7 +23,7 @@
 <context>
     <name>Changes</name>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/core/changes.py" line="22"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="36"/>
         <source>Create playlist “{0}” with %n track(s)</source>
         <translation>
             <numerusform>Create playlist “{0}” with %n track</numerusform>
@@ -31,7 +31,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/core/changes.py" line="35"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="49"/>
         <source>Add %n track(s) to playlist “{0}”</source>
         <translation>
             <numerusform>Add %n track to playlist “{0}”</numerusform>
@@ -39,7 +39,23 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/core/changes.py" line="97"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="78"/>
+        <source>add %n track(s)</source>
+        <translation>
+            <numerusform>add %n track</numerusform>
+            <numerusform>add %n tracks</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/core/changes.py" line="80"/>
+        <source>remove %n track(s)</source>
+        <translation>
+            <numerusform>remove %n track</numerusform>
+            <numerusform>remove %n tracks</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/core/changes.py" line="147"/>
         <source>Remove “{0}” from the Collection and from %n playlist(s): {1}</source>
         <translation>
             <numerusform>Remove “{0}” from the Collection and from %n playlist: {1}</numerusform>
@@ -47,7 +63,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/core/changes.py" line="117"/>
+        <location filename="../src/rb_library_manager/core/changes.py" line="167"/>
         <source>Remove %n repeated entry(ies) of “{0}” from playlist “{1}”</source>
         <translation>
             <numerusform>Remove %n repeated entry of “{0}” from playlist “{1}”</numerusform>
@@ -58,7 +74,7 @@
 <context>
     <name>ChoosePlaylistDialog</name>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="271"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="276"/>
         <source>Add %n track(s) to:</source>
         <translation>
             <numerusform>Add %n track to:</numerusform>
@@ -300,6 +316,97 @@
         <translation>
             <numerusform>In %n group you chose every copy: no copy will stay in the Collection.</numerusform>
             <numerusform>In %n groups you chose every copy: no copy will stay in the Collection.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>SpotifySyncWidget</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="403"/>
+        <source>%n playlist(s) on Spotify.</source>
+        <translation>
+            <numerusform>%n playlist on Spotify.</numerusform>
+            <numerusform>%n playlists on Spotify.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="415"/>
+        <source>{0} (%n song(s))</source>
+        <translation>
+            <numerusform>{0} (%n song)</numerusform>
+            <numerusform>{0} (%n songs)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="455"/>
+        <source>Search folders: %n</source>
+        <translation>
+            <numerusform>Search folders: %n</numerusform>
+            <numerusform>Search folders: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="592"/>
+        <source>{0} of %n found</source>
+        <translation>
+            <numerusform>{0} of %n found</numerusform>
+            <numerusform>{0} of %n found</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="594"/>
+        <source>%n from folders</source>
+        <translation>
+            <numerusform>%n from folders</numerusform>
+            <numerusform>%n from folders</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="596"/>
+        <source>%n to choose</source>
+        <translation>
+            <numerusform>%n to choose</numerusform>
+            <numerusform>%n to choose</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="599"/>
+        <source>%n missing</source>
+        <translation>
+            <numerusform>%n missing</numerusform>
+            <numerusform>%n missing</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="714"/>
+        <source>Compared %n playlist(s).</source>
+        <translation>
+            <numerusform>Compared %n playlist.</numerusform>
+            <numerusform>Compared %n playlists.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="717"/>
+        <source>%n song(s) have more than one possible file: listen and tick the right one, or “None of these”. Songs left unanswered stay out of the playlist.</source>
+        <translation>
+            <numerusform>%n song has more than one possible file: listen and tick the right one, or “None of these”. Songs left unanswered stay out of the playlist.</numerusform>
+            <numerusform>%n songs have more than one possible file: listen and tick the right one, or “None of these”. Songs left unanswered stay out of the playlist.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="775"/>
+        <source>Replicate %n Spotify playlist(s)</source>
+        <translation>
+            <numerusform>Replicate %n Spotify playlist</numerusform>
+            <numerusform>Replicate %n Spotify playlists</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="787"/>
+        <source>Saved %n song(s) to {0}.</source>
+        <translation>
+            <numerusform>Saved %n song to {0}.</numerusform>
+            <numerusform>Saved %n songs to {0}.</numerusform>
         </translation>
     </message>
 </context>

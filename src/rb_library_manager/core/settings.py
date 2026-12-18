@@ -56,3 +56,28 @@ class Settings:
     def loose_folders(self, folders: list[str]) -> None:
         self._s.setValue("loose_files/folders", list(folders))
         self._s.sync()
+
+    @property
+    def spotify_client_id(self) -> str:
+        """The Client ID of the user's own Spotify app (D28). Not a secret."""
+        return str(self._s.value("spotify/client_id", "") or "")
+
+    @spotify_client_id.setter
+    def spotify_client_id(self, value: str) -> None:
+        self._s.setValue("spotify/client_id", value)
+        self._s.sync()
+
+    @property
+    def spotify_folders(self) -> list[str]:
+        """Folders the Spotify module searches; until set, the Loose files folders."""
+        if not self._s.contains("spotify/folders"):
+            return self.loose_folders
+        value = self._s.value("spotify/folders", [])
+        if isinstance(value, str):
+            value = [value] if value else []
+        return [str(v) for v in value or []]
+
+    @spotify_folders.setter
+    def spotify_folders(self, folders: list[str]) -> None:
+        self._s.setValue("spotify/folders", list(folders))
+        self._s.sync()

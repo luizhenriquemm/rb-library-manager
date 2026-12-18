@@ -63,7 +63,7 @@ Notes on fingerprints:
 
 ### Decided (D16)
 
-1. When the module finds a loose file, it searches the Collection for tracks whose file is **missing** from storage, to detect a file that was moved or renamed. If it matches, the user can **relink** the track to the file (`update_content_path`), which keeps cues, My Tags and playlists.
+1. When the module finds a loose file, it searches the Collection for tracks whose file is **missing** from storage, to detect a file that was moved or renamed. If it matches, the user can **relink** the track to the file, which keeps cues, My Tags and playlists.
 2. Otherwise, the user can:
    - **add the file to the Collection by direct insertion** into `master.db` (pyrekordbox's `add_content`). The track enters without analysis; the user then has Rekordbox analyze it on next launch, for the waveform and auto cue points;
    - **add it through XML**: generate a Rekordbox XML for the user to import;
@@ -87,6 +87,19 @@ With D18, the module covers both kinds of loose music: files outside the Collect
 - Decided (D19): when a file is added to the Collection, offer the same "new playlist / existing playlist" step, so it doesn't become a track in no playlist right away.
 - Decided (D19): smart playlists don't count as "being in a playlist", because their content changes with their rules. Only regular playlists count. The list shows, as a column, which smart playlists a track matches.
 - Creating playlists and adding tracks uses `create_playlist` and `add_to_playlist`, the same operations the session 4 spike tested and Rekordbox accepted. No new spike needed.
+
+### As built (session 4; Claude's proposals awaiting the user's review)
+
+The module follows D16–D19. Choices Claude made while building it:
+
+- **Folders:** by default the module scans the folder that holds the Collection's files (their common folder per drive; for the user's library, the Music folder). "Folders…" edits the list, which is saved. Files starting with `._` (macOS metadata) and hidden folders are skipped.
+- **Scanning runs when the user presses Scan**, in the background with Cancel, not on opening the module. After a write reloads the library, the module scans again by itself, so added, relinked and trashed files disappear from the list.
+- **Matching a loose file with a missing track** uses only the file name and size: same name and size, then same name, then same size when exactly one missing track has it. Duration and fingerprint (from the proposal above) are left for later, with the Duplicates module's fingerprint cache. The match is shown as a column ("Missing track it may be") with the reason; "Relink to missing track" works on every selected file that has a match, one file per track.
+- **Add to the Collection…** opens one dialog: how (directly, or export an XML file) and the playlist step (none, a new playlist, an existing playlist). Direct insertion becomes pending changes; the tags are read from the files when the dialog closes. **The XML export is immediate**, not a pending change, since it doesn't touch the library; it offers only "new playlist", because Rekordbox imports an XML playlist as a new one.
+- **Move to the trash** becomes a pending change. The review window warns how many files go to the trash (D17). Files are trashed only after the library write succeeded. Trash-only changes need no backup and can be applied with Rekordbox open.
+- Files and tracks already queued show what is pending for them and can't be queued twice.
+- **"In no playlist" tab:** the track table with two more columns, the smart playlists each track matches (D19) and what is pending for it; "New playlist with selected…" and "Add selected to playlist…".
+- **Relinking** also updates the path inside the track's analysis files (ANLZ). They are copied into the backup first and written only after the database commit; restoring the backup puts them back.
 
 ### Notes
 

@@ -5,12 +5,13 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
 LIBRARY_FILES = ("master.db", "masterPlaylists6.xml")
 MANIFEST = "manifest.json"
+EXTRAS_DIR = "extra"
 DEFAULT_KEEP = 10
 
 
@@ -30,10 +31,23 @@ class Backup:
     reason: str
     source: Path
     files: dict[str, str]  # name -> sha256
+    # Other files a write changes (such as analysis files): stored name -> original path.
+    extras: dict[str, str] = field(default_factory=dict)
 
     @property
     def size(self) -> int:
-        return sum((self.folder / name).stat().st_size for name in self.files)
+        stored = [self.folder / name for name in self.files]
+        stored += [self.folder / EXTRAS_DIR / name for name in self.extras]
+        return sum(path.stat().st_size for path in stored if path.is_file())
+
+    def manifest(self) -> dict:
+        return {
+            "created_at": self.created_at.isoformat(),
+            "reason": self.reason,
+            "source": str(self.source),
+            "files": self.files,
+            "extras": self.extras,
+        }
 
 
 class BackupStore:
@@ -58,16 +72,26 @@ class BackupStore:
                 shutil.rmtree(target, ignore_errors=True)
                 raise OSError(f"Backup copy of {name} does not match the original")
             files[name] = digest
-        manifest = {
-            "created_at": created.isoformat(),
-            "reason": reason,
-            "source": str(db_path),
-            "files": files,
-        }
-        (target / MANIFEST).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         backup = Backup(backup_id, target, created, reason, db_path, files)
+        self._save_manifest(backup)
         self.prune(protect=backup_id)
         return backup
+
+    def keep_extra(self, backup: Backup, path: Path) -> None:
+        """Copy another file into the backup before a write changes it."""
+        path = Path(path)
+        if not path.is_file() or str(path) in backup.extras.values():
+            return
+        folder = backup.folder / EXTRAS_DIR
+        folder.mkdir(exist_ok=True)
+        stored = f"{len(backup.extras):04d}_{path.name}"
+        shutil.copy2(path, folder / stored)
+        backup.extras[stored] = str(path)
+        self._save_manifest(backup)
+
+    def _save_manifest(self, backup: Backup) -> None:
+        text = json.dumps(backup.manifest(), indent=2)
+        (backup.folder / MANIFEST).write_text(text, encoding="utf-8")
 
     def list(self) -> list[Backup]:
         """Backups, newest first."""
@@ -88,6 +112,7 @@ class BackupStore:
                         data.get("reason", ""),
                         Path(data["source"]),
                         dict(data["files"]),
+                        dict(data.get("extras", {})),
                     )
                 )
             except (ValueError, KeyError, OSError):
@@ -106,6 +131,8 @@ class BackupStore:
             temporary.replace(target)
             if sha256(target) != digest:
                 raise OSError(f"Restored {name} does not match the backup")
+        for stored, original in backup.extras.items():
+            shutil.copy2(backup.folder / EXTRAS_DIR / stored, original)
 
     def prune(self, protect: str | None = None) -> None:
         for old in self.list()[self.keep :]:

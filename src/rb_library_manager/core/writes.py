@@ -12,9 +12,11 @@ from enum import Enum, auto
 from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication, QObject, Signal
+from send2trash import send2trash
 
 from . import library as library_module
 from .backups import Backup, BackupStore, sha256
+from .changes import TrashFile, touches_library
 from .library import LibraryController, LibraryState
 from .oplog import LogEntry, OperationLog
 from .pending import PendingChanges
@@ -38,6 +40,8 @@ class WriteResult:
     error: str | None = None
     # False only if a failed write left the file different from its backup.
     library_intact: bool = True
+    # Problems that didn't stop the apply, such as a file that couldn't go to the trash.
+    warnings: tuple[str, ...] = ()
 
 
 class WriteService(QObject):
@@ -61,10 +65,15 @@ class WriteService(QObject):
 
     # --- checks ---------------------------------------------------------------
 
+    def _touches_library(self) -> bool:
+        return any(touches_library(change) for c in self.pending.changesets for change in c.changes)
+
     def blocker(self) -> Outcome | None:
         """Why applying can't start now, or None. Cheap: no file hashing."""
         if not self.pending.changesets:
             return Outcome.NOTHING_TO_APPLY
+        if not self._touches_library():
+            return None  # only file changes, such as moving files to the trash
         if self.library.state is not LibraryState.LOADED or self.library.library is None:
             return Outcome.NO_LIBRARY
         if not hasattr(self.library.source, "apply"):
@@ -88,30 +97,46 @@ class WriteService(QObject):
             self.finished.emit(WriteResult(blocked))
             return
 
+        touches = self._touches_library()
         source = self.library.source
-        db_path = Path(self.library.library.source.location)
-        fingerprint = self.library.library.source.fingerprint
+        library = self.library.library
+        db_path = Path(library.source.location) if library else None
+        fingerprint = library.source.fingerprint if library else None
+        trash = [ch.path for c in changesets for ch in c.changes if isinstance(ch, TrashFile)]
 
         def work(progress, cancelled) -> WriteResult:
-            # Check again right before writing: Rekordbox may have started meanwhile.
-            if library_module.is_rekordbox_running():
-                return WriteResult(Outcome.REKORDBOX_RUNNING)
-            if fingerprint is None or sha256(db_path) != fingerprint:
-                return WriteResult(Outcome.LIBRARY_CHANGED)
-            backup = self.backups.create(db_path, title)
-            try:
-                source.apply(changesets, progress)
-            except BaseException as exc:
-                intact = sha256(db_path) == backup.files.get("master.db")
-                return WriteResult(Outcome.FAILED, backup, f"{type(exc).__name__}: {exc}", intact)
-            return WriteResult(Outcome.OK, backup)
+            backup = None
+            if touches:
+                # Check again right before writing: Rekordbox may have started meanwhile.
+                if library_module.is_rekordbox_running():
+                    return WriteResult(Outcome.REKORDBOX_RUNNING)
+                if fingerprint is None or sha256(db_path) != fingerprint:
+                    return WriteResult(Outcome.LIBRARY_CHANGED)
+                backup = self.backups.create(db_path, title)
+                try:
+                    source.apply(
+                        changesets, progress, lambda path: self.backups.keep_extra(backup, path)
+                    )
+                except BaseException as exc:
+                    intact = sha256(db_path) == backup.files.get("master.db")
+                    error = f"{type(exc).__name__}: {exc}"
+                    return WriteResult(Outcome.FAILED, backup, error, intact)
+            # File changes come after the library write succeeded.
+            warnings = []
+            for path in trash:
+                try:
+                    send2trash(path)
+                except Exception as exc:
+                    warnings.append(f"{path}: {exc}")
+            return WriteResult(Outcome.OK, backup, warnings=tuple(warnings))
 
         self._run(work, lambda result: self._applied(result, title, details))
 
     def _applied(self, result: WriteResult, title: str, details: list[str]) -> None:
         backup_id = result.backup.id if result.backup else None
         if result.outcome is Outcome.OK:
-            self.log.append(LogEntry("apply", "ok", title, details, backup_id))
+            error = "\n".join(result.warnings) or None
+            self.log.append(LogEntry("apply", "ok", title, details, backup_id, error))
             self.pending.clear()
             self.library.reload()
         else:
@@ -141,6 +166,8 @@ class WriteService(QObject):
                 return WriteResult(Outcome.REKORDBOX_RUNNING)
             # Back up what is there now, so a restore can be undone too.
             safety = self.backups.create(db_path, safety_reason)
+            for original in backup.extras.values():
+                self.backups.keep_extra(safety, Path(original))
             try:
                 self.backups.restore(backup, db_path)
             except BaseException as exc:

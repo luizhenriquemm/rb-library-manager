@@ -55,7 +55,10 @@ Approved by the user (D22):
 
 What was built, following the `master.db` writes section above:
 
-- **Changes are data.** `core/changes.py` defines each kind of change (so far: create a playlist, add tracks to a playlist). A module groups changes into a `ChangeSet`, which waits in `PendingChanges` until the user applies it. New kinds of change arrive with the modules that need them (remove a track, add a track, relink).
+- **Changes are data.** `core/changes.py` defines each kind of change: create a playlist, add tracks to a playlist, add a track, relink a track, move a file to the trash (remove a track comes with Duplicates). A module groups changes into a `ChangeSet`, which waits in `PendingChanges` until the user applies it. A track added in the same apply is referred to as `new:<ref>` by later changes, for example to put it in a new playlist.
+- **File changes** (moving a file to the trash) don't touch the library: they run after the library write succeeded, need no backup, and are allowed while Rekordbox runs. A file that can't be trashed becomes a warning, not a failure.
+- **Other files a write changes** (a track's analysis files, when relinking) are copied into the backup before they change and written only after the database commit. Restoring the backup copies them back.
+- **IDs as text:** pyrekordbox generates integer IDs for new tracks, artists, albums and genres but reads every ID as text; a write that changed an existing track and added a new one failed at commit (SQLAlchemy can't sort mixed keys). The writer makes it generate text IDs; SQLite stores the same value either way. Found on a copy of the real library, covered by a test.
 - **Checks before writing**, in order: a library is loaded; its source can write; Rekordbox is closed (checked again right before writing); the file's SHA-256 still matches the snapshot that was loaded. If Rekordbox saved the library meanwhile, the app refuses and asks for a reload, keeping the pending changes.
 - **Backup**: `master.db` and `masterPlaylists6.xml` are copied into the app's data folder (`%LOCALAPPDATA%\rb-library-manager\rb-library-manager\backups` on Windows, `~/Library/Application Support/rb-library-manager/rb-library-manager/backups` on macOS), each copy checked by hash, with a `manifest.json`.
 - **One transaction**: every change is applied, then pyrekordbox commits once (bumping the USN and saving `masterPlaylists6.xml`). Any error rolls everything back; the app then checks the file still matches the backup.
@@ -77,7 +80,7 @@ As built:
 - `ui/track_table.py` is the reusable track list for modules: sortable (numbers sort as numbers), filterable by title, artist or path, and the row that is playing shows a play/pause icon.
 - The volume is saved in the settings.
 
-Proposals by Claude, built and awaiting the user's review:
+Approved by the user (D24):
 
 - The **player bar appears the first time something plays**, above the pending-changes bar, and hides again with its close button. It shows title, artist, position (click anywhere on the bar to jump), duration and volume.
 - **Keys in a track list**: double-click or Enter plays the row from the start; Space plays or pauses it; Left and Right skip 5 seconds back or forward. The keyboard's play/pause media key works anywhere in the app.

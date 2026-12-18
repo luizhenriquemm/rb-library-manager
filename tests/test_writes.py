@@ -151,3 +151,20 @@ def test_preview_blocks_apply_while_rekordbox_runs(qtbot, services, monkeypatch)
     dialog._update_buttons()
     assert not dialog.apply_button.isEnabled()
     assert dialog.status.text() == "Close Rekordbox to apply changes."
+
+
+def test_backup_keeps_and_restores_extra_files(tmp_path, fake_library):
+    store = BackupStore(tmp_path / "backups")
+    analysis = tmp_path / "share" / "ANLZ0000.DAT"
+    analysis.parent.mkdir()
+    analysis.write_bytes(b"before")
+
+    backup = store.create(fake_library, "Relink")
+    store.keep_extra(backup, analysis)
+    store.keep_extra(backup, analysis)  # kept once
+    analysis.write_bytes(b"after")
+
+    listed = store.list()[0]
+    assert list(listed.extras.values()) == [str(analysis)]
+    store.restore(listed, fake_library)
+    assert analysis.read_bytes() == b"before"

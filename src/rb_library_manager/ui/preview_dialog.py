@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..core.changes import TrashFile
 from ..core.writes import Outcome, WriteResult, WriteService
 from .messages import blocker_text, result_text
 
@@ -39,6 +40,10 @@ class PreviewDialog(QDialog):
         self.tree.setHeaderHidden(True)
         self.tree.itemSelectionChanged.connect(self._update_buttons)
 
+        self.notice = QLabel()
+        self.notice.setObjectName("warning")
+        self.notice.setWordWrap(True)
+        self.notice.hide()
         self.status = QLabel()
         self.status.setObjectName("warning")
         self.status.setWordWrap(True)
@@ -64,6 +69,7 @@ class PreviewDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.addWidget(intro)
         layout.addWidget(self.tree, 1)
+        layout.addWidget(self.notice)
         layout.addWidget(self.status)
         layout.addWidget(self.progress)
         layout.addLayout(buttons)
@@ -84,6 +90,21 @@ class PreviewDialog(QDialog):
                 parent.addChild(QTreeWidgetItem([change.describe()]))
             self.tree.addTopLevelItem(parent)
             parent.setExpanded(True)
+        trash = sum(
+            isinstance(change, TrashFile)
+            for changeset in self.writes.pending.changesets
+            for change in changeset.changes
+        )
+        # D17: say plainly that files leave the disk, and where they go.
+        self.notice.setText(
+            self.tr(
+                "%n file(s) will be moved to the system trash. "
+                "You can put them back from there; the backup doesn't keep files.",
+                "",
+                trash,
+            )
+        )
+        self.notice.setVisible(trash > 0)
         self._update_buttons()
 
     def _selected_changeset(self) -> str | None:

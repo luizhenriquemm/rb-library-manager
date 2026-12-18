@@ -1,12 +1,11 @@
 """A sortable, filterable list of tracks that plays through the shared player (D14).
 
-Modules reuse it for any list of tracks. To play: double-click or Enter plays the
-row, Space plays or pauses it, Left and Right skip back and forward.
+Modules reuse it for any list of tracks; playing works as in PlayableTable.
 """
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from PySide6.QtCore import (
@@ -16,13 +15,13 @@ from PySide6.QtCore import (
     QPersistentModelIndex,
     QSortFilterProxyModel,
     Qt,
-    Signal,
 )
-from PySide6.QtWidgets import QAbstractItemView, QHeaderView, QTableView, QWidget
+from PySide6.QtWidgets import QHeaderView, QWidget
 
 from ..core.domain import Track
-from ..core.player import SEEK_STEP_MS, NowPlaying, Player
+from ..core.player import NowPlaying, Player
 from ..resources import icon
+from .playable_table import PlayableTable
 from .player_bar import format_time
 
 SORT_ROLE = Qt.ItemDataRole.UserRole + 1
@@ -33,10 +32,12 @@ COLUMN_STATE, COLUMN_TITLE, COLUMN_ARTIST, COLUMN_BPM, COLUMN_KEY, COLUMN_LENGTH
 
 
 class TrackTableModel(QAbstractTableModel):
-    def __init__(self, player: Player, parent=None) -> None:
+    def __init__(self, player: Player, extra_columns=(), parent=None) -> None:
         super().__init__(parent)
         self.player = player
         self.tracks: list[Track] = []
+        # (header, function(track) -> text, or "" for none)
+        self.extra_columns: list[tuple[str, Callable[[Track], str]]] = list(extra_columns)
         self._headers = [
             "",
             self.tr("Title"),
@@ -45,7 +46,7 @@ class TrackTableModel(QAbstractTableModel):
             self.tr("Key"),
             self.tr("Length"),
             self.tr("Type"),
-        ]
+        ] + [header for header, _ in self.extra_columns]
         player.item_changed.connect(self._refresh_state)
         player.playing_changed.connect(lambda _: self._refresh_state())
 
@@ -98,6 +99,9 @@ class TrackTableModel(QAbstractTableModel):
             return format_time(track.length_s * 1000)
         if column == COLUMN_TYPE:
             return track.file_type
+        extra = column - COLUMN_TYPE - 1
+        if 0 <= extra < len(self.extra_columns):
+            return self.extra_columns[extra][1](track)
         return None
 
     def _sort_key(self, track: Track, column: int):
@@ -107,6 +111,12 @@ class TrackTableModel(QAbstractTableModel):
             return track.length_s
         value = self._display(track, column)
         return value.casefold() if isinstance(value, str) else ""
+
+    def refresh_extra_columns(self) -> None:
+        if self.tracks and self.extra_columns:
+            first = self.index(0, COLUMN_TYPE + 1)
+            last = self.index(len(self.tracks) - 1, self.columnCount() - 1)
+            self.dataChanged.emit(first, last)
 
     def _refresh_state(self) -> None:
         if self.tracks:
@@ -140,27 +150,14 @@ class TrackFilter(QSortFilterProxyModel):
         return all(word in haystack for word in self._words)
 
 
-class TrackTable(QTableView):
-    track_activated = Signal(object)  # Track
-
-    def __init__(self, player: Player, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.player = player
-        self.source_model = TrackTableModel(player, self)
+class TrackTable(PlayableTable):
+    def __init__(self, player: Player, extra_columns=(), parent: QWidget | None = None) -> None:
+        super().__init__(player, parent)
+        self.source_model = TrackTableModel(player, extra_columns, self)
         self.proxy = TrackFilter(self)
         self.proxy.setSourceModel(self.source_model)
         self.setModel(self.proxy)
-
-        self.setSortingEnabled(True)
         self.sortByColumn(COLUMN_TITLE, Qt.SortOrder.AscendingOrder)
-        self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        self.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
-        self.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.setAlternatingRowColors(True)
-        self.setShowGrid(False)
-        self.setWordWrap(False)
-        self.verticalHeader().hide()
-        self.verticalHeader().setDefaultSectionSize(26)
         header = self.horizontalHeader()
         header.setSectionResizeMode(COLUMN_STATE, QHeaderView.ResizeMode.Fixed)
         header.resizeSection(COLUMN_STATE, 28)
@@ -168,7 +165,8 @@ class TrackTable(QTableView):
         header.resizeSection(COLUMN_ARTIST, 220)
         for column in (COLUMN_BPM, COLUMN_KEY, COLUMN_LENGTH, COLUMN_TYPE):
             header.resizeSection(column, 70)
-        self.doubleClicked.connect(lambda index: self.play_row(index, restart=True))
+        for column in range(COLUMN_TYPE + 1, self.source_model.columnCount()):
+            header.resizeSection(column, 170)
 
     def set_tracks(self, tracks: Sequence[Track]) -> None:
         self.source_model.set_tracks(tracks)
@@ -182,29 +180,10 @@ class TrackTable(QTableView):
         return self.source_model.tracks[self.proxy.mapToSource(index).row()]
 
     def selected_tracks(self) -> list[Track]:
-        rows = sorted({index.row() for index in self.selectionModel().selectedRows()})
-        return [self.track_at(self.proxy.index(row, 0)) for row in rows]
+        return [self.track_at(index) for index in self.selected_rows()]
 
-    def play_row(self, index: QModelIndex, restart: bool = False) -> None:
+    def playable_at(self, index: QModelIndex) -> NowPlaying | None:
         track = self.track_at(index)
         if track is None:
-            return
-        item = NowPlaying(Path(track.path), track.title, track.artist, track.id)
-        if restart:
-            self.player.play(item)
-        else:
-            self.player.toggle_item(item)
-        self.track_activated.emit(track)
-
-    def keyPressEvent(self, event) -> None:
-        key = event.key()
-        if key == Qt.Key.Key_Space:
-            self.play_row(self.currentIndex())
-        elif key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
-            self.play_row(self.currentIndex(), restart=True)
-        elif key == Qt.Key.Key_Left and self.player.current is not None:
-            self.player.skip(-SEEK_STEP_MS)
-        elif key == Qt.Key.Key_Right and self.player.current is not None:
-            self.player.skip(SEEK_STEP_MS)
-        else:
-            super().keyPressEvent(event)
+            return None
+        return NowPlaying(Path(track.path), track.title, track.artist, track.id)

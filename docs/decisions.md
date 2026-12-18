@@ -39,6 +39,8 @@
 
 - **D23. Write path details.** The user approved Claude's step 3 proposals: keep the last 10 backups; the pending bar has Discard, Review and apply…, and History, with Apply only inside the review window; the app won't close while writing; a `--dev` Developer menu queues a test playlist. See [architecture.md](architecture.md#the-write-path-built-in-roadmap-step-3). _(session 4)_
 
+- **D24. Player details, and the first module.** The user approved Claude's step 4 proposals: the player bar appears on first play and can be closed; in track lists double-click or Enter plays from the start, Space plays or pauses, Left and Right skip 5 seconds, and the media key works anywhere; `--dev` has a track browser. The first module is **Loose files**. _(session 4)_
+
 ## Open
 
 _None right now._

@@ -21,10 +21,19 @@ def blocker_text(outcome: Outcome | None) -> str:
 def result_text(result: WriteResult) -> str:
     translate = QCoreApplication.translate
     if result.outcome is Outcome.OK:
-        return translate(
-            "WriteMessages",
-            "Done. A backup was saved first, and you can restore it from History.",
-        )
+        if result.backup is not None:
+            text = translate(
+                "WriteMessages",
+                "Done. A backup was saved first, and you can restore it from History.",
+            )
+        else:
+            text = translate("WriteMessages", "Done.")
+        if result.warnings:
+            text += "\n\n" + translate(
+                "WriteMessages", "Some files could not be moved to the trash:"
+            )
+            text += "\n" + "\n".join(result.warnings)
+        return text
     if result.outcome is Outcome.LIBRARY_CHANGED:
         return translate(
             "WriteMessages",

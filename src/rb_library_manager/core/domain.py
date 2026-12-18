@@ -40,6 +40,8 @@ class Track:
     date_added: date | None
     analysed: bool
     my_tag_ids: tuple[str, ...] = ()
+    # Rekordbox's built-in sampler sounds are Collection entries too.
+    in_sampler: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,6 +51,7 @@ class Playlist:
     parent_id: str | None
     kind: PlaylistKind
     seq: int
+    # For smart playlists: the tracks that match the rules when the library was loaded.
     track_ids: tuple[str, ...] = ()
 
 

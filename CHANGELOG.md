@@ -4,6 +4,9 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+- A write that both changed an existing track and added a new one failed at commit (mixed integer and text IDs). Nothing was written; it now works.
+
 ### Added
 - Design docs: architecture, decisions, layout, Rekordbox facts, modules, roadmap.
 - `master.db` spikes: read, write a playlist, remove and add a track (`spike/`).
@@ -11,5 +14,7 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 - Library connection (roadmap step 2): detect the installed Rekordbox; load `master.db` in the background from a temporary snapshot, never the live file; domain model for tracks, playlists, folders, smart playlists, My Tags, cues and history; library card with load, reload, cancel, open another `master.db`, error messages and a "Rekordbox is running" indicator; the last library reloads on startup.
 - Safe write path (roadmap step 3): changes as data (`ChangeSet`), pending-changes bar, review window, checks before writing (library loaded, Rekordbox closed, file unchanged since loaded), verified backup of `master.db` and `masterPlaylists6.xml`, one transaction with rollback, operation log, History window with backup restore (which backs up the current state first). A `--dev` Developer menu queues a test playlist.
 - Shared audio player (roadmap step 4): one player for the whole app (Qt Multimedia), a player bar with seek and volume, and a reusable track table (sort, filter, play with double-click, Enter or Space, skip with the arrow keys). The play/pause media key works anywhere. `--dev` adds a track browser to try it.
+- Loose files module: scan folders for music files that are not in the Collection, listen to them, relink a file to a Collection track whose file is missing, add files to the Collection (directly, or by exporting a Rekordbox XML file) with an optional new or existing playlist, or move files to the system trash. A second tab lists Collection tracks in no playlist, with the smart playlists they match, to put them in a new or existing playlist.
+- Write path: new changes (add a track, relink a track, move a file to the trash); analysis files changed by a relink are kept in the backup and restored with it; the review window warns about files going to the trash.
 - English plural forms ("1 track", "2 tracks") through a plural-only English translation file.
 - Tests use a fake encrypted library built from the real Rekordbox 7.3 schema (`tests/fixtures/master_schema.sql`, structure only).

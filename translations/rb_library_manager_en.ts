@@ -2,6 +2,25 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en">
 <context>
+    <name>AddDialog</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="190"/>
+        <source>Add %n file(s) to the Collection.</source>
+        <translation>
+            <numerusform>Add %n file to the Collection.</numerusform>
+            <numerusform>Add %n files to the Collection.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="194"/>
+        <source>%n of them look like a Collection track whose file is missing. Relinking keeps that track&apos;s cues, playlists and analysis; adding creates a new track.</source>
+        <translation>
+            <numerusform>%n of them looks like a Collection track whose file is missing. Relinking keeps that track&apos;s cues, playlists and analysis; adding creates a new track.</numerusform>
+            <numerusform>%n of them look like Collection tracks whose files are missing. Relinking keeps those tracks&apos; cues, playlists and analysis; adding creates new tracks.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>Changes</name>
     <message numerus="yes">
         <location filename="../src/rb_library_manager/core/changes.py" line="22"/>
@@ -17,6 +36,17 @@
         <translation>
             <numerusform>Add %n track to playlist “{0}”</numerusform>
             <numerusform>Add %n tracks to playlist “{0}”</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ChoosePlaylistDialog</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="271"/>
+        <source>Add %n track(s) to:</source>
+        <translation>
+            <numerusform>Add %n track to:</numerusform>
+            <numerusform>Add %n tracks to:</numerusform>
         </translation>
     </message>
 </context>
@@ -64,6 +94,92 @@
     </message>
 </context>
 <context>
+    <name>NoPlaylistTab</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="469"/>
+        <source>%n Collection track(s) are in no playlist. Smart playlists don&apos;t count.</source>
+        <translation>
+            <numerusform>%n Collection track is in no playlist. Smart playlists don&apos;t count.</numerusform>
+            <numerusform>%n Collection tracks are in no playlist. Smart playlists don&apos;t count.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="509"/>
+        <source>Name of the new playlist with %n track(s):</source>
+        <translation>
+            <numerusform>Name of the new playlist with %n track:</numerusform>
+            <numerusform>Name of the new playlist with %n tracks:</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>NotInCollectionTab</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="247"/>
+        <source>Scanning… %n file(s) so far</source>
+        <translation>
+            <numerusform>Scanning… %n file so far</numerusform>
+            <numerusform>Scanning… %n files so far</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="279"/>
+        <source>%n music file(s) are not in the Collection.</source>
+        <translation>
+            <numerusform>%n music file is not in the Collection.</numerusform>
+            <numerusform>%n music files are not in the Collection.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="280"/>
+        <source>%n file(s) scanned.</source>
+        <translation>
+            <numerusform>%n file scanned.</numerusform>
+            <numerusform>%n files scanned.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="284"/>
+        <source>%n Collection track(s) can&apos;t find their file.</source>
+        <translation>
+            <numerusform>%n Collection track can&apos;t find its file.</numerusform>
+            <numerusform>%n Collection tracks can&apos;t find their files.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="288"/>
+        <source>%n loose file(s) may be one of them: relink them first.</source>
+        <translation>
+            <numerusform>%n loose file may be one of them: relink it first.</numerusform>
+            <numerusform>%n loose files may be some of them: relink them first.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="345"/>
+        <source>Relink %n track(s) to their files</source>
+        <translation>
+            <numerusform>Relink %n track to its file</numerusform>
+            <numerusform>Relink %n tracks to their files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="351"/>
+        <source>Move %n file(s) to the trash</source>
+        <translation>
+            <numerusform>Move %n file to the trash</numerusform>
+            <numerusform>Move %n files to the trash</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="387"/>
+        <source>Add %n file(s) to the Collection</source>
+        <translation>
+            <numerusform>Add %n file to the Collection</numerusform>
+            <numerusform>Add %n files to the Collection</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>PendingBar</name>
     <message numerus="yes">
         <location filename="../src/rb_library_manager/ui/pending_bar.py" line="39"/>
@@ -71,6 +187,17 @@
         <translation>
             <numerusform>%n pending change, not written yet</numerusform>
             <numerusform>%n pending changes, not written yet</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PreviewDialog</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="101"/>
+        <source>%n file(s) will be moved to the system trash. You can put them back from there; the backup doesn&apos;t keep files.</source>
+        <translation>
+            <numerusform>%n file will be moved to the system trash. You can put it back from there; the backup doesn&apos;t keep files.</numerusform>
+            <numerusform>%n files will be moved to the system trash. You can put them back from there; the backup doesn&apos;t keep files.</numerusform>
         </translation>
     </message>
 </context>

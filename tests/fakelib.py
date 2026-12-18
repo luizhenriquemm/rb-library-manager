@@ -89,6 +89,9 @@ def make_fake_library(folder: Path, encrypted: bool = True) -> Path:
         [(f"c{i}", *row) for i, row in enumerate(CUES)],
     )
     insert("djmdHistory", ["ID", "Name", "Attribute"], [("h1", "2026-01-01", 0)])
+    # Rows every real library has; pyrekordbox's add_content needs them
+    insert("djmdMenuItems", ["ID", "Class", "Name", "rb_local_usn"], [("mi1", 1, "TRACK", 7)])
+    insert("djmdDevice", ["ID", "MasterDBID", "Name"], [("d1", "db1", "PC")])
     insert("agentRegistry", ["registry_id", "int_1"], [("localUpdateCount", 100)])
     connection.commit()
     connection.close()

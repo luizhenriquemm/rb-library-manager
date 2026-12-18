@@ -56,6 +56,7 @@ CUES_SQL = f"""
 SELECT ContentID, Kind, InMsec, OutMsec, Comment FROM djmdCue q WHERE {NOT_DELETED.format("q")}
 ORDER BY ContentID, InMsec
 """
+SAMPLER_SQL = f"SELECT DISTINCT ContentID FROM djmdSongSampler s WHERE {NOT_DELETED.format('s')}"
 HISTORY_SQL = f"SELECT COUNT(*) FROM djmdHistory h WHERE {NOT_DELETED.format('h')}"
 
 ROOT_PARENT = "root"
@@ -76,10 +77,10 @@ class MasterDbSource:
     def describe(self) -> str:
         return str(self.db_path)
 
-    def apply(self, changesets, progress) -> None:
+    def apply(self, changesets, progress, keep_file=lambda _path: None) -> None:
         from .masterdb_writer import apply_changes
 
-        apply_changes(self.db_path, changesets, progress)
+        apply_changes(self.db_path, changesets, progress, keep_file)
 
     def load(self, progress: ProgressFn, cancelled: CancelledFn) -> Library:
         def step(number: int, message: str) -> None:
@@ -117,11 +118,12 @@ class MasterDbSource:
                 return db.session.execute(text(sql)).fetchall()
 
             step(1, "tracks")
+            sampler = {row[0] for row in rows(SAMPLER_SQL)}
             tags_by_track: dict[str, list[str]] = defaultdict(list)
             for content_id, tag_id in rows(TRACK_TAGS_SQL):
                 tags_by_track[content_id].append(tag_id)
             tracks = {
-                row[0]: _track(row, tuple(tags_by_track.get(row[0], ())))
+                row[0]: _track(row, tuple(tags_by_track.get(row[0], ())), row[0] in sampler)
                 for row in rows(TRACKS_SQL)
             }
 
@@ -140,6 +142,11 @@ class MasterDbSource:
                 )
                 for pid, name, parent, attribute, seq in rows(PLAYLISTS_SQL)
             }
+            for playlist in list(playlists.values()):
+                if playlist.kind is PlaylistKind.SMART:
+                    playlists[playlist.id] = replace(
+                        playlist, track_ids=_smart_playlist_tracks(db, playlist.id)
+                    )
 
             step(3, "my_tags")
             my_tags = {
@@ -189,7 +196,18 @@ class MasterDbSource:
         )
 
 
-def _track(row, my_tag_ids: tuple[str, ...]) -> Track:
+def _smart_playlist_tracks(db, playlist_id: str) -> tuple[str, ...]:
+    """Evaluate a smart playlist's rules with pyrekordbox. Unreadable rules give no tracks."""
+    from pyrekordbox.masterdb.models import DjmdContent
+
+    try:
+        rows = db.get_playlist_contents(playlist_id, DjmdContent.ID).all()
+    except Exception:
+        return ()
+    return tuple(row[0] for row in rows)
+
+
+def _track(row, my_tag_ids: tuple[str, ...], in_sampler: bool = False) -> Track:
     (tid, title, artist, album, genre, key, bpm, length, rating,
      path, size, file_type, bitrate, sample_rate, stock_date, analysed) = row  # fmt: skip
     return Track(
@@ -210,6 +228,7 @@ def _track(row, my_tag_ids: tuple[str, ...]) -> Track:
         date_added=_parse_date(stock_date),
         analysed=bool(analysed),
         my_tag_ids=my_tag_ids,
+        in_sampler=in_sampler,
     )
 
 

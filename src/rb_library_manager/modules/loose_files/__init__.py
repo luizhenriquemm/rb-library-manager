@@ -4,9 +4,15 @@ from __future__ import annotations
 
 from PySide6.QtCore import QCoreApplication
 
-from ..core.capabilities import Capability
-from ..core.modules import ModuleSpec
-from .placeholder import PlaceholderWidget
+from ...core.capabilities import Capability
+from ...core.modules import ModuleSpec
+
+
+def _create_widget(context):
+    from .widget import LooseFilesWidget  # Qt widgets load only when the module opens
+
+    return LooseFilesWidget(context)
+
 
 SPEC = ModuleSpec(
     id="loose_files",
@@ -17,5 +23,5 @@ SPEC = ModuleSpec(
     ),
     icon="loose_files",
     requires=frozenset({Capability.READ, Capability.WRITE}),
-    create_widget=PlaceholderWidget,
+    create_widget=_create_widget,
 )

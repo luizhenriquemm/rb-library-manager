@@ -43,3 +43,16 @@ class Settings:
     @volume.setter
     def volume(self, value: float) -> None:
         self._s.setValue("player/volume", float(value))
+
+    @property
+    def loose_folders(self) -> list[str]:
+        """Folders the Loose files module scans."""
+        value = self._s.value("loose_files/folders", [])
+        if isinstance(value, str):  # one item comes back as a string from INI files
+            value = [value] if value else []
+        return [str(v) for v in value or []]
+
+    @loose_folders.setter
+    def loose_folders(self, folders: list[str]) -> None:
+        self._s.setValue("loose_files/folders", list(folders))
+        self._s.sync()

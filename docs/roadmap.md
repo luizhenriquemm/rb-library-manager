@@ -13,7 +13,12 @@ Each step ends with something that runs.
 | 3. Safe write path | ChangeSet, preview, Rekordbox-closed check, automatic backup, single transaction, operation log, restore a backup | A test action previews, backs up and writes; the backup can be restored | Done (session 4) |
 | 4. Shared player | Audio player in the core (D14, D17) | Play any track from a list | Done (session 4) |
 
-Then the modules: Loose files and Duplicates ([modules.md](modules.md)).
+Then the modules ([modules.md](modules.md)):
+
+| Module | Status |
+|---|---|
+| Loose files (D16–D19) | Built (session 4), awaiting the user's review |
+| Duplicates (D15) | Next |
 
 ## Tooling
 

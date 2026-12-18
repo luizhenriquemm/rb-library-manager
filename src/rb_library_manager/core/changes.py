@@ -38,7 +38,62 @@ class AddToPlaylist:
         return text.format(self.playlist_name)
 
 
-Change = CreatePlaylist | AddToPlaylist
+# A track added in the same apply has no ID yet: changes refer to it as "new:<ref>".
+NEW_TRACK_PREFIX = "new:"
+
+
+def new_track_ref() -> str:
+    return NEW_TRACK_PREFIX + uuid.uuid4().hex
+
+
+@dataclass(frozen=True)
+class AddTrack:
+    """Add an audio file to the Collection. Rekordbox analyzes it later."""
+
+    ref: str
+    path: str
+    title: str
+    artist: str = ""
+    album: str = ""
+    genre: str = ""
+    year: int | None = None
+
+    def describe(self) -> str:
+        text = QCoreApplication.translate("Changes", "Add “{0}” to the Collection ({1})")
+        return text.format(self.title, self.path)
+
+
+@dataclass(frozen=True)
+class RelinkTrack:
+    """Point a track whose file is missing to the file where it is now."""
+
+    track_id: str
+    title: str
+    old_path: str
+    new_path: str
+
+    def describe(self) -> str:
+        text = QCoreApplication.translate("Changes", "Point “{0}” to {1}")
+        return text.format(self.title, self.new_path)
+
+
+@dataclass(frozen=True)
+class TrashFile:
+    """Move a file to the system trash (D17). Never a permanent delete."""
+
+    path: str
+
+    def describe(self) -> str:
+        text = QCoreApplication.translate("Changes", "Move {0} to the trash")
+        return text.format(self.path)
+
+
+Change = CreatePlaylist | AddToPlaylist | AddTrack | RelinkTrack | TrashFile
+
+
+def touches_library(change: Change) -> bool:
+    """True for changes written to the library database; False for file-only changes."""
+    return not isinstance(change, TrashFile)
 
 
 @dataclass(frozen=True)

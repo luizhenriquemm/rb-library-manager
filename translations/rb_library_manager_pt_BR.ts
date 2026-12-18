@@ -2,6 +2,55 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR">
 <context>
+    <name>AddDialog</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="187"/>
+        <source>Add to the Collection</source>
+        <translation>Adicionar à Coleção</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="190"/>
+        <source>Add %n file(s) to the Collection.</source>
+        <translation>
+            <numerusform>Adicionar %n arquivo à Coleção.</numerusform>
+            <numerusform>Adicionar %n arquivos à Coleção.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="194"/>
+        <source>%n of them look like a Collection track whose file is missing. Relinking keeps that track&apos;s cues, playlists and analysis; adding creates a new track.</source>
+        <translation>
+            <numerusform>%n deles parece ser uma faixa da Coleção que perdeu o arquivo. Reapontar mantém cues, playlists e análise dessa faixa; adicionar cria uma faixa nova.</numerusform>
+            <numerusform>%n deles parecem ser faixas da Coleção que perderam o arquivo. Reapontar mantém cues, playlists e análise dessas faixas; adicionar cria faixas novas.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="205"/>
+        <source>How</source>
+        <translation>Como</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="206"/>
+        <source>Directly into the library</source>
+        <translation>Direto na biblioteca</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="209"/>
+        <source>Written to the library when you apply the pending changes. Rekordbox analyzes the tracks when you load them.</source>
+        <translation>Gravado na biblioteca quando você aplicar as alterações pendentes. O Rekordbox analisa as faixas quando você carregá-las.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="213"/>
+        <source>Export an XML file to import in Rekordbox</source>
+        <translation>Exportar um arquivo XML para importar no Rekordbox</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="216"/>
+        <source>Saved now. The library is not changed: you import the file from Rekordbox&apos;s “rekordbox xml” view.</source>
+        <translation>Salvo agora. A biblioteca não é alterada: você importa o arquivo pela visão “rekordbox xml” do Rekordbox.</translation>
+    </message>
+</context>
+<context>
     <name>Capability</name>
     <message>
         <location filename="../src/rb_library_manager/core/capabilities.py" line="21"/>
@@ -47,6 +96,37 @@
             <numerusform>Adicionar %n faixas à playlist “{0}”</numerusform>
         </translation>
     </message>
+    <message>
+        <location filename="../src/rb_library_manager/core/changes.py" line="62"/>
+        <source>Add “{0}” to the Collection ({1})</source>
+        <translation>Adicionar “{0}” à Coleção ({1})</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/core/changes.py" line="76"/>
+        <source>Point “{0}” to {1}</source>
+        <translation>Apontar “{0}” para {1}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/core/changes.py" line="87"/>
+        <source>Move {0} to the trash</source>
+        <translation>Mover {0} para a lixeira</translation>
+    </message>
+</context>
+<context>
+    <name>ChoosePlaylistDialog</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="259"/>
+        <source>Add to playlist</source>
+        <translation>Adicionar à playlist</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="271"/>
+        <source>Add %n track(s) to:</source>
+        <translation>
+            <numerusform>Adicionar %n faixa a:</numerusform>
+            <numerusform>Adicionar %n faixas a:</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>Duplicates</name>
@@ -59,6 +139,94 @@
         <location filename="../src/rb_library_manager/modules/duplicates.py" line="14"/>
         <source>Find repeated tracks, listen to them and decide which to keep.</source>
         <translation>Encontre faixas repetidas, ouça e decida qual manter.</translation>
+    </message>
+</context>
+<context>
+    <name>FileTableModel</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="43"/>
+        <source>File</source>
+        <translation>Arquivo</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="44"/>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="45"/>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="46"/>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="47"/>
+        <source>Missing track it may be</source>
+        <translation>Faixa sem arquivo que pode ser</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="48"/>
+        <source>Pending</source>
+        <translation>Pendente</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="125"/>
+        <source>same name and size</source>
+        <translation>mesmo nome e tamanho</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="127"/>
+        <source>same name</source>
+        <translation>mesmo nome</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="128"/>
+        <source>same size</source>
+        <translation>mesmo tamanho</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/file_table.py" line="132"/>
+        <source>This Collection track can&apos;t find its file. Rekordbox expects it at:
+{0}</source>
+        <translation>Esta faixa da Coleção não encontra o seu arquivo. O Rekordbox espera encontrá-lo em:
+{0}</translation>
+    </message>
+</context>
+<context>
+    <name>FoldersDialog</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="52"/>
+        <source>Folders to scan</source>
+        <translation>Pastas para vasculhar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="57"/>
+        <source>Music files in these folders and their subfolders are compared with the Collection.</source>
+        <translation>Os arquivos de música destas pastas e das subpastas são comparados com a Coleção.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="64"/>
+        <source>Add…</source>
+        <translation>Adicionar…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="66"/>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="68"/>
+        <source>Use suggested</source>
+        <translation>Usar as sugeridas</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="90"/>
+        <source>Add a folder to scan</source>
+        <translation>Adicionar uma pasta para vasculhar</translation>
     </message>
 </context>
 <context>
@@ -359,14 +527,37 @@ Antes, a biblioteca atual também ganha um backup, então dá para desfazer.</tr
 <context>
     <name>LooseFiles</name>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files.py" line="13"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/__init__.py" line="19"/>
         <source>Loose files</source>
         <translation>Arquivos soltos</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/loose_files.py" line="14"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/__init__.py" line="20"/>
         <source>Find music files outside the Collection and tracks in no playlist.</source>
         <translation>Encontre arquivos de música fora da Coleção e faixas que não estão em nenhuma playlist.</translation>
+    </message>
+</context>
+<context>
+    <name>LooseFilesWidget</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="78"/>
+        <source>Not in the Collection</source>
+        <translation>Fora da Coleção</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="79"/>
+        <source>In no playlist</source>
+        <translation>Em nenhuma playlist</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="93"/>
+        <source>Loading the library…</source>
+        <translation>Carregando a biblioteca…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="96"/>
+        <source>No library loaded. Load your Rekordbox library from the home screen.</source>
+        <translation>Nenhuma biblioteca carregada. Carregue sua biblioteca do Rekordbox na tela inicial.</translation>
     </message>
 </context>
 <context>
@@ -448,6 +639,257 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
     </message>
 </context>
 <context>
+    <name>NoPlaylistTab</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="429"/>
+        <source>Filter by title, artist or file</source>
+        <translation>Filtrar por título, artista ou arquivo</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="434"/>
+        <source>Smart playlists</source>
+        <translation>Playlists inteligentes</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="435"/>
+        <source>Pending</source>
+        <translation>Pendente</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="441"/>
+        <source>New playlist with selected…</source>
+        <translation>Nova playlist com as selecionadas…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="443"/>
+        <source>Add selected to playlist…</source>
+        <translation>Adicionar selecionadas à playlist…</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="469"/>
+        <source>%n Collection track(s) are in no playlist. Smart playlists don&apos;t count.</source>
+        <translation>
+            <numerusform>%n faixa da Coleção não está em nenhuma playlist. Playlists inteligentes não contam.</numerusform>
+            <numerusform>%n faixas da Coleção não estão em nenhuma playlist. Playlists inteligentes não contam.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="508"/>
+        <source>New playlist</source>
+        <translation>Nova playlist</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="509"/>
+        <source>Name of the new playlist with %n track(s):</source>
+        <translation>
+            <numerusform>Nome da nova playlist com %n faixa:</numerusform>
+            <numerusform>Nome da nova playlist com %n faixas:</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="513"/>
+        <source>New playlist “{0}”</source>
+        <translation>Nova playlist “{0}”</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="525"/>
+        <source>Add to playlist “{0}”</source>
+        <translation>Adicionar à playlist “{0}”</translation>
+    </message>
+</context>
+<context>
+    <name>NotInCollectionTab</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="119"/>
+        <source>Folders…</source>
+        <translation>Pastas…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="121"/>
+        <source>Scan</source>
+        <translation>Vasculhar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="124"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="136"/>
+        <source>Filter by name, folder or matched track</source>
+        <translation>Filtrar por nome, pasta ou faixa correspondente</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="146"/>
+        <source>Relink to missing track</source>
+        <translation>Reapontar para a faixa sem arquivo</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="149"/>
+        <source>Point the missing Collection track to this file. Keeps its cues, playlists and analysis.</source>
+        <translation>Aponta a faixa da Coleção que perdeu o arquivo para este arquivo. Mantém cues, playlists e análise.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="154"/>
+        <source>Add to the Collection…</source>
+        <translation>Adicionar à Coleção…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="156"/>
+        <source>Move to the trash</source>
+        <translation>Mover para a lixeira</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="159"/>
+        <source>Selected files:</source>
+        <translation>Arquivos selecionados:</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="175"/>
+        <source>Press Scan to look for music files that are not in the Collection.</source>
+        <translation>Clique em Vasculhar para procurar arquivos de música que não estão na Coleção.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="198"/>
+        <source>Scanning: {0}</source>
+        <translation>Vasculhando: {0}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="200"/>
+        <source>No folders to scan. Choose them in Folders…</source>
+        <translation>Nenhuma pasta para vasculhar. Escolha em Pastas…</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="238"/>
+        <source>Scanning…</source>
+        <translation>Vasculhando…</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="247"/>
+        <source>Scanning… %n file(s) so far</source>
+        <translation>
+            <numerusform>Vasculhando… %n arquivo até agora</numerusform>
+            <numerusform>Vasculhando… %n arquivos até agora</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="266"/>
+        <source>Every music file in these folders is in the Collection.</source>
+        <translation>Todos os arquivos de música destas pastas estão na Coleção.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="274"/>
+        <source>Scan cancelled.</source>
+        <translation>Busca cancelada.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="276"/>
+        <source>The scan failed: {0}</source>
+        <translation>A busca falhou: {0}</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="279"/>
+        <source>%n music file(s) are not in the Collection.</source>
+        <translation>
+            <numerusform>%n arquivo de música não está na Coleção.</numerusform>
+            <numerusform>%n arquivos de música não estão na Coleção.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="280"/>
+        <source>%n file(s) scanned.</source>
+        <translation>
+            <numerusform>%n arquivo vasculhado.</numerusform>
+            <numerusform>%n arquivos vasculhados.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="284"/>
+        <source>%n Collection track(s) can&apos;t find their file.</source>
+        <translation>
+            <numerusform>%n faixa da Coleção não encontra o seu arquivo.</numerusform>
+            <numerusform>%n faixas da Coleção não encontram o seu arquivo.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="288"/>
+        <source>%n loose file(s) may be one of them: relink them first.</source>
+        <translation>
+            <numerusform>%n arquivo solto pode ser uma delas: reaponte primeiro.</numerusform>
+            <numerusform>%n arquivos soltos podem ser algumas delas: reaponte primeiro.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="300"/>
+        <source>Add</source>
+        <translation>Adicionar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="301"/>
+        <source>Relink</source>
+        <translation>Reapontar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="302"/>
+        <source>Trash</source>
+        <translation>Lixeira</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="345"/>
+        <source>Relink %n track(s) to their files</source>
+        <translation>
+            <numerusform>Reapontar %n faixa para o seu arquivo</numerusform>
+            <numerusform>Reapontar %n faixas para os seus arquivos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="351"/>
+        <source>Move %n file(s) to the trash</source>
+        <translation>
+            <numerusform>Mover %n arquivo para a lixeira</numerusform>
+            <numerusform>Mover %n arquivos para a lixeira</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="387"/>
+        <source>Add %n file(s) to the Collection</source>
+        <translation>
+            <numerusform>Adicionar %n arquivo à Coleção</numerusform>
+            <numerusform>Adicionar %n arquivos à Coleção</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="393"/>
+        <source>Export XML for Rekordbox</source>
+        <translation>Exportar XML para o Rekordbox</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="393"/>
+        <source>XML files (*.xml)</source>
+        <translation>Arquivos XML (*.xml)</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="401"/>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="406"/>
+        <source>Export XML</source>
+        <translation>Exportar XML</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="401"/>
+        <source>Couldn&apos;t save: {0}</source>
+        <translation>Não foi possível salvar: {0}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/widget.py" line="408"/>
+        <source>Saved {0}.
+
+In Rekordbox, open Preferences &gt; Advanced &gt; Database and choose this file under “rekordbox xml”. To see it in the tree view, turn on “rekordbox xml” in Preferences &gt; View &gt; Layout. Then import the tracks or the playlist into the Collection.</source>
+        <translation>Salvo em {0}.
+
+No Rekordbox, abra Preferências &gt; Avançado &gt; Banco de dados e escolha este arquivo em “rekordbox xml”. Para vê-lo na árvore, ative “rekordbox xml” em Preferências &gt; Visualização &gt; Layout. Depois importe as faixas ou a playlist para a Coleção.</translation>
+    </message>
+</context>
+<context>
     <name>PendingBar</name>
     <message>
         <location filename="../src/rb_library_manager/ui/pending_bar.py" line="18"/>
@@ -507,60 +949,96 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
 <context>
     <name>PlayerBar</name>
     <message>
-        <location filename="../src/rb_library_manager/ui/player_bar.py" line="50"/>
+        <location filename="../src/rb_library_manager/ui/player_bar.py" line="76"/>
         <source>Play / pause</source>
         <translation>Tocar / pausar</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/player_bar.py" line="68"/>
+        <location filename="../src/rb_library_manager/ui/player_bar.py" line="90"/>
         <source>Position</source>
         <translation>Posição</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/player_bar.py" line="77"/>
+        <location filename="../src/rb_library_manager/ui/player_bar.py" line="99"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/player_bar.py" line="81"/>
+        <location filename="../src/rb_library_manager/ui/player_bar.py" line="103"/>
         <source>Stop and close the player</source>
         <translation>Parar e fechar o player</translation>
     </message>
 </context>
 <context>
+    <name>PlaylistStepBox</name>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="124"/>
+        <source>Playlist</source>
+        <translation>Playlist</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="125"/>
+        <source>Don&apos;t add to a playlist</source>
+        <translation>Não adicionar a uma playlist</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="126"/>
+        <source>New playlist:</source>
+        <translation>Nova playlist:</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="127"/>
+        <source>Existing playlist:</source>
+        <translation>Playlist existente:</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/loose_files/dialogs.py" line="129"/>
+        <source>Playlist name</source>
+        <translation>Nome da playlist</translation>
+    </message>
+</context>
+<context>
     <name>PreviewDialog</name>
     <message>
-        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="27"/>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="28"/>
         <source>Review changes</source>
         <translation>Revisar alterações</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="32"/>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="33"/>
         <source>These changes are not written yet. When you apply them, the app first backs up your library, then writes everything at once.</source>
         <translation>Estas alterações ainda não foram gravadas. Ao aplicar, o app primeiro faz backup da sua biblioteca e depois grava tudo de uma vez.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="49"/>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="54"/>
         <source>Remove</source>
         <translation>Remover</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="51"/>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="56"/>
         <source>Close</source>
         <translation>Fechar</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="53"/>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="58"/>
         <source>Apply</source>
         <translation>Aplicar</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="101"/>
+        <source>%n file(s) will be moved to the system trash. You can put them back from there; the backup doesn&apos;t keep files.</source>
+        <translation>
+            <numerusform>%n arquivo vai para a lixeira do sistema. Dá para restaurá-lo por lá; o backup não guarda arquivos.</numerusform>
+            <numerusform>%n arquivos vão para a lixeira do sistema. Dá para restaurá-los por lá; o backup não guarda arquivos.</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="127"/>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="148"/>
         <source>Changes applied</source>
         <translation>Alterações aplicadas</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="130"/>
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="151"/>
         <source>Changes not applied</source>
         <translation>Alterações não aplicadas</translation>
     </message>
@@ -586,32 +1064,32 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
 <context>
     <name>TrackTableModel</name>
     <message>
-        <location filename="../src/rb_library_manager/ui/track_table.py" line="42"/>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="43"/>
         <source>Title</source>
         <translation>Título</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/track_table.py" line="43"/>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="44"/>
         <source>Artist</source>
         <translation>Artista</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/track_table.py" line="44"/>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="45"/>
         <source>BPM</source>
         <translation>BPM</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/track_table.py" line="45"/>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="46"/>
         <source>Key</source>
         <translation>Tom</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/track_table.py" line="46"/>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="47"/>
         <source>Length</source>
         <translation>Duração</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/track_table.py" line="47"/>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="48"/>
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
@@ -639,17 +1117,27 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
         <translation>Feche o Rekordbox para aplicar as alterações.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="24"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="25"/>
         <source>Done. A backup was saved first, and you can restore it from History.</source>
         <translation>Pronto. Antes foi salvo um backup, que você pode restaurar pelo Histórico.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="29"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="30"/>
+        <source>Done.</source>
+        <translation>Pronto.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="32"/>
+        <source>Some files could not be moved to the trash:</source>
+        <translation>Alguns arquivos não puderam ir para a lixeira:</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="38"/>
         <source>The library changed since it was loaded, probably saved by Rekordbox. Nothing was written. Reload the library and apply again: your pending changes are kept.</source>
         <translation>A biblioteca mudou desde que foi carregada, provavelmente salva pelo Rekordbox. Nada foi gravado. Recarregue a biblioteca e aplique de novo: suas alterações pendentes continuam aqui.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="37"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="46"/>
         <source>Something went wrong and nothing was written.
 
 {0}</source>
@@ -658,7 +1146,7 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
 {0}</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="41"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="50"/>
         <source>Something went wrong and the library may have changed. Restore the backup from History before opening Rekordbox.
 
 {0}</source>
@@ -667,7 +1155,7 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
 {0}</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="47"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="56"/>
         <source>Nothing was written.</source>
         <translation>Nada foi gravado.</translation>
     </message>
@@ -675,12 +1163,12 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
 <context>
     <name>Writes</name>
     <message>
-        <location filename="../src/rb_library_manager/core/writes.py" line="132"/>
+        <location filename="../src/rb_library_manager/core/writes.py" line="157"/>
         <source>Backup from {0} ({1})</source>
         <translation>Backup de {0} ({1})</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/core/writes.py" line="135"/>
+        <location filename="../src/rb_library_manager/core/writes.py" line="160"/>
         <source>Before restoring the backup from {0}</source>
         <translation>Antes de restaurar o backup de {0}</translation>
     </message>

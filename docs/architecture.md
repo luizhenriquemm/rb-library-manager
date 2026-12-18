@@ -62,14 +62,29 @@ What was built, following the `master.db` writes section above:
 - **Log**: every apply, restore and refused attempt goes to `operations.jsonl` in the same folder.
 - **Restore**: from the History window. It refuses while Rekordbox runs, backs up the current state first (so a restore can be undone), copies the files back and checks their hashes, then reloads.
 
-Proposals by Claude, built and awaiting the user's review:
+Approved by the user (D23):
 
 - Keep the **last 10 backups** (about 45 MB each for the user's library); older ones are deleted. A setting can come later.
 - The pending-changes bar has **Discard**, **Review and apply…** and **History** instead of the mockup's Review / Apply / Log. "Apply" lives only inside the review window, so nothing can be written without seeing the preview first.
 - The app **won't close while a write is running**, and on quit it cancels loading and waits for background work.
 - A **Developer menu**, shown only with `--dev`, queues a test playlist with the first 3 tracks. It exists to try the write path before any module can write.
 
-## Audio preview (approved, D14 and D17)
+## Audio preview (approved, D14 and D17; built in roadmap step 4)
+
+As built:
+
+- `core/player.py` wraps Qt Multimedia (`QMediaPlayer`, FFmpeg backend). Checked on Windows with generated files: MP3, WAV, AIFF, FLAC, AAC (M4A) and ALAC (M4A) all play. A missing file shows "File not found" instead of failing silently.
+- `ui/track_table.py` is the reusable track list for modules: sortable (numbers sort as numbers), filterable by title, artist or path, and the row that is playing shows a play/pause icon.
+- The volume is saved in the settings.
+
+Proposals by Claude, built and awaiting the user's review:
+
+- The **player bar appears the first time something plays**, above the pending-changes bar, and hides again with its close button. It shows title, artist, position (click anywhere on the bar to jump), duration and volume.
+- **Keys in a track list**: double-click or Enter plays the row from the start; Space plays or pauses it; Left and Right skip 5 seconds back or forward. The keyboard's play/pause media key works anywhere in the app.
+- The **Developer menu** (`--dev`) gets "Browse and play tracks…", a list of the whole library to try the player before the modules exist.
+
+Original notes:
+
 
 Every module that shows tracks or files must let the user listen to them quickly. So playback belongs in the **core**, as a shared component, not in each module:
 

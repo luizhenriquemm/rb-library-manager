@@ -32,3 +32,14 @@ class Settings:
     def last_library(self, value: str | None) -> None:
         self._s.setValue("library/last_path", value or "")
         self._s.sync()
+
+    @property
+    def volume(self) -> float:
+        try:
+            return float(self._s.value("player/volume", 0.8))
+        except (TypeError, ValueError):
+            return 0.8
+
+    @volume.setter
+    def volume(self, value: float) -> None:
+        self._s.setValue("player/volume", float(value))

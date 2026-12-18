@@ -372,57 +372,57 @@ Antes, a biblioteca atual também ganha um backup, então dá para desfazer.</tr
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="73"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="77"/>
         <source>&amp;File</source>
         <translation>&amp;Arquivo</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="74"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="78"/>
         <source>&amp;Settings…</source>
         <translation>&amp;Configurações…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="80"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="84"/>
         <source>&amp;Quit</source>
         <translation>&amp;Sair</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="93"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="108"/>
         <source>&amp;Help</source>
         <translation>A&amp;juda</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="94"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="109"/>
         <source>&amp;About rb-library-manager</source>
         <translation>&amp;Sobre o rb-library-manager</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="117"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="132"/>
         <source>Writing changes</source>
         <translation>Gravando alterações</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="118"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="133"/>
         <source>Changes are being written. Close the app when they are done.</source>
         <translation>As alterações estão sendo gravadas. Feche o app quando terminar.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="159"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="179"/>
         <source>Restart required</source>
         <translation>Reinício necessário</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="160"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="180"/>
         <source>The new language applies after a restart. Restart now?</source>
         <translation>O novo idioma vale depois de reiniciar. Reiniciar agora?</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="168"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="188"/>
         <source>About rb-library-manager</source>
         <translation>Sobre o rb-library-manager</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/main_window.py" line="170"/>
+        <location filename="../src/rb_library_manager/ui/main_window.py" line="190"/>
         <source>rb-library-manager {0}
 
 A toolbox for organizing a Rekordbox library.</source>
@@ -492,6 +492,42 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
     </message>
 </context>
 <context>
+    <name>Player</name>
+    <message>
+        <location filename="../src/rb_library_manager/core/player.py" line="61"/>
+        <source>File not found: {0}</source>
+        <translation>Arquivo não encontrado: {0}</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/core/player.py" line="127"/>
+        <source>Can&apos;t play {0}: {1}</source>
+        <translation>Não foi possível tocar {0}: {1}</translation>
+    </message>
+</context>
+<context>
+    <name>PlayerBar</name>
+    <message>
+        <location filename="../src/rb_library_manager/ui/player_bar.py" line="50"/>
+        <source>Play / pause</source>
+        <translation>Tocar / pausar</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/player_bar.py" line="68"/>
+        <source>Position</source>
+        <translation>Posição</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/player_bar.py" line="77"/>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/player_bar.py" line="81"/>
+        <source>Stop and close the player</source>
+        <translation>Parar e fechar o player</translation>
+    </message>
+</context>
+<context>
     <name>PreviewDialog</name>
     <message>
         <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="27"/>
@@ -545,6 +581,39 @@ Uma caixa de ferramentas para organizar uma biblioteca do Rekordbox.</translatio
         <location filename="../src/rb_library_manager/ui/settings_dialog.py" line="31"/>
         <source>A new language applies after the app restarts.</source>
         <translation>O novo idioma vale depois que o app reiniciar.</translation>
+    </message>
+</context>
+<context>
+    <name>TrackTableModel</name>
+    <message>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="42"/>
+        <source>Title</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="43"/>
+        <source>Artist</source>
+        <translation>Artista</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="44"/>
+        <source>BPM</source>
+        <translation>BPM</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="45"/>
+        <source>Key</source>
+        <translation>Tom</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="46"/>
+        <source>Length</source>
+        <translation>Duração</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/ui/track_table.py" line="47"/>
+        <source>Type</source>
+        <translation>Tipo</translation>
     </message>
 </context>
 <context>

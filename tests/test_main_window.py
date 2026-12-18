@@ -4,6 +4,7 @@ from PySide6.QtCore import Qt
 from rb_library_manager.core.context import AppContext
 from rb_library_manager.core.library import LibraryController, LibraryState
 from rb_library_manager.core.pending import PendingChanges
+from rb_library_manager.core.player import Player
 from rb_library_manager.core.writes import WriteService
 from rb_library_manager.modules import all_modules
 from rb_library_manager.ui.main_window import MainWindow
@@ -14,7 +15,9 @@ def window(qtbot, settings, tmp_path):
     library = LibraryController(settings)
     pending = PendingChanges()
     writes = WriteService(library, pending, tmp_path / "data")
-    context = AppContext(settings=settings, library=library, pending=pending, writes=writes)
+    context = AppContext(
+        settings=settings, library=library, pending=pending, writes=writes, player=Player(settings)
+    )
     win = MainWindow(context, all_modules(), "en")
     qtbot.addWidget(win)
     win.show()

@@ -4,7 +4,7 @@ _Last updated: 2026-12-17_
 
 ## Where we stopped
 
-**v0 development has started** (D20, D21). Roadmap steps 1 (skeleton), 2 (library connection) and 3 (safe write path) are done; next is step 4, the shared player. See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
+**v0 development has started** (D20, D21). **The v0 base app is complete**: roadmap steps 1 (skeleton), 2 (library connection), 3 (safe write path) and 4 (shared player) are done. Next come the modules. See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
 
 The layout is chosen: option C, hybrid (D11).
 
@@ -18,8 +18,8 @@ The **track spike** for both modules is done: removing a track from the Collecti
 
 ## Next steps
 
-1. The user reviews Claude's step 3 proposals (keep 10 backups, pending bar buttons, no closing while writing, `--dev` menu): see [architecture.md](architecture.md#the-write-path-built-in-roadmap-step-3). Optionally, the user tries the write path on the real library: `uv run rb-library-manager --dev`, with Rekordbox closed.
-2. Roadmap step 4: the shared player. See [roadmap.md](roadmap.md).
+1. The user reviews Claude's step 4 proposals (player bar behavior, keys, track browser in `--dev`): see [architecture.md](architecture.md#audio-preview-approved-d14-and-d17-built-in-roadmap-step-4).
+2. Start the first module. Loose files and Duplicates are specified in [modules.md](modules.md); the user picks which comes first.
 3. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
 4. More modules, if the user has other ideas.
 
@@ -57,3 +57,4 @@ The **track spike** for both modules is done: removing a track from the Collecti
 - The user approved the v0 plan (D20) and committing straight to `develop` with a changelog (D21). Claude built roadmap step 1: the app skeleton with layout C, module registry, en/pt_BR translation and settings; 18 tests pass.
 - Step 2 built: Rekordbox detection, background loading of `master.db` from a temporary snapshot, domain model, library card with all states, running indicator. Loads the user's real library (3,478 tracks) in about 0.3 s. 32 tests pass, using a fake encrypted library built from the real schema.
 - Step 3 built: ChangeSet, pending bar, review window, pre-write checks (Rekordbox closed, file unchanged since load), verified backups, single transaction with rollback, operation log, History window with restore. 40 tests pass. Checked end to end on a copy of the real library: apply created the playlist and updated `masterPlaylists6.xml`; restore brought both files back byte for byte.
+- Step 4 built: shared player (Qt Multimedia), player bar, reusable track table, media key, `--dev` track browser. All six Rekordbox audio formats checked. 47 tests pass. This completes the v0 base app.

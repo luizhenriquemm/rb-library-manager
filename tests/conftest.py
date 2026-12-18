@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,9 @@ from rb_library_manager.core import i18n
 from rb_library_manager.core.settings import Settings
 
 from .fakelib import make_fake_library
+
+# Keep Qt Multimedia's FFmpeg backend quiet, as the app does.
+os.environ.setdefault("QT_LOGGING_RULES", "qt.multimedia.ffmpeg*=false")
 
 
 @pytest.fixture

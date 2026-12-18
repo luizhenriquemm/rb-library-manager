@@ -5,8 +5,8 @@ from __future__ import annotations
 import sys
 from datetime import datetime
 
-from PySide6.QtCore import QProcess
-from PySide6.QtGui import QAction, QKeySequence
+from PySide6.QtCore import QProcess, Qt
+from PySide6.QtGui import QAction, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -24,8 +24,10 @@ from .history_dialog import HistoryDialog
 from .home import HomePage
 from .module_shell import ModuleShell
 from .pending_bar import PendingBar
+from .player_bar import PlayerBar
 from .preview_dialog import PreviewDialog
 from .settings_dialog import SettingsDialog
+from .track_browser import TrackBrowser
 
 
 class MainWindow(QMainWindow):
@@ -61,7 +63,9 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout(central)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
+        self.player_bar = PlayerBar(context.player)
         layout.addWidget(self.stack, 1)
+        layout.addWidget(self.player_bar)
         layout.addWidget(self.pending_bar)
         self.setCentralWidget(central)
 
@@ -89,6 +93,17 @@ class MainWindow(QMainWindow):
             test_playlist = QAction("Queue a test playlist (first 3 tracks)", self)
             test_playlist.triggered.connect(self.queue_test_playlist)
             dev_menu.addAction(test_playlist)
+            browse = QAction("Browse and play tracks…", self)
+            browse.triggered.connect(self.open_track_browser)
+            dev_menu.addAction(browse)
+
+        # The keyboard's play/pause media key controls the shared player.
+        media_key = QShortcut(QKeySequence(Qt.Key.Key_MediaTogglePlayPause), self)
+        media_key.setContext(Qt.ShortcutContext.ApplicationShortcut)
+        media_key.activated.connect(self.context.player.toggle)
+        media_play = QShortcut(QKeySequence(Qt.Key.Key_MediaPlay), self)
+        media_play.setContext(Qt.ShortcutContext.ApplicationShortcut)
+        media_play.activated.connect(self.context.player.toggle)
 
         help_menu = self.menuBar().addMenu(self.tr("&Help"))
         about = QAction(self.tr("&About rb-library-manager"), self)
@@ -128,6 +143,11 @@ class MainWindow(QMainWindow):
 
     def open_history(self) -> None:
         dialog = HistoryDialog(self.context.writes, self)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def open_track_browser(self) -> None:
+        dialog = TrackBrowser(self.context.library, self.context.player, self)
         dialog.exec()
         dialog.deleteLater()
 

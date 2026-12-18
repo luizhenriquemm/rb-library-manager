@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from .library import LibraryController
 from .pending import PendingChanges
+from .player import Player
 from .settings import Settings
 from .writes import WriteService
 
@@ -16,3 +17,4 @@ class AppContext:
     library: LibraryController
     pending: PendingChanges
     writes: WriteService
+    player: Player

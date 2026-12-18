@@ -17,6 +17,9 @@ QLabel#muted, QLabel#emptyState { color: palette(placeholder-text); }
 QLabel#emptyState { font-size: 14px; }
 QLabel#warning { color: #b45309; }
 QFrame#sidebar { background: palette(base); border-right: 1px solid palette(mid); }
-QFrame#pendingBar { background: palette(base); border-top: 1px solid palette(mid); }
+QFrame#pendingBar, QFrame#playerBar {
+    background: palette(base);
+    border-top: 1px solid palette(mid);
+}
 QToolButton:checked { background: palette(highlight); border-radius: 8px; }
 """

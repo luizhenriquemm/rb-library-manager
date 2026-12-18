@@ -41,6 +41,8 @@
 
 - **D24. Player details, and the first module.** The user approved Claude's step 4 proposals: the player bar appears on first play and can be closed; in track lists double-click or Enter plays from the start, Space plays or pauses, Left and Right skip 5 seconds, and the media key works anywhere; `--dev` has a track browser. The first module is **Loose files**. _(session 4)_
 
+- **D25. Loose files as built.** The user approved Claude's choices for the Loose files module: scan on demand and again after a write, default folder from the Collection, matching by name and size, immediate XML export with only "new playlist", trash-only changes without backup or Rekordbox check, analysis files kept in the backup when relinking. See [modules.md](modules.md#as-built-session-4-approved-d25). The next module is Duplicates. _(session 4)_
+
 ## Open
 
-_None right now._
+- **Audio fingerprint for Duplicates.** Worth shipping `fpcalc` (Chromaprint) with the app to catch duplicates whose names and tags differ? Its license must be checked first. See [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review).

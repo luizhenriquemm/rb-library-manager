@@ -1,4 +1,4 @@
-"""A table whose rows can be played through the shared player (D14, D24).
+"""Lists and trees whose rows play through the shared player (D14, D24).
 
 Double-click or Enter plays the row from the start, Space plays or pauses it,
 Left and Right skip back and forward. Subclasses say what a row plays.
@@ -7,24 +7,23 @@ Left and Right skip back and forward. Subclasses say what a row plays.
 from __future__ import annotations
 
 from PySide6.QtCore import QModelIndex, Qt
-from PySide6.QtWidgets import QAbstractItemView, QTableView, QWidget
+from PySide6.QtWidgets import QAbstractItemView, QTableView, QTreeWidget, QWidget
 
 from ..core.player import SEEK_STEP_MS, NowPlaying, Player
 
 
-class PlayableTable(QTableView):
-    def __init__(self, player: Player, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
+class PlayableMixin:
+    """Play keys for a QAbstractItemView. Call _setup_playable from __init__."""
+
+    player: Player
+
+    def _setup_playable(self, player: Player) -> None:
         self.player = player
-        self.setSortingEnabled(True)
         self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.setAlternatingRowColors(True)
-        self.setShowGrid(False)
         self.setWordWrap(False)
-        self.verticalHeader().hide()
-        self.verticalHeader().setDefaultSectionSize(26)
         self.doubleClicked.connect(lambda index: self.play_row(index, restart=True))
 
     def playable_at(self, index: QModelIndex) -> NowPlaying | None:
@@ -52,6 +51,27 @@ class PlayableTable(QTableView):
         else:
             super().keyPressEvent(event)
 
+
+class PlayableTable(PlayableMixin, QTableView):
+    def __init__(self, player: Player, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._setup_playable(player)
+        self.setSortingEnabled(True)
+        self.setShowGrid(False)
+        self.verticalHeader().hide()
+        self.verticalHeader().setDefaultSectionSize(26)
+
     def selected_rows(self) -> list[QModelIndex]:
         """Selected rows in display order (column 0 indexes of the view's model)."""
         return sorted(self.selectionModel().selectedRows(), key=lambda index: index.row())
+
+
+class PlayableTree(PlayableMixin, QTreeWidget):
+    def __init__(self, player: Player, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._setup_playable(player)
+        self.setUniformRowHeights(True)
+        # Expanding with the keyboard uses Left and Right; those skip here, so
+        # groups stay expanded.
+        self.setItemsExpandable(False)
+        self.setRootIsDecorated(False)

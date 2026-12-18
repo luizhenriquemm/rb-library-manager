@@ -78,6 +78,52 @@ class RelinkTrack:
 
 
 @dataclass(frozen=True)
+class RemoveTrack:
+    """Remove a track from the Collection, as Rekordbox's "Remove from Collection" does.
+
+    It leaves every playlist, and its cues, My Tags and history go with it (D17).
+    The file itself stays, unless a TrashFile change is queued with it.
+    """
+
+    track_id: str
+    title: str
+    path: str
+    playlists: tuple[str, ...] = ()  # names of the playlists it leaves, for the preview
+
+    def describe(self) -> str:
+        if not self.playlists:
+            text = QCoreApplication.translate("Changes", "Remove “{0}” from the Collection")
+            return text.format(self.title)
+        text = QCoreApplication.translate(
+            "Changes",
+            "Remove “{0}” from the Collection and from %n playlist(s): {1}",
+            None,
+            len(self.playlists),
+        )
+        return text.format(self.title, ", ".join(self.playlists))
+
+
+@dataclass(frozen=True)
+class RemoveRepeats:
+    """Keep only the first entry of a track that appears more than once in a playlist."""
+
+    playlist_id: str
+    playlist_name: str
+    track_id: str
+    title: str
+    count: int  # entries removed
+
+    def describe(self) -> str:
+        text = QCoreApplication.translate(
+            "Changes",
+            "Remove %n repeated entry(ies) of “{0}” from playlist “{1}”",
+            None,
+            self.count,
+        )
+        return text.format(self.title, self.playlist_name)
+
+
+@dataclass(frozen=True)
 class TrashFile:
     """Move a file to the system trash (D17). Never a permanent delete."""
 
@@ -88,7 +134,15 @@ class TrashFile:
         return text.format(self.path)
 
 
-Change = CreatePlaylist | AddToPlaylist | AddTrack | RelinkTrack | TrashFile
+Change = (
+    CreatePlaylist
+    | AddToPlaylist
+    | AddTrack
+    | RelinkTrack
+    | RemoveTrack
+    | RemoveRepeats
+    | TrashFile
+)
 
 
 def touches_library(change: Change) -> bool:

@@ -108,3 +108,15 @@ def execute(path: Path, sql: str) -> None:
     connection.execute(sql)
     connection.commit()
     connection.close()
+
+
+def query(path: Path, sql: str) -> list[tuple]:
+    """Read a fake library directly, to check what a write did."""
+    import sqlcipher3
+    from pyrekordbox.masterdb.database import BLOB, deobfuscate
+
+    connection = sqlcipher3.connect(str(path))
+    connection.execute(f"PRAGMA key='{deobfuscate(BLOB)}'")
+    rows = connection.execute(sql).fetchall()
+    connection.close()
+    return rows

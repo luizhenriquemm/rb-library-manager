@@ -38,6 +38,22 @@
             <numerusform>Add %n tracks to playlist “{0}”</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/core/changes.py" line="97"/>
+        <source>Remove “{0}” from the Collection and from %n playlist(s): {1}</source>
+        <translation>
+            <numerusform>Remove “{0}” from the Collection and from %n playlist: {1}</numerusform>
+            <numerusform>Remove “{0}” from the Collection and from %n playlists: {1}</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/core/changes.py" line="117"/>
+        <source>Remove %n repeated entry(ies) of “{0}” from playlist “{1}”</source>
+        <translation>
+            <numerusform>Remove %n repeated entry of “{0}” from playlist “{1}”</numerusform>
+            <numerusform>Remove %n repeated entries of “{0}” from playlist “{1}”</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>ChoosePlaylistDialog</name>
@@ -47,6 +63,65 @@
         <translation>
             <numerusform>Add %n track to:</numerusform>
             <numerusform>Add %n tracks to:</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>DuplicatesWidget</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="362"/>
+        <source>Appears %n time(s) in playlist “{0}”</source>
+        <translation>
+            <numerusform>Appears %n time in playlist “{0}”</numerusform>
+            <numerusform>Appears %n times in playlist “{0}”</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="373"/>
+        <source>Searched %n track(s).</source>
+        <translation>
+            <numerusform>Searched %n track.</numerusform>
+            <numerusform>Searched %n tracks.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="377"/>
+        <source>%n group(s) of possible duplicates.</source>
+        <translation>
+            <numerusform>%n group of possible duplicates.</numerusform>
+            <numerusform>%n groups of possible duplicates.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="381"/>
+        <source>%n track(s) repeated in a playlist.</source>
+        <translation>
+            <numerusform>%n track repeated in a playlist.</numerusform>
+            <numerusform>%n tracks repeated in a playlist.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="398"/>
+        <source>%n track(s)</source>
+        <translation>
+            <numerusform>%n track</numerusform>
+            <numerusform>%n tracks</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="532"/>
+        <source>Remove %n duplicate(s) from the Collection</source>
+        <translation>
+            <numerusform>Remove %n duplicate from the Collection</numerusform>
+            <numerusform>Remove %n duplicates from the Collection</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="547"/>
+        <source>Remove repeated entries from %n playlist(s)</source>
+        <translation>
+            <numerusform>Remove repeated entries from %n playlist</numerusform>
+            <numerusform>Remove repeated entries from %n playlists</numerusform>
         </translation>
     </message>
 </context>
@@ -194,10 +269,37 @@
     <name>PreviewDialog</name>
     <message numerus="yes">
         <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="101"/>
+        <source>%n track(s) will be removed from the Collection and from their playlists, with their cues, My Tags and play history.</source>
+        <translation>
+            <numerusform>%n track will be removed from the Collection and from its playlists, with its cues, My Tags and play history.</numerusform>
+            <numerusform>%n tracks will be removed from the Collection and from their playlists, with their cues, My Tags and play history.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/ui/preview_dialog.py" line="110"/>
         <source>%n file(s) will be moved to the system trash. You can put them back from there; the backup doesn&apos;t keep files.</source>
         <translation>
             <numerusform>%n file will be moved to the system trash. You can put it back from there; the backup doesn&apos;t keep files.</numerusform>
             <numerusform>%n files will be moved to the system trash. You can put them back from there; the backup doesn&apos;t keep files.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>RemoveDialog</name>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/dialogs.py" line="69"/>
+        <source>Remove %n track(s) from the Collection:</source>
+        <translation>
+            <numerusform>Remove %n track from the Collection:</numerusform>
+            <numerusform>Remove %n tracks from the Collection:</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/duplicates/dialogs.py" line="94"/>
+        <source>In %n group(s) you chose every copy: no copy will stay in the Collection.</source>
+        <translation>
+            <numerusform>In %n group you chose every copy: no copy will stay in the Collection.</numerusform>
+            <numerusform>In %n groups you chose every copy: no copy will stay in the Collection.</numerusform>
         </translation>
     </message>
 </context>

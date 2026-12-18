@@ -17,8 +17,8 @@ Then the modules ([modules.md](modules.md)):
 
 | Module | Status |
 |---|---|
-| Loose files (D16–D19) | Built (session 4), awaiting the user's review |
-| Duplicates (D15) | Next |
+| Loose files (D16–D19) | Done (session 4, D25) |
+| Duplicates (D15) | Built (session 4), awaiting the user's review |
 
 ## Tooling
 

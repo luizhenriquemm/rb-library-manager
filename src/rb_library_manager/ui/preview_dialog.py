@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..core.changes import TrashFile
+from ..core.changes import RemoveTrack, TrashFile
 from ..core.writes import Outcome, WriteResult, WriteService
 from .messages import blocker_text, result_text
 
@@ -90,21 +90,31 @@ class PreviewDialog(QDialog):
                 parent.addChild(QTreeWidgetItem([change.describe()]))
             self.tree.addTopLevelItem(parent)
             parent.setExpanded(True)
-        trash = sum(
-            isinstance(change, TrashFile)
-            for changeset in self.writes.pending.changesets
-            for change in changeset.changes
-        )
-        # D17: say plainly that files leave the disk, and where they go.
-        self.notice.setText(
-            self.tr(
-                "%n file(s) will be moved to the system trash. "
-                "You can put them back from there; the backup doesn't keep files.",
-                "",
-                trash,
+        changes = [c for changeset in self.writes.pending.changesets for c in changeset.changes]
+        removed = sum(isinstance(change, RemoveTrack) for change in changes)
+        trash = sum(isinstance(change, TrashFile) for change in changes)
+        # D17: say plainly what leaves the library and the disk, and where it goes.
+        notices = []
+        if removed:
+            notices.append(
+                self.tr(
+                    "%n track(s) will be removed from the Collection and from their playlists, "
+                    "with their cues, My Tags and play history.",
+                    "",
+                    removed,
+                )
             )
-        )
-        self.notice.setVisible(trash > 0)
+        if trash:
+            notices.append(
+                self.tr(
+                    "%n file(s) will be moved to the system trash. "
+                    "You can put them back from there; the backup doesn't keep files.",
+                    "",
+                    trash,
+                )
+            )
+        self.notice.setText("\n".join(notices))
+        self.notice.setVisible(bool(notices))
         self._update_buttons()
 
     def _selected_changeset(self) -> str | None:

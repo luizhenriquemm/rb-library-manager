@@ -4,9 +4,15 @@ from __future__ import annotations
 
 from PySide6.QtCore import QCoreApplication
 
-from ..core.capabilities import Capability
-from ..core.modules import ModuleSpec
-from .placeholder import PlaceholderWidget
+from ...core.capabilities import Capability
+from ...core.modules import ModuleSpec
+
+
+def _create_widget(context):
+    from .widget import DuplicatesWidget  # Qt widgets load only when the module opens
+
+    return DuplicatesWidget(context)
+
 
 SPEC = ModuleSpec(
     id="duplicates",
@@ -16,5 +22,5 @@ SPEC = ModuleSpec(
     ),
     icon="duplicates",
     requires=frozenset({Capability.READ, Capability.WRITE}),
-    create_widget=PlaceholderWidget,
+    create_widget=_create_widget,
 )

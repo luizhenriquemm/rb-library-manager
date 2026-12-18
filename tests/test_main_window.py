@@ -60,7 +60,8 @@ def test_language_setting_is_saved(settings):
 def test_module_text_follows_library_state(qtbot, window, fake_library):
     window.open_module("duplicates")
     page = window.shell.stack.currentWidget()
-    assert "No library loaded" in page.label.text()
+    assert page.stack.currentWidget() is page.no_library
+    assert "No library loaded" in page.no_library.text()
     window.context.library.load_file(fake_library)
     qtbot.waitUntil(lambda: window.context.library.state is LibraryState.LOADED, timeout=10000)
-    assert page.label.text() == "This module is not built yet."
+    assert page.stack.currentWidget() is page.content

@@ -132,6 +132,8 @@ class BackupStore:
             if sha256(target) != digest:
                 raise OSError(f"Restored {name} does not match the backup")
         for stored, original in backup.extras.items():
+            # The folder may be gone: removing a track deletes its analysis folder.
+            Path(original).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(backup.folder / EXTRAS_DIR / stored, original)
 
     def prune(self, protect: str | None = None) -> None:

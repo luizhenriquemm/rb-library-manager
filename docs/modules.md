@@ -47,6 +47,17 @@ Notes on fingerprints:
 - Different edits of the same song (radio edit vs. extended mix) can share a large part of their audio. The module must show these matches as "similar", not "identical", because a DJ often wants to keep both.
 - Chromaprint fingerprints are time-aligned, so they could also support the "where do they differ" wish later.
 
+### As built (session 4; Claude's proposals awaiting the user's review)
+
+- **Criteria in this first version:** "Same file" (the same path, or files of the same size with identical content, by SHA-256) and "Same title and artist". The second ignores case, accents, punctuation, featured artists, artist order and neutral tags like "(Original Mix)", but keeps "(Extended Mix)" and the like apart; lengths must be within 2 seconds. After normalizing, titles must match exactly (no fuzzy comparison yet).
+- **Audio fingerprint is not built yet.** It needs `fpcalc` (Chromaprint) shipped with the app for Windows and macOS, and its license checked. Open question for the user.
+- **Repeated in a playlist** is a third option: a track that appears more than once in one playlist. Its action is "Keep only the first entry", which removes the later entries.
+- **Where to search:** the whole Collection, or playlists the user ticks. The search runs on demand, in the background; after a write it runs again by itself.
+- **The list** is a tree: one row per group (how many tracks and why), then its tracks with length, BPM, key, bitrate, type, size, date added, playlists, cue count, what is pending and the file path. Every track plays like in the other lists.
+- **"Remove from the Collection…"** opens a confirmation listing the tracks and the playlists each one leaves, warns when every copy of a group was chosen, and has the "Also move their files to the trash" checkbox (D15, D17), off by default. The review window also says how many tracks leave the Collection.
+- **"Not duplicates: hide"** hides groups until the next search with other criteria. It is not saved.
+- On the user's library (a copy): 3,470 tracks searched in 1.5 s, 68 groups (18 of them identical files), no repeats inside a playlist.
+
 ### Deleting a duplicate (proposal and risks)
 
 - "Delete" removes the track from the Collection, which also removes it from every playlist and drops its cues, My Tags and play history. Decided (D17): the preview says so, and shows which playlists will lose the track.
@@ -88,7 +99,7 @@ With D18, the module covers both kinds of loose music: files outside the Collect
 - Decided (D19): smart playlists don't count as "being in a playlist", because their content changes with their rules. Only regular playlists count. The list shows, as a column, which smart playlists a track matches.
 - Creating playlists and adding tracks uses `create_playlist` and `add_to_playlist`, the same operations the session 4 spike tested and Rekordbox accepted. No new spike needed.
 
-### As built (session 4; Claude's proposals awaiting the user's review)
+### As built (session 4, approved: D25)
 
 The module follows D16–D19. Choices Claude made while building it:
 

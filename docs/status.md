@@ -4,7 +4,7 @@ _Last updated: 2026-12-18_
 
 ## Where we stopped
 
-**v0 development has started** (D20, D21). **The v0 base app is complete**: roadmap steps 1 (skeleton), 2 (library connection), 3 (safe write path) and 4 (shared player) are done. **The Loose files module is built** and awaits the user's review: Claude's choices are listed in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review). Next comes Duplicates. See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
+**v0 development has started** (D20, D21). **The v0 base app is complete**: roadmap steps 1 (skeleton), 2 (library connection), 3 (safe write path) and 4 (shared player) are done. **The Loose files module is done** (D25). **The Duplicates module is built** and awaits the user's review: Claude's choices are listed in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review). See [roadmap.md](roadmap.md). Before that, we designed the **core**. The user approved the architecture and the stack and answered the open questions from session 1 (see [decisions.md](decisions.md), D6–D10).
 
 The layout is chosen: option C, hybrid (D11).
 
@@ -18,9 +18,9 @@ The **track spike** for both modules is done: removing a track from the Collecti
 
 ## Next steps
 
-1. The user tries the Loose files module and reviews Claude's choices in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review). Optional: add or relink a track for real and look at it in Rekordbox.
-2. Build the Duplicates module (D15). It needs the core's remove-from-Collection change.
-3. When the core's real remove-from-Collection is built, test it in Rekordbox and look at the affected playlists on screen (not done in the spike).
+1. The user tries the Duplicates module and reviews Claude's choices in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review).
+2. Open question: build the audio fingerprint criterion? It needs `fpcalc` shipped with the app and a license check.
+3. Test the real remove-from-Collection in Rekordbox and look at the affected playlists on screen (not done in the spike). It passed on a copy of the library.
 4. More modules, if the user has other ideas.
 
 ## Session log
@@ -61,3 +61,6 @@ The **track spike** for both modules is done: removing a track from the Collecti
 - The user approved the step 4 proposals and chose Loose files as the first module (D24).
 - Loose files built: two tabs (D19), scan in the background, relink, add directly or by XML with the playlist step, move to the trash, tracks in no playlist. New core changes (add track, relink, trash), backup of analysis files, trash warning in the review window. 64 tests pass.
 - Checked end to end on a copy of the real library: the scan read 3,483 files (13 not in the Collection, no missing tracks); relink updated the track and its 3 analysis files; add created the track and its playlist and updated `masterPlaylists6.xml`. The originals stayed unchanged and the copy was deleted. This check found the mixed-ID bug, now fixed and tested.
+- The user approved the Loose files choices (D25) and asked for the next module.
+- Duplicates built: same file, same title and artist, repeated in a playlist; tree of groups with playback and details; remove from the Collection with optional trash, keep only the first entry, hide. The core can now remove a track from the Collection (all references, positions, orphans, analysis and artwork folders) and remove repeated playlist entries. The unused placeholder module page was removed. 74 tests pass.
+- Checked on a copy of the real library: 68 groups found in 1.5 s; removing a track in 2 playlists left no reference, no gaps and no orphans, and deleted its analysis and artwork folders. Originals unchanged; the copy was deleted.

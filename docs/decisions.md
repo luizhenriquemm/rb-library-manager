@@ -43,6 +43,10 @@
 
 - **D25. Loose files as built.** The user approved Claude's choices for the Loose files module: scan on demand and again after a write, default folder from the Collection, matching by name and size, immediate XML export with only "new playlist", trash-only changes without backup or Rekordbox check, analysis files kept in the backup when relinking. See [modules.md](modules.md#as-built-session-4-approved-d25). The next module is Duplicates. _(session 4)_
 
+- **D26. Open source, GPL-3.0.** The project will be open source under the GNU GPL version 3 (declared as GPL-3.0-or-later, Claude's proposal). Every dependency is compatible; `mutagen` (GPL-2.0-or-later) would require a GPL-compatible license anyway. Third-party licenses are listed in `THIRD_PARTY_NOTICES.md`. _(session 4)_
+
+- **D27. Audio fingerprints in Duplicates.** The user approved adding the fingerprint criterion with Chromaprint's `fpcalc` shipped with the app. `fpcalc` is free (LGPL 2.1, with MIT parts); it runs as a separate program, and its license notice and source link go with the app. _(session 4)_
+
 ## Open
 
-- **Audio fingerprint for Duplicates.** Worth shipping `fpcalc` (Chromaprint) with the app to catch duplicates whose names and tags differ? Its license must be checked first. See [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review).
+_None right now._

@@ -59,6 +59,7 @@ class WriteService(QObject):
         super().__init__(parent)
         self.library = library
         self.pending = pending
+        self.data_dir = Path(data_dir)
         self.backups = BackupStore(Path(data_dir) / "backups")
         self.log = OperationLog(Path(data_dir) / "operations.jsonl")
         self.busy = False

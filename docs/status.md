@@ -19,8 +19,7 @@ The **track spike** for both modules is done: removing a track from the Collecti
 ## Next steps
 
 1. The user tries the Duplicates module and reviews Claude's choices in [modules.md](modules.md#as-built-session-4-claudes-proposals-awaiting-the-users-review).
-2. Open question: build the audio fingerprint criterion? It needs `fpcalc` shipped with the app and a license check.
-3. Test the real remove-from-Collection in Rekordbox and look at the affected playlists on screen (not done in the spike). It passed on a copy of the library.
+2. Test the real remove-from-Collection in Rekordbox and look at the affected playlists on screen (not done in the spike). It passed on a copy of the library.
 4. More modules, if the user has other ideas.
 
 ## Session log
@@ -64,3 +63,5 @@ The **track spike** for both modules is done: removing a track from the Collecti
 - The user approved the Loose files choices (D25) and asked for the next module.
 - Duplicates built: same file, same title and artist, repeated in a playlist; tree of groups with playback and details; remove from the Collection with optional trash, keep only the first entry, hide. The core can now remove a track from the Collection (all references, positions, orphans, analysis and artwork folders) and remove repeated playlist entries. The unused placeholder module page was removed. 74 tests pass.
 - Checked on a copy of the real library: 68 groups found in 1.5 s; removing a track in 2 playlists left no reference, no gaps and no orphans, and deleted its analysis and artwork folders. Originals unchanged; the copy was deleted.
+- The user asked whether `fpcalc` is paid (it is free, LGPL 2.1), decided the project will be open source under the GPL-3.0 (D26), and approved the fingerprint criterion (D27).
+- Added `LICENSE`, `THIRD_PARTY_NOTICES.md` and `scripts/fetch_fpcalc.py` (official release, SHA-256 checked, not kept in git). Built "Same audio" and "Include other versions" in Duplicates, with a fingerprint cache. Calibrated on the user's library (read only); two problems found and fixed on the way: an index sampling that skipped some audio, and matches between different songs on a short intro or outro. 78 tests pass.

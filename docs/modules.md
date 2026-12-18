@@ -49,14 +49,16 @@ Notes on fingerprints:
 
 ### As built (session 4; Claude's proposals awaiting the user's review)
 
-- **Criteria in this first version:** "Same file" (the same path, or files of the same size with identical content, by SHA-256) and "Same title and artist". The second ignores case, accents, punctuation, featured artists, artist order and neutral tags like "(Original Mix)", but keeps "(Extended Mix)" and the like apart; lengths must be within 2 seconds. After normalizing, titles must match exactly (no fuzzy comparison yet).
-- **Audio fingerprint is not built yet.** It needs `fpcalc` (Chromaprint) shipped with the app for Windows and macOS, and its license checked. Open question for the user.
+- **Criteria:** "Same file" (the same path, or files of the same size with identical content, by SHA-256) and "Same title and artist". The second ignores case, accents, punctuation, featured artists, artist order and neutral tags like "(Original Mix)", but keeps "(Extended Mix)" and the like apart; lengths must be within 2 seconds. After normalizing, titles must match exactly (no fuzzy comparison yet).
+- **"Same audio (fingerprint)"** (D27): Chromaprint's `fpcalc` fingerprints each whole file; fingerprints are cached by path, size and modification time in the app's data folder, so only new or changed files are read again. Off by default, because the first run takes minutes (5.5 min for the user's 3,470 tracks; later runs about 4 s). Pairs are found through an index of sampled fingerprint items and then compared in full on their best alignment.
+- **"Include other versions"** (only with the fingerprint): also lists matching audio with a different length, such as a radio edit and an extended mix, labeled "other versions of the same audio". Off by default, since DJs often keep both.
+- **Thresholds, calibrated on the user's library:** "same audio" needs at least 85% equal bits and lengths within 2 s; "other versions" from 75%. Below 75%, different songs sharing a beat or a sample start to appear. The compared stretch must also last 30 s and cover 40% of the shorter track, which removed matches between different songs lined up only on an intro or outro. Result: every pair the other criteria found (82) also matched by audio, and no matched pair had unrelated titles. Groups: 68 without the fingerprint, 105 with it (37 found only by audio), 161 with other versions.
 - **Repeated in a playlist** is a third option: a track that appears more than once in one playlist. Its action is "Keep only the first entry", which removes the later entries.
 - **Where to search:** the whole Collection, or playlists the user ticks. The search runs on demand, in the background; after a write it runs again by itself.
 - **The list** is a tree: one row per group (how many tracks and why), then its tracks with length, BPM, key, bitrate, type, size, date added, playlists, cue count, what is pending and the file path. Every track plays like in the other lists.
 - **"Remove from the Collection…"** opens a confirmation listing the tracks and the playlists each one leaves, warns when every copy of a group was chosen, and has the "Also move their files to the trash" checkbox (D15, D17), off by default. The review window also says how many tracks leave the Collection.
 - **"Not duplicates: hide"** hides groups until the next search with other criteria. It is not saved.
-- On the user's library (a copy): 3,470 tracks searched in 1.5 s, 68 groups (18 of them identical files), no repeats inside a playlist.
+- On the user's library: 3,470 tracks searched in 1.5 s without the fingerprint, 68 groups (18 of them identical files), no repeats inside a playlist.
 
 ### Deleting a duplicate (proposal and risks)
 

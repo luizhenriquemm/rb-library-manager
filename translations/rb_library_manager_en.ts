@@ -69,7 +69,7 @@
 <context>
     <name>DuplicatesWidget</name>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="362"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="397"/>
         <source>Appears %n time(s) in playlist “{0}”</source>
         <translation>
             <numerusform>Appears %n time in playlist “{0}”</numerusform>
@@ -77,7 +77,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="373"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="408"/>
         <source>Searched %n track(s).</source>
         <translation>
             <numerusform>Searched %n track.</numerusform>
@@ -85,7 +85,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="377"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="412"/>
         <source>%n group(s) of possible duplicates.</source>
         <translation>
             <numerusform>%n group of possible duplicates.</numerusform>
@@ -93,7 +93,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="381"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="416"/>
         <source>%n track(s) repeated in a playlist.</source>
         <translation>
             <numerusform>%n track repeated in a playlist.</numerusform>
@@ -101,7 +101,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="398"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="437"/>
         <source>%n track(s)</source>
         <translation>
             <numerusform>%n track</numerusform>
@@ -109,7 +109,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="532"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="571"/>
         <source>Remove %n duplicate(s) from the Collection</source>
         <translation>
             <numerusform>Remove %n duplicate from the Collection</numerusform>
@@ -117,7 +117,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="547"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="586"/>
         <source>Remove repeated entries from %n playlist(s)</source>
         <translation>
             <numerusform>Remove repeated entries from %n playlist</numerusform>

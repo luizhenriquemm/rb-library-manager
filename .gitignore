@@ -10,3 +10,6 @@ spike-work/
 # Tools
 .ruff_cache/
 .pytest_cache/
+
+# fpcalc, downloaded by scripts/fetch_fpcalc.py (not kept in git)
+src/rb_library_manager/bin/

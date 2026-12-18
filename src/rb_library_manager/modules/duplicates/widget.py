@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 from ...core.changes import ChangeSet, RemoveRepeats, RemoveTrack, TrashFile
 from ...core.context import AppContext
 from ...core.domain import Library, Track
+from ...core.fingerprint import find_fpcalc
 from ...core.library import LibraryState
 from ...core.player import NowPlaying
 from ...core.tasks import BackgroundTask
@@ -32,6 +33,7 @@ from ...ui.playable_table import PlayableTree
 from ...ui.player_bar import format_time
 from .dialogs import PlaylistPickerDialog, RemoveDialog
 from .logic import (
+    AudioSettings,
     Criterion,
     DuplicateGroup,
     RepeatedEntry,
@@ -123,6 +125,30 @@ class DuplicatesWidget(QWidget):
         for box in (self.same_file, self.same_song, self.repeats):
             box.setChecked(True)
             box.toggled.connect(lambda *_: self._sync_options())
+
+        # Audio fingerprints (D27): off by default, the first run takes minutes.
+        self.fpcalc = find_fpcalc()
+        self.same_audio = QCheckBox(self.tr("Same audio (fingerprint)"))
+        self.versions = QCheckBox(self.tr("Include other versions (edits, extended mixes)"))
+        if self.fpcalc is None:
+            self.same_audio.setEnabled(False)
+            self.same_audio.setToolTip(self.tr("Needs Chromaprint's fpcalc, which wasn't found."))
+        else:
+            self.same_audio.setToolTip(
+                self.tr(
+                    "Compares what the tracks sound like, so it finds copies with other "
+                    "names, tags or formats. The first search reads every file and takes "
+                    "a few minutes; later searches only read new or changed files."
+                )
+            )
+        self.versions.setToolTip(
+            self.tr(
+                "Also list tracks whose audio largely matches but whose length differs, "
+                "such as a radio edit and an extended mix. DJs often keep both."
+            )
+        )
+        self.same_audio.toggled.connect(lambda *_: self._sync_options())
+        self.versions.toggled.connect(lambda *_: self._sync_options())
         self.search_button = QPushButton(self.tr("Find duplicates"))
         self.search_button.setDefault(True)
         self.search_button.clicked.connect(self.search)
@@ -131,12 +157,11 @@ class DuplicatesWidget(QWidget):
         self.cancel_button.hide()
         criteria_row = QHBoxLayout()
         criteria_row.addWidget(QLabel(self.tr("Look for:")))
-        criteria_row.addWidget(self.same_file)
-        criteria_row.addWidget(self.same_song)
-        criteria_row.addWidget(self.repeats)
+        for box in (self.same_file, self.same_song, self.same_audio, self.versions, self.repeats):
+            criteria_row.addWidget(box)
         criteria_row.addStretch(1)
-        criteria_row.addWidget(self.search_button)
-        criteria_row.addWidget(self.cancel_button)
+        scope_row.addWidget(self.search_button)
+        scope_row.addWidget(self.cancel_button)
 
         self.status = QLabel()
         self.status.setWordWrap(True)
@@ -265,7 +290,9 @@ class DuplicatesWidget(QWidget):
             names = [self.library.playlists[i].name for i in self.chosen_playlists]
         self.chosen_label.setText(", ".join(names) if names else self.tr("none chosen"))
         self.chosen_label.setEnabled(self.some.isChecked())
-        criteria = any(b.isChecked() for b in (self.same_file, self.same_song, self.repeats))
+        self.versions.setEnabled(self.same_audio.isChecked())
+        boxes = (self.same_file, self.same_song, self.same_audio, self.repeats)
+        criteria = any(b.isChecked() and b.isEnabled() for b in boxes)
         scope = self.whole.isChecked() or bool(self.chosen_playlists)
         self.search_button.setEnabled(criteria and scope and self._task is None)
 
@@ -284,13 +311,18 @@ class DuplicatesWidget(QWidget):
         if self.same_song.isChecked():
             criteria.add(Criterion.SAME_SONG)
         repeats = self.repeats.isChecked()
+        audio = None
+        if self.same_audio.isChecked() and self.fpcalc is not None:
+            criteria.add(Criterion.SAME_AUDIO)
+            cache = self.context.writes.data_dir / "fingerprints.sqlite"
+            audio = AudioSettings(self.fpcalc, cache, self.versions.isChecked())
 
         def work(progress, cancelled):
-            return search(library, playlist_ids, criteria, repeats, progress, cancelled)
+            return search(library, playlist_ids, criteria, repeats, progress, cancelled, audio)
 
         task = BackgroundTask(work)
         task.signals.progress.connect(
-            lambda step, total, _m, t=task: self._progress(t, step, total)
+            lambda step, total, phase, t=task: self._progress(t, step, total, phase)
         )
         task.signals.succeeded.connect(lambda result, t=task: self._found(t, result))
         task.signals.failed.connect(lambda error, t=task: self._failed(t, error))
@@ -304,11 +336,14 @@ class DuplicatesWidget(QWidget):
         if self._task is not None:
             self._task.cancel()
 
-    def _progress(self, task: BackgroundTask, step: int, total: int) -> None:
-        if task is self._task and total:
-            self.status.setText(
-                self.tr("Comparing files of the same size… {0} of {1}").format(step, total)
-            )
+    def _progress(self, task: BackgroundTask, step: int, total: int, phase: str) -> None:
+        if task is not self._task or not total:
+            return
+        if phase == "audio":
+            text = self.tr("Reading audio fingerprints… {0} of {1} new or changed files")
+        else:
+            text = self.tr("Comparing files of the same size… {0} of {1}")
+        self.status.setText(text.format(step, total))
 
     def _finish_task(self) -> None:
         self._task = None
@@ -372,7 +407,7 @@ class DuplicatesWidget(QWidget):
 
         summary = self.tr("Searched %n track(s).", "", result.tracks_searched)
         if result.groups or result.repeats:
-            if Criterion.SAME_FILE in result.criteria or Criterion.SAME_SONG in result.criteria:
+            if result.criteria - {Criterion.SIMILAR_AUDIO}:
                 summary += " " + self.tr(
                     "%n group(s) of possible duplicates.", "", len(result.groups)
                 )
@@ -395,6 +430,10 @@ class DuplicatesWidget(QWidget):
             reasons.append(self.tr("same file"))
         if Criterion.SAME_SONG in group.reasons:
             reasons.append(self.tr("same title and artist"))
+        if Criterion.SAME_AUDIO in group.reasons:
+            reasons.append(self.tr("same audio"))
+        if Criterion.SIMILAR_AUDIO in group.reasons:
+            reasons.append(self.tr("other versions of the same audio"))
         return self.tr("%n track(s)", "", len(group.tracks)) + " · " + ", ".join(reasons)
 
     def _track_item(self, track: Track) -> QTreeWidgetItem:

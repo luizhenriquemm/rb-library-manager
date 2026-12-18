@@ -116,6 +116,10 @@ Writing is a requirement (D8), so the write path gets extra protection:
 
 Alternatives considered (all of them lose pyrekordbox): Tauri or Electron with a web UI; C# with Avalonia.
 
+**Audio fingerprints (D27):** Chromaprint's `fpcalc` 1.6.2, run as a separate program from `core/fingerprint.py`. It is not kept in git: `scripts/fetch_fpcalc.py` downloads the official release for the current system, checks its SHA-256 and copies it into the package (`src/rb_library_manager/bin/`), from where the wheel and future installers ship it. An `fpcalc` on the system `PATH` also works. Fingerprints are cached in `fingerprints.sqlite` in the app's data folder.
+
+**License (D26):** GPL-3.0-or-later; third-party licenses in `THIRD_PARTY_NOTICES.md`.
+
 ## Connection flow
 
 On first launch, the app looks for an installed Rekordbox and offers three options:

@@ -165,197 +165,227 @@
 <context>
     <name>DuplicatesWidget</name>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="94"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="96"/>
         <source>The whole Collection</source>
         <translation>A Coleção inteira</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="95"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="97"/>
         <source>Chosen playlists</source>
         <translation>Playlists escolhidas</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="100"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="102"/>
         <source>Choose…</source>
         <translation>Escolher…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="106"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="108"/>
         <source>Search in:</source>
         <translation>Procurar em:</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="113"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="115"/>
         <source>Same file</source>
         <translation>Mesmo arquivo</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="114"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="116"/>
         <source>The same path, or files with exactly the same content.</source>
         <translation>O mesmo caminho, ou arquivos com exatamente o mesmo conteúdo.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="115"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="117"/>
         <source>Same title and artist</source>
         <translation>Mesmo título e artista</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="118"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="120"/>
         <source>Ignores case, accents, punctuation, featured artists and “(Original Mix)”. Lengths must be within 2 seconds, so edits and extended mixes stay apart.</source>
         <translation>Ignora maiúsculas, acentos, pontuação, artistas convidados e “(Original Mix)”. As durações precisam diferir em até 2 segundos, então edits e extended mixes ficam separados.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="122"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="124"/>
         <source>Repeated in a playlist</source>
         <translation>Repetida numa playlist</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="126"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="131"/>
+        <source>Same audio (fingerprint)</source>
+        <translation>Mesmo áudio (impressão digital)</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="132"/>
+        <source>Include other versions (edits, extended mixes)</source>
+        <translation>Incluir outras versões (edits, extended mixes)</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="135"/>
+        <source>Needs Chromaprint&apos;s fpcalc, which wasn&apos;t found.</source>
+        <translation>Precisa do fpcalc do Chromaprint, que não foi encontrado.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="139"/>
+        <source>Compares what the tracks sound like, so it finds copies with other names, tags or formats. The first search reads every file and takes a few minutes; later searches only read new or changed files.</source>
+        <translation>Compara o som das faixas, então encontra cópias com outros nomes, tags ou formatos. A primeira busca lê todos os arquivos e leva alguns minutos; as seguintes só leem arquivos novos ou alterados.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="146"/>
+        <source>Also list tracks whose audio largely matches but whose length differs, such as a radio edit and an extended mix. DJs often keep both.</source>
+        <translation>Também lista faixas com áudio muito parecido mas duração diferente, como um radio edit e um extended mix. DJs costumam manter as duas.</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="152"/>
         <source>Find duplicates</source>
         <translation>Procurar duplicadas</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="129"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="155"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="133"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="159"/>
         <source>Look for:</source>
         <translation>Procurar por:</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="147"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="172"/>
         <source>Title</source>
         <translation>Título</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="148"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="173"/>
         <source>Artist</source>
         <translation>Artista</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="149"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="174"/>
         <source>Length</source>
         <translation>Duração</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="150"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="175"/>
         <source>BPM</source>
         <translation>BPM</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="151"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="176"/>
         <source>Key</source>
         <translation>Tom</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="152"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="177"/>
         <source>Bitrate</source>
         <translation>Bitrate</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="153"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="178"/>
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="154"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="179"/>
         <source>Size</source>
         <translation>Tamanho</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="155"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="180"/>
         <source>Added</source>
         <translation>Adicionada</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="156"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="181"/>
         <source>Playlists</source>
         <translation>Playlists</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="157"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="182"/>
         <source>Cues</source>
         <translation>Cues</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="158"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="183"/>
         <source>Pending</source>
         <translation>Pendente</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="159"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="184"/>
         <source>File</source>
         <translation>Arquivo</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="179"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="204"/>
         <source>Remove from the Collection…</source>
         <translation>Remover da Coleção…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="181"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="206"/>
         <source>Keep only the first entry</source>
         <translation>Manter só a primeira entrada</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="183"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="208"/>
         <source>Remove the repeated entries of the track from the playlist.</source>
         <translation>Remove da playlist as entradas repetidas da faixa.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="186"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="211"/>
         <source>Not duplicates: hide</source>
         <translation>Não são duplicadas: ocultar</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="187"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="212"/>
         <source>Hide the selected groups until the next search.</source>
         <translation>Oculta os grupos selecionados até a próxima busca.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="218"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="243"/>
         <source>Choose where to search and what counts as a duplicate, then press Find duplicates. Nothing is changed until you decide, track by track.</source>
         <translation>Escolha onde procurar e o que conta como duplicada, depois clique em Procurar duplicadas. Nada é alterado até você decidir, faixa por faixa.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="232"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="257"/>
         <source>Loading the library…</source>
         <translation>Carregando a biblioteca…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="235"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="260"/>
         <source>No library loaded. Load your Rekordbox library from the home screen.</source>
         <translation>Nenhuma biblioteca carregada. Carregue sua biblioteca do Rekordbox na tela inicial.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="266"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="291"/>
         <source>none chosen</source>
         <translation>nenhuma escolhida</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="299"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="331"/>
         <source>Searching…</source>
         <translation>Procurando…</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="310"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="343"/>
+        <source>Reading audio fingerprints… {0} of {1} new or changed files</source>
+        <translation>Lendo impressões digitais do áudio… {0} de {1} arquivos novos ou alterados</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="345"/>
         <source>Comparing files of the same size… {0} of {1}</source>
         <translation>Comparando arquivos do mesmo tamanho… {0} de {1}</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="323"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="358"/>
         <source>Search cancelled.</source>
         <translation>Busca cancelada.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="325"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="360"/>
         <source>The search failed: {0}</source>
         <translation>A busca falhou: {0}</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="362"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="397"/>
         <source>Appears %n time(s) in playlist “{0}”</source>
         <translation>
             <numerusform>Aparece %n vez na playlist “{0}”</numerusform>
@@ -363,7 +393,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="373"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="408"/>
         <source>Searched %n track(s).</source>
         <translation>
             <numerusform>%n faixa verificada.</numerusform>
@@ -371,7 +401,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="377"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="412"/>
         <source>%n group(s) of possible duplicates.</source>
         <translation>
             <numerusform>%n grupo de possíveis duplicadas.</numerusform>
@@ -379,7 +409,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="381"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="416"/>
         <source>%n track(s) repeated in a playlist.</source>
         <translation>
             <numerusform>%n faixa repetida numa playlist.</numerusform>
@@ -387,27 +417,37 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="383"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="418"/>
         <source>Listen, compare and decide track by track.</source>
         <translation>Ouça, compare e decida faixa por faixa.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="388"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="423"/>
         <source>No duplicates found.</source>
         <translation>Nenhuma duplicada encontrada.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="395"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="430"/>
         <source>same file</source>
         <translation>mesmo arquivo</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="397"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="432"/>
         <source>same title and artist</source>
         <translation>mesmo título e artista</translation>
     </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="434"/>
+        <source>same audio</source>
+        <translation>mesmo áudio</translation>
+    </message>
+    <message>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="436"/>
+        <source>other versions of the same audio</source>
+        <translation>outras versões do mesmo áudio</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="398"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="437"/>
         <source>%n track(s)</source>
         <translation>
             <numerusform>%n faixa</numerusform>
@@ -415,27 +455,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="410"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="449"/>
         <source>{0} kbps</source>
         <translation>{0} kbps</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="459"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="498"/>
         <source>Remove + trash</source>
         <translation>Remover + lixeira</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="459"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="498"/>
         <source>Remove</source>
         <translation>Remover</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="471"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="510"/>
         <source>Keep first</source>
         <translation>Manter a primeira</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="532"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="571"/>
         <source>Remove %n duplicate(s) from the Collection</source>
         <translation>
             <numerusform>Remover %n duplicada da Coleção</numerusform>
@@ -443,7 +483,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="547"/>
+        <location filename="../src/rb_library_manager/modules/duplicates/widget.py" line="586"/>
         <source>Remove repeated entries from %n playlist(s)</source>
         <translation>
             <numerusform>Remover entradas repetidas de %n playlist</numerusform>
@@ -1520,12 +1560,12 @@ No Rekordbox, abra Preferências &gt; Avançado &gt; Banco de dados e escolha es
 <context>
     <name>Writes</name>
     <message>
-        <location filename="../src/rb_library_manager/core/writes.py" line="157"/>
+        <location filename="../src/rb_library_manager/core/writes.py" line="158"/>
         <source>Backup from {0} ({1})</source>
         <translation>Backup de {0} ({1})</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/core/writes.py" line="160"/>
+        <location filename="../src/rb_library_manager/core/writes.py" line="161"/>
         <source>Before restoring the backup from {0}</source>
         <translation>Antes de restaurar o backup de {0}</translation>
     </message>

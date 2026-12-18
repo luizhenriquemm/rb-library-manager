@@ -15,6 +15,12 @@ from enum import Enum
 from pathlib import Path
 
 from ...core.domain import Library, Playlist, PlaylistKind, Track
+from ...core.fingerprint import (
+    SAME_SIMILARITY,
+    FingerprintCache,
+    fingerprints,
+    matching_pairs,
+)
 from ...sources.base import CancelledFn, LoadCancelledError, ProgressFn
 from ..loose_files.logic import path_key
 
@@ -24,6 +30,19 @@ LENGTH_TOLERANCE_S = 2
 class Criterion(Enum):
     SAME_FILE = "same_file"  # same path, or same size and the same bytes
     SAME_SONG = "same_song"  # same title and artist after normalizing, similar length
+    SAME_AUDIO = "same_audio"  # matching audio fingerprints, similar length
+    # Only a reason, not an option: matching audio but different lengths, such as
+    # a radio edit and an extended mix. A DJ often keeps both.
+    SIMILAR_AUDIO = "similar_audio"
+
+
+@dataclass(frozen=True)
+class AudioSettings:
+    """What the fingerprint criterion needs: the fpcalc program and the cache file."""
+
+    fpcalc: Path
+    cache: Path
+    versions: bool = False  # also list other versions (SIMILAR_AUDIO)
 
 
 @dataclass(frozen=True)
@@ -128,12 +147,17 @@ def search(
     repeats: bool,
     progress: ProgressFn = lambda *_: None,
     cancelled: CancelledFn = lambda: False,
+    audio: AudioSettings | None = None,
 ) -> SearchResult:
+    """Progress messages name the phase: "files" (comparing files), "audio" (fingerprints)."""
     tracks = tracks_in_scope(library, playlist_ids)
     links: dict[tuple[str, str], set[Criterion]] = defaultdict(set)
     if Criterion.SAME_FILE in criteria:
         for a, b in _same_file_pairs(tracks, progress, cancelled):
             links[(a, b)].add(Criterion.SAME_FILE)
+    if Criterion.SAME_AUDIO in criteria and audio is not None:
+        for a, b, reason in _same_audio_pairs(tracks, audio, progress, cancelled):
+            links[(a, b)].add(reason)
     if Criterion.SAME_SONG in criteria:
         for a, b in _same_song_pairs(tracks):
             links[(a, b)].add(Criterion.SAME_SONG)
@@ -166,13 +190,39 @@ def _same_file_pairs(tracks, progress, cancelled) -> list[tuple[str, str]]:
         for track in same:
             if cancelled():
                 raise LoadCancelledError
-            progress(done, total, track.title)
+            progress(done, total, "files")
             done += 1
             digest = _file_hash(Path(track.path))
             if digest is not None:
                 by_hash[digest].append(track)
         for matching in by_hash.values():
             pairs += _chain(matching)
+    return pairs
+
+
+def _same_audio_pairs(tracks, audio: AudioSettings, progress, cancelled):
+    by_id = {t.id: t for t in tracks}
+    cache = FingerprintCache(audio.cache)
+    try:
+        found = fingerprints(
+            {t.id: Path(t.path) for t in tracks},
+            audio.fpcalc,
+            cache,
+            lambda step, total, _name: progress(step, total, "audio"),
+            cancelled,
+        )
+    finally:
+        cache.close()
+    pairs = []
+    threshold = None if audio.versions else SAME_SIMILARITY
+    for a, b, match in matching_pairs(found, cancelled, threshold):
+        first, second = sorted((a, b))
+        one, other = by_id[first].length_s, by_id[second].length_s
+        same_length = not one or not other or abs(one - other) <= LENGTH_TOLERANCE_S
+        if same_length and match.similarity >= SAME_SIMILARITY:
+            pairs.append((first, second, Criterion.SAME_AUDIO))
+        elif audio.versions:
+            pairs.append((first, second, Criterion.SIMILAR_AUDIO))
     return pairs
 
 

@@ -152,6 +152,11 @@ The user's idea (session 4): they find music on Spotify and keep adding it to th
 - **Replicate in Rekordbox** queues one ChangeSet: create the "Spotify" folder if needed, add the files found in folders, create new playlists, mirror existing ones. Only one Spotify ChangeSet can wait at a time. After the write, the library reloads and the module asks to compare again.
 - **Export missing songs…** saves a CSV (playlist, artist, title, album) of songs without a file, to find or buy them.
 
+### Filters (asked by the user, 2026-12-26; details are Claude's proposals)
+
+- **Playlist filter:** a "Filter by name" field above the playlist list. Case and accents are ignored, and every word typed must appear in the name. "All" and "None" tick only the playlists the filter shows; hidden ones keep their state, and a line under the list says how many are ticked in total.
+- **Song filter:** "Show:" above the comparison, with All songs, Not found ("no file found" and "none of these"), To choose the file, and Not found or to choose. Playlists with no song left to show are hidden. The filter is applied when it changes or after comparing, not when a doubt is answered, so the row being answered doesn't disappear under the mouse.
+
 ### Spotify playlist of missing songs (D29; details are Claude's proposals awaiting review)
 
 - **"Spotify playlist with missing songs…"** puts, in a **private** playlist in the user's Spotify account, the songs of every compared playlist that have no file: "no file found" and "none of these". Each song appears once, in the order of the compared playlists.

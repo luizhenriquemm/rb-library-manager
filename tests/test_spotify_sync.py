@@ -549,3 +549,43 @@ def test_missing_playlist_dialog(qtbot):
     qtbot.addWidget(fresh)
     assert not fresh.replaces()
     assert not fresh.buttons.button(fresh.buttons.StandardButton.Ok).isEnabled()
+
+
+def test_playlist_filter_and_tick_all_visible(qtbot, module):
+    from PySide6.QtCore import Qt
+
+    widget, _ = module
+    widget.filter.setText("WEEK")  # case ignored
+    hidden = [widget.list.item(r).isHidden() for r in range(widget.list.count())]
+    assert hidden == [False, True]
+    widget._check_all(True)  # only the visible one
+    assert widget._checked_ids() == ["w"]
+    assert widget.ticked.text() == "1 playlist ticked"
+    widget.filter.clear()
+    assert not any(widget.list.item(r).isHidden() for r in range(widget.list.count()))
+    assert widget.list.item(1).checkState() == Qt.CheckState.Unchecked
+
+
+def test_song_filter(qtbot, module):
+    widget, _ = module
+    widget._check_all(True)
+    widget.compare()
+    qtbot.waitUntil(lambda: len(widget.plans) == 2, timeout=10000)
+
+    def visible():
+        return {
+            widget.tree.topLevelItem(t).child(r).text(0)
+            for t in range(widget.tree.topLevelItemCount())
+            if not widget.tree.topLevelItem(t).isHidden()
+            for r in range(widget.tree.topLevelItem(t).childCount())
+            if not widget.tree.topLevelItem(t).child(r).isHidden()
+        }
+
+    assert visible() == {"First Song", "Unknown", "Second Song"}
+    widget.show_filter.setCurrentIndex(widget.show_filter.findData("missing"))
+    assert visible() == {"Unknown"}
+    assert widget.tree.topLevelItem(1).isHidden()  # Friday has nothing missing
+    widget.show_filter.setCurrentIndex(widget.show_filter.findData("doubt"))
+    assert visible() == {"Second Song"}
+    widget.show_filter.setCurrentIndex(widget.show_filter.findData("both"))
+    assert visible() == {"Unknown", "Second Song"}

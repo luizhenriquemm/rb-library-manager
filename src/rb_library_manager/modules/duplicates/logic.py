@@ -83,7 +83,7 @@ _ARTIST_SPLIT = re.compile(
 _NEUTRAL = {"original mix", "original", "original version", "album version", "explicit", "clean"}
 
 
-def _fold(text: str) -> str:
+def fold(text: str) -> str:
     """Lower case, without accents: "Café" and "CAFE" compare equal."""
     decomposed = unicodedata.normalize("NFKD", text)
     return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
@@ -98,14 +98,14 @@ def normalize_title(title: str) -> str:
             return " "
         return f" {inside} "
 
-    text = _BRACKETS.sub(bracket, _fold(title))
+    text = _BRACKETS.sub(bracket, fold(title))
     text = _FEAT.sub("", text)
     return " ".join(_NOT_WORD.sub(" ", text).split())
 
 
 def normalize_artists(artist: str) -> frozenset[str]:
     """The set of artist names: "A feat. B", "B & A" and "A, B" are the same."""
-    names = (" ".join(_NOT_WORD.sub(" ", n).split()) for n in _ARTIST_SPLIT.split(_fold(artist)))
+    names = (" ".join(_NOT_WORD.sub(" ", n).split()) for n in _ARTIST_SPLIT.split(fold(artist)))
     return frozenset(n for n in names if n)
 
 

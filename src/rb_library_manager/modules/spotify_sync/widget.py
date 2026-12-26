@@ -7,10 +7,12 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QBrush, QColor, QFont, QIcon
 from PySide6.QtWidgets import (
+    QComboBox,
     QFileDialog,
     QHBoxLayout,
     QHeaderView,
     QLabel,
+    QLineEdit,
     QListWidget,
     QListWidgetItem,
     QMessageBox,
@@ -32,6 +34,7 @@ from ...resources import icon
 from ...sources.base import LoadCancelledError
 from ...ui.playable_table import PlayableTree
 from ...ui.player_bar import format_time
+from ..duplicates.logic import fold
 from ..loose_files.dialogs import FoldersDialog
 from ..loose_files.logic import suggested_folders
 from .dialogs import ConnectDialog, MissingPlaylistDialog
@@ -143,8 +146,14 @@ class SpotifySyncWidget(QWidget):
         top.addWidget(self.folders_button)
 
         # Playlists
+        self.filter = QLineEdit()
+        self.filter.setPlaceholderText(self.tr("Filter by name"))
+        self.filter.setClearButtonEnabled(True)
+        self.filter.textChanged.connect(lambda *_: self._apply_playlist_filter())
         self.list = QListWidget()
         self.list.itemChanged.connect(lambda *_: self._sync_buttons())
+        self.ticked = QLabel()
+        self.ticked.setObjectName("muted")
         self.reload_button = QPushButton(self.tr("Reload"))
         self.reload_button.setToolTip(self.tr("Read your playlists from Spotify again."))
         self.reload_button.clicked.connect(self.load_playlists)
@@ -167,7 +176,9 @@ class SpotifySyncWidget(QWidget):
         left_layout = QVBoxLayout(left)
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.addWidget(QLabel(self.tr("Your Spotify playlists:")))
+        left_layout.addWidget(self.filter)
         left_layout.addWidget(self.list, 1)
+        left_layout.addWidget(self.ticked)
         left_layout.addLayout(list_buttons)
         compare_row = QHBoxLayout()
         compare_row.addWidget(self.compare_button, 1)
@@ -177,6 +188,16 @@ class SpotifySyncWidget(QWidget):
         # Result
         self.status = QLabel()
         self.status.setWordWrap(True)
+        self.show_filter = QComboBox()
+        self.show_filter.addItem(self.tr("All songs"), "all")
+        self.show_filter.addItem(self.tr("Not found"), "missing")
+        self.show_filter.addItem(self.tr("To choose the file"), "doubt")
+        self.show_filter.addItem(self.tr("Not found or to choose"), "both")
+        self.show_filter.currentIndexChanged.connect(lambda *_: self._apply_song_filter())
+        show_row = QHBoxLayout()
+        show_row.addWidget(QLabel(self.tr("Show:")))
+        show_row.addWidget(self.show_filter)
+        show_row.addStretch(1)
         self.tree = SongTree(context.player)
         self.tree.owner = self
         self.tree.setHeaderLabels(
@@ -231,6 +252,7 @@ class SpotifySyncWidget(QWidget):
         right_layout = QVBoxLayout(right)
         right_layout.setContentsMargins(0, 0, 0, 0)
         right_layout.addWidget(self.status)
+        right_layout.addLayout(show_row)
         right_layout.addWidget(self.body, 1)
         right_layout.addLayout(actions)
 
@@ -437,7 +459,17 @@ class SpotifySyncWidget(QWidget):
                 item.setToolTip(self.tr("Not in Rekordbox yet"))
             self.list.addItem(item)
         self.list.blockSignals(False)
+        self._apply_playlist_filter()
         self._sync_buttons()
+
+    def _apply_playlist_filter(self) -> None:
+        """Hide playlists whose name doesn't contain the filter (case and accents ignored)."""
+        words = fold(self.filter.text()).split()
+        names = {p.id: fold(p.name) for p in self.playlists}
+        for row in range(self.list.count()):
+            item = self.list.item(row)
+            name = names.get(item.data(ROLE), "")
+            item.setHidden(not all(word in name for word in words))
 
     def _checked_ids(self) -> list[str]:
         return [
@@ -447,10 +479,12 @@ class SpotifySyncWidget(QWidget):
         ]
 
     def _check_all(self, checked: bool) -> None:
+        """Tick or untick the playlists the filter shows; hidden ones keep their state."""
         state = Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked
         self.list.blockSignals(True)
         for row in range(self.list.count()):
-            self.list.item(row).setCheckState(state)
+            if not self.list.item(row).isHidden():
+                self.list.item(row).setCheckState(state)
         self.list.blockSignals(False)
         self._sync_buttons()
 
@@ -633,8 +667,32 @@ class SpotifySyncWidget(QWidget):
             self.body.setCurrentWidget(self.tree)
         else:
             self._show_empty(self.tr("Nothing to show."))
+        self._apply_song_filter()
         self._refresh_summary()
         self._refresh_play_state()
+
+    def _apply_song_filter(self) -> None:
+        """Show only the songs of the chosen kind. Playlists with none left are hidden.
+
+        Applied when the choice changes or after comparing, not when a doubt is
+        answered, so the row being answered doesn't jump away.
+        """
+        shown = {
+            "all": None,
+            "missing": {Status.MISSING, Status.SKIPPED},
+            "doubt": {Status.DOUBT},
+            "both": {Status.MISSING, Status.SKIPPED, Status.DOUBT},
+        }[self.show_filter.currentData() or "all"]
+        for top_row in range(self.tree.topLevelItemCount()):
+            top = self.tree.topLevelItem(top_row)
+            visible = 0
+            for row in range(top.childCount()):
+                item = top.child(row)
+                match = self.match_at(*item.data(COLUMN_SONG, ROLE))
+                hide = shown is not None and (match is None or match.status not in shown)
+                item.setHidden(hide)
+                visible += not hide
+            top.setHidden(visible == 0)
 
     def _song_item(self, plan_index: int, match_index: int, match: SongMatch) -> QTreeWidgetItem:
         song = match.song
@@ -757,6 +815,8 @@ class SpotifySyncWidget(QWidget):
     def _sync_buttons(self) -> None:
         busy = self._task is not None
         connected = self.client is not None
+        ticked = len(self._checked_ids())
+        self.ticked.setText(self.tr("%n playlist(s) ticked", "", ticked))
         self.compare_button.setEnabled(
             connected and not busy and bool(self._checked_ids()) and self.library is not None
         )

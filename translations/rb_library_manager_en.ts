@@ -349,7 +349,7 @@
 <context>
     <name>SpotifySyncWidget</name>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="411"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="433"/>
         <source>%n playlist(s) on Spotify.</source>
         <translation>
             <numerusform>%n playlist on Spotify.</numerusform>
@@ -357,7 +357,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="425"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="447"/>
         <source>{0} (%n song(s))</source>
         <translation>
             <numerusform>{0} (%n song)</numerusform>
@@ -365,7 +365,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="465"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="499"/>
         <source>Search folders: %n</source>
         <translation>
             <numerusform>Search folders: %n</numerusform>
@@ -373,7 +373,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="604"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="638"/>
         <source>{0} of %n found</source>
         <translation>
             <numerusform>{0} of %n found</numerusform>
@@ -381,7 +381,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="606"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="640"/>
         <source>%n from folders</source>
         <translation>
             <numerusform>%n from folders</numerusform>
@@ -389,7 +389,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="608"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="642"/>
         <source>%n to choose</source>
         <translation>
             <numerusform>%n to choose</numerusform>
@@ -397,7 +397,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="611"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="645"/>
         <source>%n missing</source>
         <translation>
             <numerusform>%n missing</numerusform>
@@ -405,7 +405,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="726"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="784"/>
         <source>Compared %n playlist(s).</source>
         <translation>
             <numerusform>Compared %n playlist.</numerusform>
@@ -413,7 +413,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="729"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="787"/>
         <source>%n song(s) have more than one possible file: listen and tick the right one, or “None of these”. Songs left unanswered stay out of the playlist.</source>
         <translation>
             <numerusform>%n song has more than one possible file: listen and tick the right one, or “None of these”. Songs left unanswered stay out of the playlist.</numerusform>
@@ -421,7 +421,15 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="788"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="819"/>
+        <source>%n playlist(s) ticked</source>
+        <translation>
+            <numerusform>%n playlist ticked</numerusform>
+            <numerusform>%n playlists ticked</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="848"/>
         <source>Replicate %n Spotify playlist(s)</source>
         <translation>
             <numerusform>Replicate %n Spotify playlist</numerusform>
@@ -429,7 +437,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="800"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="860"/>
         <source>Saved %n song(s) to {0}.</source>
         <translation>
             <numerusform>Saved %n song to {0}.</numerusform>
@@ -437,7 +445,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="848"/>
+        <location filename="../src/rb_library_manager/modules/spotify_sync/widget.py" line="908"/>
         <source>Spotify playlist “{0}” now has %n song(s).</source>
         <translation>
             <numerusform>Spotify playlist “{0}” now has %n song.</numerusform>

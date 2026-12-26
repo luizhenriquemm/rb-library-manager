@@ -1,3 +1,4 @@
+import os
 import wave
 from datetime import datetime
 from pathlib import Path
@@ -295,6 +296,7 @@ def test_trash_failure_becomes_a_warning_and_stays_pending(qtbot, services, tmp_
         trashed.append(path)
 
     monkeypatch.setattr("rb_library_manager.core.writes.send2trash", send)
+    monkeypatch.setattr("rb_library_manager.core.writes.TRASH_RETRY_SECONDS", 0)
     free = str(tmp_path / "y.wav")
     pending.add(ChangeSet("Trash", (TrashFile(locked), TrashFile(free)), "loose_files"))
     result = apply(qtbot, library, writes)
@@ -307,6 +309,35 @@ def test_trash_failure_becomes_a_warning_and_stays_pending(qtbot, services, tmp_
     (kept,) = pending.changesets
     assert kept.changes == (TrashFile(locked),)
     assert kept.module_id == "loose_files"
+
+
+def test_trash_unloads_the_file_from_the_player(qtbot, services, settings, tmp_path, monkeypatch):
+    """A file playing in the app's player is unloaded, then trashed.
+
+    A plain delete stands in for the trash: on Windows it fails the same way on a locked file.
+    """
+    library, pending, writes = services
+    monkeypatch.setattr("rb_library_manager.core.writes.send2trash", os.remove)
+    settings.volume = 0.0
+    player = Player(settings)
+    AppContext(settings, library, pending, writes, player)
+    other = write_wav(tmp_path / "other.wav", frames=88200)
+    playing = write_wav(tmp_path / "playing.wav", frames=88200)
+
+    player.play_file(other)
+    pending.add(ChangeSet("Trash", (TrashFile(str(playing)),)))
+    assert apply(qtbot, library, writes).outcome is Outcome.OK
+    assert player.current is not None  # another file keeps playing
+
+    playing = write_wav(tmp_path / "playing.wav", frames=88200)
+    player.play_file(playing)
+    qtbot.waitUntil(lambda: player.is_playing, timeout=5000)
+    pending.add(ChangeSet("Trash", (TrashFile(str(playing).upper()),)))
+    result = apply(qtbot, library, writes)
+    assert result.outcome is Outcome.OK and not result.warnings
+    assert player.current is None
+    assert not playing.exists()
+    player.clear()
 
 
 # --- UI ------------------------------------------------------------------------------

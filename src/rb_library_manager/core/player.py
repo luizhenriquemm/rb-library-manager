@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -12,6 +14,11 @@ from .domain import Track
 from .settings import Settings
 
 SEEK_STEP_MS = 5000
+
+
+def same_file_key(path: str | Path) -> str:
+    """A path in one spelling, so two spellings of the same file compare equal."""
+    return os.path.normcase(os.path.abspath(path))
 
 
 @dataclass(frozen=True)
@@ -77,6 +84,16 @@ class Player(QObject):
         self._media.setSource(QUrl())
         self.current = None
         self.item_changed.emit()
+
+    def release(self, paths: Iterable[str | Path]) -> None:
+        """Unload the player if it holds one of these files, so they can be moved.
+
+        On Windows a loaded file can't go to the trash.
+        """
+        if self.current is None:
+            return
+        if same_file_key(self.current.path) in {same_file_key(p) for p in paths}:
+            self.clear()
 
     # --- transport ------------------------------------------------------------
 

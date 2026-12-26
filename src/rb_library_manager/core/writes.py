@@ -7,6 +7,7 @@ reload. Any failed check refuses the apply and writes nothing.
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from enum import Enum, auto
 from pathlib import Path
@@ -21,6 +22,27 @@ from .library import LibraryController, LibraryState
 from .oplog import LogEntry, OperationLog
 from .pending import PendingChanges
 from .tasks import BackgroundTask
+
+TRASH_ATTEMPTS = 5
+TRASH_RETRY_SECONDS = 0.3
+
+
+def _move_to_trash(path: str) -> Exception | None:
+    """Move a file to the trash; the error if it still fails after a few tries.
+
+    A file the player just let go of can stay locked for a moment on Windows.
+    """
+    for attempt in range(TRASH_ATTEMPTS):
+        try:
+            send2trash(path)
+            return None
+        except FileNotFoundError as exc:
+            return exc
+        except Exception as exc:
+            if attempt == TRASH_ATTEMPTS - 1:
+                return exc
+            time.sleep(TRASH_RETRY_SECONDS)
+    return None
 
 
 class Outcome(Enum):
@@ -51,6 +73,8 @@ class WriteService(QObject):
     started = Signal()
     progress = Signal(int, int, str)
     finished = Signal(object)  # WriteResult
+    # Files about to go to the trash, so whoever holds them open (the player) lets go.
+    releasing_files = Signal(object)  # tuple[str, ...]
 
     def __init__(
         self,
@@ -128,13 +152,14 @@ class WriteService(QObject):
             # File changes come after the library write succeeded.
             warnings, kept = [], []
             for path in trash:
-                try:
-                    send2trash(path)
-                except Exception as exc:
-                    warnings.append(f"{path}: {exc}")
+                error = _move_to_trash(path)
+                if error is not None:
+                    warnings.append(f"{path}: {error}")
                     kept.append(path)
             return WriteResult(Outcome.OK, backup, warnings=tuple(warnings), kept_files=tuple(kept))
 
+        if trash:
+            self.releasing_files.emit(tuple(trash))
         self._run(work, lambda result: self._applied(result, title, details, changesets))
 
     def _applied(

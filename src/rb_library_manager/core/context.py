@@ -18,3 +18,7 @@ class AppContext:
     pending: PendingChanges
     writes: WriteService
     player: Player
+
+    def __post_init__(self) -> None:
+        # A file loaded in the player can't go to the trash on Windows: unload it first.
+        self.writes.releasing_files.connect(self.player.release)

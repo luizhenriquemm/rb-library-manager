@@ -2128,16 +2128,16 @@ No Rekordbox, abra Preferências &gt; Avançado &gt; Banco de dados e escolha es
     </message>
     <message>
         <location filename="../src/rb_library_manager/ui/messages.py" line="32"/>
-        <source>Some files could not be moved to the trash:</source>
-        <translation>Alguns arquivos não puderam ir para a lixeira:</translation>
+        <source>Some files could not be moved to the trash. A program may have them open: if a track is loaded in a Rekordbox deck, eject it or load another one. These files are still in the pending changes, so you can apply again:</source>
+        <translation>Alguns arquivos não puderam ir para a lixeira. Algum programa pode estar com eles abertos: se uma faixa estiver carregada num deck do Rekordbox, ejete-a ou carregue outra. Esses arquivos continuam nas mudanças pendentes, então você pode aplicar de novo:</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="38"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="41"/>
         <source>The library changed since it was loaded, probably saved by Rekordbox. Nothing was written. Reload the library and apply again: your pending changes are kept.</source>
         <translation>A biblioteca mudou desde que foi carregada, provavelmente salva pelo Rekordbox. Nada foi gravado. Recarregue a biblioteca e aplique de novo: suas alterações pendentes continuam aqui.</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="46"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="49"/>
         <source>Something went wrong and nothing was written.
 
 {0}</source>
@@ -2146,7 +2146,7 @@ No Rekordbox, abra Preferências &gt; Avançado &gt; Banco de dados e escolha es
 {0}</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="50"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="53"/>
         <source>Something went wrong and the library may have changed. Restore the backup from History before opening Rekordbox.
 
 {0}</source>
@@ -2155,7 +2155,7 @@ No Rekordbox, abra Preferências &gt; Avançado &gt; Banco de dados e escolha es
 {0}</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/ui/messages.py" line="56"/>
+        <location filename="../src/rb_library_manager/ui/messages.py" line="59"/>
         <source>Nothing was written.</source>
         <translation>Nada foi gravado.</translation>
     </message>
@@ -2163,12 +2163,12 @@ No Rekordbox, abra Preferências &gt; Avançado &gt; Banco de dados e escolha es
 <context>
     <name>Writes</name>
     <message>
-        <location filename="../src/rb_library_manager/core/writes.py" line="158"/>
+        <location filename="../src/rb_library_manager/core/writes.py" line="176"/>
         <source>Backup from {0} ({1})</source>
         <translation>Backup de {0} ({1})</translation>
     </message>
     <message>
-        <location filename="../src/rb_library_manager/core/writes.py" line="161"/>
+        <location filename="../src/rb_library_manager/core/writes.py" line="179"/>
         <source>Before restoring the backup from {0}</source>
         <translation>Antes de restaurar o backup de {0}</translation>
     </message>

@@ -284,18 +284,29 @@ def test_trash_only_needs_no_backup_and_ignores_rekordbox(qtbot, services, tmp_p
     assert writes.backups.list() == []
 
 
-def test_trash_failure_becomes_a_warning(qtbot, services, tmp_path, monkeypatch):
+def test_trash_failure_becomes_a_warning_and_stays_pending(qtbot, services, tmp_path, monkeypatch):
     library, pending, writes = services
+    locked = str(tmp_path / "x.wav")
+    trashed = []
 
-    def fail(path):
-        raise OSError("locked")
+    def send(path):
+        if path == locked:
+            raise OSError("locked")
+        trashed.append(path)
 
-    monkeypatch.setattr("rb_library_manager.core.writes.send2trash", fail)
-    pending.add(ChangeSet("Trash", (TrashFile(str(tmp_path / "x.wav")),)))
+    monkeypatch.setattr("rb_library_manager.core.writes.send2trash", send)
+    free = str(tmp_path / "y.wav")
+    pending.add(ChangeSet("Trash", (TrashFile(locked), TrashFile(free)), "loose_files"))
     result = apply(qtbot, library, writes)
     assert result.outcome is Outcome.OK
+    assert trashed == [free]
     assert "locked" in result.warnings[0]
+    assert result.kept_files == (locked,)
     assert "locked" in writes.log.entries()[0].error
+    # Only the file that stayed is pending, ready for another try.
+    (kept,) = pending.changesets
+    assert kept.changes == (TrashFile(locked),)
+    assert kept.module_id == "loose_files"
 
 
 # --- UI ------------------------------------------------------------------------------

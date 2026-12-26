@@ -30,7 +30,10 @@ def result_text(result: WriteResult) -> str:
             text = translate("WriteMessages", "Done.")
         if result.warnings:
             text += "\n\n" + translate(
-                "WriteMessages", "Some files could not be moved to the trash:"
+                "WriteMessages",
+                "Some files could not be moved to the trash. A program may have them open: "
+                "if a track is loaded in a Rekordbox deck, eject it or load another one. "
+                "These files are still in the pending changes, so you can apply again:",
             )
             text += "\n" + "\n".join(result.warnings)
         return text

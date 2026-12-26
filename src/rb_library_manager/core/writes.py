@@ -16,7 +16,7 @@ from send2trash import send2trash
 
 from . import library as library_module
 from .backups import Backup, BackupStore, sha256
-from .changes import TrashFile, touches_library
+from .changes import ChangeSet, TrashFile, touches_library
 from .library import LibraryController, LibraryState
 from .oplog import LogEntry, OperationLog
 from .pending import PendingChanges
@@ -42,6 +42,9 @@ class WriteResult:
     library_intact: bool = True
     # Problems that didn't stop the apply, such as a file that couldn't go to the trash.
     warnings: tuple[str, ...] = ()
+    # Files that stayed where they were, often because a program has them open
+    # (on Windows, a track loaded in a Rekordbox deck). They stay pending.
+    kept_files: tuple[str, ...] = ()
 
 
 class WriteService(QObject):
@@ -123,22 +126,37 @@ class WriteService(QObject):
                     error = f"{type(exc).__name__}: {exc}"
                     return WriteResult(Outcome.FAILED, backup, error, intact)
             # File changes come after the library write succeeded.
-            warnings = []
+            warnings, kept = [], []
             for path in trash:
                 try:
                     send2trash(path)
                 except Exception as exc:
                     warnings.append(f"{path}: {exc}")
-            return WriteResult(Outcome.OK, backup, warnings=tuple(warnings))
+                    kept.append(path)
+            return WriteResult(Outcome.OK, backup, warnings=tuple(warnings), kept_files=tuple(kept))
 
-        self._run(work, lambda result: self._applied(result, title, details))
+        self._run(work, lambda result: self._applied(result, title, details, changesets))
 
-    def _applied(self, result: WriteResult, title: str, details: list[str]) -> None:
+    def _applied(
+        self,
+        result: WriteResult,
+        title: str,
+        details: list[str],
+        changesets: tuple[ChangeSet, ...] = (),
+    ) -> None:
         backup_id = result.backup.id if result.backup else None
         if result.outcome is Outcome.OK:
             error = "\n".join(result.warnings) or None
             self.log.append(LogEntry("apply", "ok", title, details, backup_id, error))
             self.pending.clear()
+            # Everything else was applied; files still in place wait for another try.
+            kept = set(result.kept_files)
+            for changeset in changesets:
+                left = tuple(
+                    ch for ch in changeset.changes if isinstance(ch, TrashFile) and ch.path in kept
+                )
+                if left:
+                    self.pending.add(ChangeSet(changeset.title, left, changeset.module_id))
             self.library.reload()
         else:
             status = "failed" if result.outcome is Outcome.FAILED else "refused"

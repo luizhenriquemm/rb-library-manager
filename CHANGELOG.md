@@ -6,6 +6,7 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ### Fixed
 - A write that both changed an existing track and added a new one failed at commit (mixed integer and text IDs). Nothing was written; it now works.
+- A file that couldn't go to the trash (on Windows, for example, a track loaded in a Rekordbox deck) was dropped from the pending changes. It now stays pending, and the message says to eject the track and apply again.
 
 ### Added
 - Design docs: architecture, decisions, layout, Rekordbox facts, modules, roadmap.

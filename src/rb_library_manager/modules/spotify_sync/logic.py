@@ -371,6 +371,7 @@ class SyncStore:
     path: Path
     links: dict[str, str] = field(default_factory=dict)
     choices: dict[str, str] = field(default_factory=dict)  # song key -> path, "" = none
+    missing_playlist_id: str = ""  # the Spotify playlist of missing songs the module made
 
     @classmethod
     def load(cls, path: Path) -> SyncStore:
@@ -378,11 +379,20 @@ class SyncStore:
             data = json.loads(Path(path).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             data = {}
-        return cls(Path(path), dict(data.get("links") or {}), dict(data.get("choices") or {}))
+        return cls(
+            Path(path),
+            dict(data.get("links") or {}),
+            dict(data.get("choices") or {}),
+            str(data.get("missing_playlist_id") or ""),
+        )
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        data = {"links": self.links, "choices": self.choices}
+        data = {
+            "links": self.links,
+            "choices": self.choices,
+            "missing_playlist_id": self.missing_playlist_id,
+        }
         temporary = self.path.with_suffix(".tmp")
         temporary.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
         temporary.replace(self.path)
@@ -413,3 +423,35 @@ def export_missing(plans: list[PlaylistPlan], path: Path) -> int:
         writer.writerow(("Playlist", "Artist", "Title", "Album"))
         writer.writerows(rows)
     return len(rows)
+
+
+@dataclass(frozen=True)
+class MissingSongs:
+    """Songs without a file in Rekordbox, across the compared playlists, each once."""
+
+    songs: tuple[SpotifyTrack, ...]
+    doubts: tuple[SpotifyTrack, ...]  # unanswered doubts, offered separately
+    local: int  # Spotify local files: they have no Spotify ID, so they can't be added
+
+
+def missing_songs(plans: list[PlaylistPlan]) -> MissingSongs:
+    """Missing and "none of these" songs, and unanswered doubts, in playlist order."""
+    songs: dict[str, SpotifyTrack] = {}
+    doubts: dict[str, SpotifyTrack] = {}
+    local = set()
+    for plan in plans:
+        for match in plan.matches:
+            song = match.song
+            if match.status in (Status.MISSING, Status.SKIPPED):
+                bucket = songs
+            elif match.status is Status.DOUBT and match.chosen is None:
+                bucket = doubts
+            else:
+                continue
+            if song.is_local or not song.id:
+                local.add(song.key)
+            else:
+                bucket.setdefault(song.id, song)
+    for song_id in songs:
+        doubts.pop(song_id, None)
+    return MissingSongs(tuple(songs.values()), tuple(doubts.values()), len(local))

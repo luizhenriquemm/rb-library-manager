@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-26_
 
 ## Where we stopped
 
@@ -68,3 +68,7 @@ The **track spike** for both modules is done: removing a track from the Collecti
 - Added `LICENSE`, `THIRD_PARTY_NOTICES.md` and `scripts/fetch_fpcalc.py` (official release, SHA-256 checked, not kept in git). Built "Same audio" and "Include other versions" in Duplicates, with a fingerprint cache. Calibrated on the user's library (read only); two problems found and fixed on the way: an index sampling that skipped some audio, and matches between different songs on a short intro or outro. 78 tests pass.
 - The user asked whether a module could list a Spotify playlist's songs. Claude checked Spotify's 2026 API rules (Personal tier, PKCE, `/items` endpoint) and proposed a module. The user decided on a playlist replicator (D28): their own developer app, mirror on sync, Collection then search folders, sure matches automatic and doubts for the user, a "Spotify" folder.
 - Spotify playlists built: sign-in with the user's app (refresh token in the system credential store via `keyring`), playlist list, comparison with doubts to listen to and answer, answers remembered, links to Rekordbox playlists, export of missing songs as CSV. New core changes: create a playlist folder, mirror a playlist. Checked on a copy of the real library: folder, playlist and mirror written, `masterPlaylists6.xml` updated, originals unchanged, copy deleted. None of the user's tracks or files has an ISRC, so matching uses title, artist and length. 99 tests pass.
+
+### 2026-12-26 — session 5
+- The user started using the Spotify playlists module and asked what happens to songs without a file (they stay out of the Rekordbox playlist, marked "No file found", and can be exported as CSV). They asked for an option to create a Spotify playlist with only the missing songs, across all compared playlists (D29).
+- Built it: private playlist, songs once each, doubts optional, local files skipped, the playlist remembered and its songs replaced next time. Connecting now asks for `playlist-modify-private`; an old sign-in is asked to connect again. A screenshot check caught two dialog bugs (a crash on opening, and "replace" never taking effect), both fixed and tested. 104 tests pass.

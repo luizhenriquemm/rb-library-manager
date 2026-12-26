@@ -119,7 +119,7 @@ Alternatives considered (all of them lose pyrekordbox): Tauri or Electron with a
 
 **Audio fingerprints (D27):** Chromaprint's `fpcalc` 1.6.2, run as a separate program from `core/fingerprint.py`. It is not kept in git: `scripts/fetch_fpcalc.py` downloads the official release for the current system, checks its SHA-256 and copies it into the package (`src/rb_library_manager/bin/`), from where the wheel and future installers ship it. An `fpcalc` on the system `PATH` also works. Fingerprints are cached in `fingerprints.sqlite` in the app's data folder.
 
-**Spotify (D28):** `modules/spotify_sync/spotify_api.py` talks to the Spotify Web API with the standard library only (`urllib`, `http.server` for the sign-in redirect). The refresh token is kept in the system's credential store through `keyring` (MIT).
+**Spotify (D28):** `modules/spotify_sync/spotify_api.py` talks to the Spotify Web API with the standard library only (`urllib`, `http.server` for the sign-in redirect). The refresh token is kept in the system's credential store through `keyring` (MIT). The only write to Spotify is the private playlist of songs missing from Rekordbox (D29).
 
 **License (D26):** GPL-3.0-or-later; third-party licenses in `THIRD_PARTY_NOTICES.md`.
 

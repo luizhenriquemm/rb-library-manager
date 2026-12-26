@@ -5,12 +5,15 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import (
+    QButtonGroup,
+    QCheckBox,
     QDialog,
     QDialogButtonBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
+    QRadioButton,
     QVBoxLayout,
     QWidget,
 )
@@ -138,3 +141,99 @@ class ConnectDialog(QDialog):
             self._task.cancel()
             self._task = None
         super().reject()
+
+
+class MissingPlaylistDialog(QDialog):
+    """Put the songs missing from Rekordbox in a private Spotify playlist."""
+
+    def __init__(
+        self,
+        missing: int,
+        doubts: int,
+        local: int,
+        existing_name: str | None,
+        parent: QWidget | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(self.tr("Spotify playlist with the missing songs"))
+        self.resize(520, 0)
+        self.missing, self.doubts = missing, doubts
+        self.summary = QLabel()
+        self.summary.setWordWrap(True)
+
+        intro = QLabel(
+            self.tr(
+                "Creates a private playlist in your Spotify account with the songs that "
+                "have no file in Rekordbox, from all the compared playlists, each song once."
+            )
+        )
+        intro.setWordWrap(True)
+
+        self.new = QRadioButton(self.tr("New playlist named:"))
+        self.name = QLineEdit(self.tr("Missing in Rekordbox"))
+        self.name.textChanged.connect(lambda *_: self._sync())
+        new_row = QHBoxLayout()
+        new_row.addWidget(self.new)
+        new_row.addWidget(self.name, 1)
+        self.replace = QRadioButton()
+        group = QButtonGroup(self)
+        group.addButton(self.new)
+        group.addButton(self.replace)
+        self.has_existing = bool(existing_name)
+        if existing_name:
+            self.replace.setText(
+                self.tr("Replace the songs in “{0}”, made last time").format(existing_name)
+            )
+            self.replace.setChecked(True)
+        else:
+            self.replace.hide()
+            self.new.setChecked(True)
+
+        group.buttonToggled.connect(lambda *_: self._sync())
+        self.include_doubts = QCheckBox(
+            self.tr("Also add the %n song(s) still waiting for you to choose a file", "", doubts)
+        )
+        self.include_doubts.setVisible(doubts > 0)
+        self.include_doubts.toggled.connect(lambda *_: self._sync())
+        notes = []
+        if local:
+            notes.append(
+                self.tr(
+                    "%n Spotify local file(s) can't be added: they have no Spotify ID.", "", local
+                )
+            )
+        self.notes = QLabel(" ".join(notes))
+        self.notes.setWordWrap(True)
+        self.notes.setObjectName("muted")
+        self.notes.setVisible(bool(notes))
+
+        self.buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+        )
+        self.buttons.accepted.connect(self.accept)
+        self.buttons.rejected.connect(self.reject)
+
+        layout = QVBoxLayout(self)
+        layout.addWidget(intro)
+        layout.addWidget(self.replace)
+        layout.addLayout(new_row)
+        layout.addWidget(self.include_doubts)
+        layout.addWidget(self.summary)
+        layout.addWidget(self.notes)
+        layout.addWidget(self.buttons)
+        self._sync()
+
+    def count(self) -> int:
+        return self.missing + (self.doubts if self.include_doubts.isChecked() else 0)
+
+    def playlist_name(self) -> str:
+        return self.name.text().strip()
+
+    def replaces(self) -> bool:
+        return self.has_existing and self.replace.isChecked()
+
+    def _sync(self) -> None:
+        self.name.setEnabled(self.new.isChecked())
+        self.summary.setText(self.tr("%n song(s) will be in the playlist.", "", self.count()))
+        ok = self.count() > 0 and (self.replaces() or bool(self.playlist_name()))
+        self.buttons.button(QDialogButtonBox.StandardButton.Ok).setEnabled(ok)

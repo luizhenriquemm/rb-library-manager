@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QListWidget,
     QListWidgetItem,
+    QMessageBox,
     QPushButton,
     QSplitter,
     QStackedWidget,
@@ -33,7 +34,7 @@ from ...ui.playable_table import PlayableTree
 from ...ui.player_bar import format_time
 from ..loose_files.dialogs import FoldersDialog
 from ..loose_files.logic import suggested_folders
-from .dialogs import ConnectDialog
+from .dialogs import ConnectDialog, MissingPlaylistDialog
 from .logic import (
     FOLDER_NAME,
     Candidate,
@@ -47,10 +48,12 @@ from .logic import (
     export_missing,
     find_target,
     folder_candidates,
+    missing_songs,
     plan_playlist,
     resolve,
 )
 from .spotify_api import (
+    PermissionMissingError,
     SignInCancelledError,
     SignInRequiredError,
     SpotifyClient,
@@ -209,10 +212,19 @@ class SpotifySyncWidget(QWidget):
             self.tr("Save the songs without a file as a CSV list, to find or buy them.")
         )
         self.export_button.clicked.connect(self.export)
+        self.missing_button = QPushButton(self.tr("Spotify playlist with missing songs…"))
+        self.missing_button.setToolTip(
+            self.tr(
+                "Create a private playlist in your Spotify account with the songs that "
+                "have no file in Rekordbox."
+            )
+        )
+        self.missing_button.clicked.connect(self.make_missing_playlist)
         self.replicate_button = QPushButton(self.tr("Replicate in Rekordbox"))
         self.replicate_button.clicked.connect(self.replicate)
         actions = QHBoxLayout()
         actions.addWidget(self.export_button)
+        actions.addWidget(self.missing_button)
         actions.addStretch(1)
         actions.addWidget(self.replicate_button)
         right = QWidget()
@@ -405,6 +417,8 @@ class SpotifySyncWidget(QWidget):
         self.list.blockSignals(True)
         self.list.clear()
         for playlist in self.playlists:
+            if playlist.id == self.store.missing_playlist_id:
+                continue  # the module's own playlist of missing songs
             target = None
             if self.library is not None:
                 target = find_target(self.library, self.store.links, playlist)
@@ -555,6 +569,8 @@ class SpotifySyncWidget(QWidget):
         self.cancel_button.hide()
         if isinstance(error, SignInRequiredError):
             self._sign_in_lost()
+        elif isinstance(error, PermissionMissingError):
+            self._ask_to_reconnect()
         elif isinstance(error, (LoadCancelledError, SignInCancelledError)):
             self.status.setText(self.tr("Cancelled."))
         else:
@@ -747,6 +763,7 @@ class SpotifySyncWidget(QWidget):
         self.reload_button.setEnabled(connected and not busy)
         has_plans = bool(self.plans) and not busy
         self.export_button.setEnabled(has_plans)
+        self.missing_button.setEnabled(has_plans and connected)
         pending = self._pending_here()
         self.replicate_button.setEnabled(has_plans and not pending)
         self.replicate_button.setToolTip(
@@ -781,3 +798,65 @@ class SpotifySyncWidget(QWidget):
             return
         count = export_missing(self.plans, Path(path))
         self.status.setText(self.tr("Saved %n song(s) to {0}.", "", count).format(path))
+
+    # --- the Spotify playlist of missing songs ---------------------------------------
+
+    def make_missing_playlist(self) -> None:
+        client = self.client
+        if client is None or not self.plans:
+            return
+        missing = missing_songs(self.plans)
+        existing = next(
+            (p for p in self.playlists if p.id and p.id == self.store.missing_playlist_id), None
+        )
+        dialog = MissingPlaylistDialog(
+            len(missing.songs),
+            len(missing.doubts),
+            missing.local,
+            existing.name if existing else None,
+            self,
+        )
+        accepted = dialog.exec()
+        name, replaces = dialog.playlist_name(), dialog.replaces()
+        songs = list(missing.songs)
+        if dialog.include_doubts.isChecked():
+            songs += list(missing.doubts)
+        dialog.deleteLater()
+        if not accepted or not songs:
+            return
+        track_ids = [song.id for song in songs]
+        description = self.tr("Songs without a file in Rekordbox, made by rb-library-manager.")
+
+        def work(_progress, _cancelled):
+            if replaces and existing is not None:
+                playlist = existing
+            else:
+                playlist = client.create_playlist(name, description)
+            client.set_playlist_tracks(playlist.id, track_ids)
+            return playlist, len(track_ids)
+
+        self.status.setText(self.tr("Creating the playlist in Spotify…"))
+        self._run(work, self._missing_playlist_made)
+
+    def _missing_playlist_made(self, result) -> None:
+        playlist, count = result
+        self.store.missing_playlist_id = playlist.id
+        self.store.save()
+        if all(p.id != playlist.id for p in self.playlists):
+            self.playlists.append(playlist)
+        self.status.setText(
+            self.tr("Spotify playlist “{0}” now has %n song(s).", "", count).format(playlist.name)
+        )
+
+    def _ask_to_reconnect(self) -> None:
+        self.status.setText(self.tr("Spotify needs a new permission to create playlists."))
+        answer = QMessageBox.question(
+            self,
+            self.tr("Connect again"),
+            self.tr(
+                "Creating playlists needs a permission your current Spotify sign-in doesn't "
+                "have. Connect again now? Spotify will ask you to allow it."
+            ),
+        )
+        if answer == QMessageBox.StandardButton.Yes:
+            self.connect_spotify()

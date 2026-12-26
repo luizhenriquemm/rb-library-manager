@@ -425,3 +425,127 @@ def test_disconnect_forgets_the_sign_in(qtbot, module):
     widget.disconnect_spotify()
     assert widget.tokens.get("cid") is None
     assert widget.main.currentWidget() is widget.welcome_page
+
+
+# --- the Spotify playlist of missing songs -------------------------------------------
+
+
+def test_missing_songs_once_each_without_local_files():
+    library = library_of([track("a", "Song", "Artist"), track("b", "Song", "Artist")])
+    index = Index(collection_candidates(library))
+    local = SpotifyTrack("", "Local", ("X",), "", 1000, is_local=True)
+    plans = [
+        plan_playlist(library, sp_playlist("One", "1"), [song("Gone"), song("Song"), local],
+                      index, None, {}, {}),
+        plan_playlist(library, sp_playlist("Two", "2"), [song("Gone"), song("Lost")],
+                      index, None, {}, {}),
+    ]  # fmt: skip
+    from rb_library_manager.modules.spotify_sync.logic import missing_songs
+
+    missing = missing_songs(plans)
+    assert [s.name for s in missing.songs] == ["Gone", "Lost"]
+    assert [s.name for s in missing.doubts] == ["Song"]  # two copies: still to choose
+    assert missing.local == 1
+
+
+def test_client_creates_and_fills_in_chunks(monkeypatch):
+    monkeypatch.setattr(
+        spotify_api,
+        "_token_request",
+        lambda form: {
+            "access_token": "tok",
+            "expires_in": 3600,
+            "scope": " ".join(spotify_api.SCOPES),
+        },
+    )
+    sent = []
+
+    def opener(request, timeout):
+        body = json.loads(request.data) if request.data else None
+        sent.append(
+            (request.get_method(), request.full_url.removeprefix(spotify_api.API_URL), body)
+        )
+        if request.full_url.endswith("/me/playlists"):
+            return FakeResponse(json.dumps({"id": "new", "name": body["name"]}).encode())
+        return FakeResponse(b'{"snapshot_id": "s"}')
+
+    client = SpotifyClient("cid", "r", opener=opener)
+    playlist = client.create_playlist("Missing", "desc")
+    client.set_playlist_tracks(playlist.id, [str(n) for n in range(150)])
+    assert sent[0] == (
+        "POST",
+        "/me/playlists",
+        {"name": "Missing", "public": False, "description": "desc"},
+    )
+    method, path, body = sent[1]
+    assert (method, path, len(body["uris"])) == ("PUT", "/playlists/new/items", 100)
+    assert body["uris"][0] == "spotify:track:0"
+    assert sent[2][0] == "POST" and len(sent[2][2]["uris"]) == 50
+
+
+def test_old_sign_in_lacks_the_permission(monkeypatch):
+    monkeypatch.setattr(
+        spotify_api, "_token_request",
+        lambda form: {"access_token": "t", "scope": "playlist-read-private"},
+    )  # fmt: skip
+    with pytest.raises(spotify_api.PermissionMissingError):
+        SpotifyClient("cid", "r").create_playlist("x")
+
+
+def test_module_makes_the_missing_playlist(qtbot, module, monkeypatch):
+    from rb_library_manager.modules.spotify_sync import widget as widget_module
+
+    widget, _ = module
+    made = []
+    client = widget.client
+    client.create_playlist = lambda name, description="": (
+        made.append(name) or sp_playlist(name, "m")
+    )
+    client.set_playlist_tracks = lambda playlist_id, ids: made.append((playlist_id, ids))
+
+    class Dialog:
+        def __init__(self, missing, doubts, local, existing, parent):
+            self.include_doubts = type("Box", (), {"isChecked": lambda self: False})()
+            self.existing = existing
+
+        def exec(self):
+            return True
+
+        def playlist_name(self):
+            return "Missing in Rekordbox"
+
+        def replaces(self):
+            return self.existing is not None
+
+        def deleteLater(self):
+            pass
+
+    monkeypatch.setattr(widget_module, "MissingPlaylistDialog", Dialog)
+    widget._check_all(True)
+    widget.compare()
+    qtbot.waitUntil(lambda: len(widget.plans) == 2, timeout=10000)
+    widget.make_missing_playlist()
+    qtbot.waitUntil(lambda: widget.store.missing_playlist_id == "m", timeout=10000)
+    assert made == ["Missing in Rekordbox", ("m", ["Unknown"])]
+    # The second time it replaces the same playlist's songs, and the list hides it
+    widget.make_missing_playlist()
+    qtbot.waitUntil(lambda: len(made) == 3, timeout=10000)
+    assert made[2] == ("m", ["Unknown"])
+    widget._fill_playlists()
+    assert widget.list.count() == 2
+
+
+def test_missing_playlist_dialog(qtbot):
+    from rb_library_manager.modules.spotify_sync.dialogs import MissingPlaylistDialog
+
+    dialog = MissingPlaylistDialog(3, 2, 0, "Missing in Rekordbox")
+    qtbot.addWidget(dialog)
+    assert dialog.replaces() and dialog.count() == 3  # read after it closes, too
+    dialog.include_doubts.setChecked(True)
+    assert dialog.count() == 5
+    dialog.new.setChecked(True)
+    assert not dialog.replaces() and dialog.playlist_name() == "Missing in Rekordbox"
+    fresh = MissingPlaylistDialog(0, 0, 1, None)
+    qtbot.addWidget(fresh)
+    assert not fresh.replaces()
+    assert not fresh.buttons.button(fresh.buttons.StandardButton.Ok).isEnabled()

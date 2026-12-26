@@ -20,6 +20,7 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 - License: GPL-3.0-or-later, with third-party notices.
 - Spotify playlists module: connect with your own Spotify developer app, then replicate your Spotify playlists as Rekordbox playlists in a "Spotify" folder. Songs are matched with Collection tracks, then with files in search folders (added to the Collection); unsure matches are listed to listen and choose; existing playlists are mirrored (added, removed, reordered). Missing songs can be exported as CSV.
 - Core: create playlist folders and mirror a playlist's tracks and order in one write.
+- Spotify playlists: create (or refresh) a private Spotify playlist with the songs that have no file in Rekordbox, from all compared playlists. Connecting now also asks for permission to create private playlists; an older sign-in is asked to connect again.
 - Write path: removing a track from the Collection cleans every table that references it, deletes orphaned artists, albums, genres and labels, and deletes its analysis and artwork folders, which are kept in the backup and restored with it.
 - Write path: new changes (add a track, relink a track, move a file to the trash); analysis files changed by a relink are kept in the backup and restored with it; the review window warns about files going to the trash.
 - English plural forms ("1 track", "2 tracks") through a plural-only English translation file.

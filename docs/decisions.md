@@ -49,6 +49,8 @@
 
 - **D28. Spotify playlists module.** The user proposed a module that replicates their Spotify playlists in Rekordbox, without downloading music (downloading may come later). They decided: each user connects with **their own Spotify developer app** (the project ships no credentials); a replicated playlist **mirrors** the Spotify one on every sync (adds, removes and reorders, shown in the review window); songs are looked up **in the Collection first, then in search folders**, and files found in a folder are added to the Collection; **sure matches go in by themselves, unsure ones wait for the user**, who listens and picks a file or "none of these", and songs without a file go to a missing list; replicated playlists live in a **"Spotify" folder** in Rekordbox. Liked Songs and followed playlists were not chosen. _(session 4)_
 
+- **D29. Spotify playlist of missing songs.** The user asked for an option, after comparing one or more playlists, to create a playlist in their Spotify account with only the songs that have no file in Rekordbox, so they can get those songs on their own. The module creates it as a private playlist; this is the only thing the module writes to Spotify. _(2026-12-26)_
+
 ## Open
 
 _None right now._

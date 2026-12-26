@@ -151,3 +151,12 @@ The user's idea (session 4): they find music on Spotify and keep adding it to th
 - **Which Rekordbox playlist a Spotify playlist syncs to:** the saved link; else a playlist with the same name in the "Spotify" folder, which is then linked. Renaming the Rekordbox playlist keeps the link. A new playlist whose name is taken gets "(2)".
 - **Replicate in Rekordbox** queues one ChangeSet: create the "Spotify" folder if needed, add the files found in folders, create new playlists, mirror existing ones. Only one Spotify ChangeSet can wait at a time. After the write, the library reloads and the module asks to compare again.
 - **Export missing songs…** saves a CSV (playlist, artist, title, album) of songs without a file, to find or buy them.
+
+### Spotify playlist of missing songs (D29; details are Claude's proposals awaiting review)
+
+- **"Spotify playlist with missing songs…"** puts, in a **private** playlist in the user's Spotify account, the songs of every compared playlist that have no file: "no file found" and "none of these". Each song appears once, in the order of the compared playlists.
+- Songs **still waiting for a choice** (doubts) are left out unless the user ticks "Also add the N songs still waiting…": they probably have a file, just not a confirmed one.
+- **Spotify local files** can't be added (they have no Spotify ID); the dialog says how many.
+- The default name is "Missing in Rekordbox" ("Faltantes no Rekordbox" in Portuguese). The module remembers the playlist it made: next time the dialog offers to **replace its songs** (default) or create a new one. That playlist is hidden from the module's own playlist list.
+- Creating needs the `playlist-modify-private` permission, so the module now asks for it when connecting. A sign-in made before this change lacks it: the module says so and offers to connect again.
+- API: `POST /me/playlists` with `public: false`, then `PUT /playlists/{id}/items` with the first 100 songs (replacing what was there) and `POST` for the rest, 100 at a time.

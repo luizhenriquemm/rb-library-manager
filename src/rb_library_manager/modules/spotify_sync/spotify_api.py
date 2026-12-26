@@ -36,7 +36,10 @@ REDIRECT_PORT = 43821
 REDIRECT_PATH = "/callback"
 REDIRECT_URI = f"http://{REDIRECT_HOST}:{REDIRECT_PORT}{REDIRECT_PATH}"
 
-SCOPES = ("playlist-read-private", "playlist-read-collaborative")
+# Reading playlists, and creating a private one with the songs missing from Rekordbox.
+SCOPES = ("playlist-read-private", "playlist-read-collaborative", "playlist-modify-private")
+MODIFY_SCOPE = "playlist-modify-private"
+MAX_ITEMS_PER_WRITE = 100
 SIGN_IN_TIMEOUT_S = 300
 MAX_RETRIES = 3
 
@@ -54,6 +57,10 @@ class SignInRequiredError(SpotifyError):
 
 class SignInCancelledError(SpotifyError):
     pass
+
+
+class PermissionMissingError(SpotifyError):
+    """The sign-in predates a permission the app now asks for: connect again."""
 
 
 @dataclass(frozen=True)
@@ -268,6 +275,7 @@ class SpotifyClient:
         self._sleep = sleep
         self._access_token: str | None = None
         self._expires_at = 0.0
+        self.scopes: set[str] | None = None  # granted scopes, once known
 
     def _token(self) -> str:
         if self._access_token is None or time.monotonic() > self._expires_at - 60:
@@ -280,6 +288,8 @@ class SpotifyClient:
             )
             self._access_token = tokens["access_token"]
             self._expires_at = time.monotonic() + float(tokens.get("expires_in", 3600))
+            if tokens.get("scope") is not None:
+                self.scopes = set(str(tokens["scope"]).split())
             # Spotify may rotate the refresh token: the old one then stops working.
             new = tokens.get("refresh_token")
             if new and new != self.refresh_token:
@@ -288,16 +298,23 @@ class SpotifyClient:
         return self._access_token
 
     def get(self, path_or_url: str, params: dict | None = None) -> dict:
+        return self.request("GET", path_or_url, params)
+
+    def request(
+        self, method: str, path_or_url: str, params: dict | None = None, body: dict | None = None
+    ) -> dict:
         url = path_or_url if path_or_url.startswith("http") else API_URL + path_or_url
         if params:
             url += "?" + urllib.parse.urlencode(params)
+        data = json.dumps(body).encode("utf-8") if body is not None else None
         for attempt in range(MAX_RETRIES + 1):
-            request = urllib.request.Request(
-                url, headers={"Authorization": f"Bearer {self._token()}"}
-            )
+            headers = {"Authorization": f"Bearer {self._token()}"}
+            if data is not None:
+                headers["Content-Type"] = "application/json"
+            request = urllib.request.Request(url, data=data, headers=headers, method=method)
             try:
                 with self._open(request, timeout=30) as response:
-                    return json.loads(response.read())
+                    return json.loads(response.read() or b"{}")
             except urllib.error.HTTPError as error:
                 body = _error_body(error)
                 message = (body.get("error") or {}).get("message", "")
@@ -309,6 +326,8 @@ class SpotifyClient:
                         raise SpotifyError("Spotify quota exceeded; try again later") from error
                     self._sleep(min(float(error.headers.get("Retry-After") or 2), 30))
                     continue
+                if error.code == 403 and method != "GET":
+                    raise PermissionMissingError(message or "Forbidden") from error
                 if error.code >= 500 and attempt < MAX_RETRIES:
                     self._sleep(1 + attempt)
                     continue
@@ -370,6 +389,44 @@ class SpotifyClient:
                     tracks.append(track)
             url = data.get("next")
         return tracks
+
+    # --- writing (only the playlist of missing songs) ------------------------------
+
+    def can_modify(self) -> bool:
+        """False when the sign-in is known to lack the permission to create playlists."""
+        self._token()
+        return self.scopes is None or MODIFY_SCOPE in self.scopes
+
+    def create_playlist(self, name: str, description: str = "") -> SpotifyPlaylist:
+        """A new private playlist of the user's."""
+        if not self.can_modify():
+            raise PermissionMissingError(MODIFY_SCOPE)
+        data = self.request(
+            "POST",
+            "/me/playlists",
+            body={"name": name, "public": False, "description": description},
+        )
+        owner = data.get("owner") or {}
+        return SpotifyPlaylist(
+            id=data["id"],
+            name=data.get("name") or name,
+            owner_id=owner.get("id", ""),
+            owner_name=owner.get("display_name") or owner.get("id", ""),
+            collaborative=False,
+            total=0,
+            snapshot_id=data.get("snapshot_id") or "",
+        )
+
+    def set_playlist_tracks(self, playlist_id: str, track_ids: list[str]) -> None:
+        """Make the playlist hold exactly these songs, in order (replaces what it had)."""
+        if not self.can_modify():
+            raise PermissionMissingError(MODIFY_SCOPE)
+        uris = [f"spotify:track:{track_id}" for track_id in track_ids]
+        path = f"/playlists/{playlist_id}/items"
+        first, rest = uris[:MAX_ITEMS_PER_WRITE], uris[MAX_ITEMS_PER_WRITE:]
+        self.request("PUT", path, body={"uris": first})
+        for start in range(0, len(rest), MAX_ITEMS_PER_WRITE):
+            self.request("POST", path, body={"uris": rest[start : start + MAX_ITEMS_PER_WRITE]})
 
 
 def parse_item(entry: dict) -> SpotifyTrack | None:
